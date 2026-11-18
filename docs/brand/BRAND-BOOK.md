@@ -192,7 +192,7 @@ Pierwsza osoba liczby pojedynczej. Bez korporacyjnej liczby mnogiej, bez „my" 
 | Nasz zespół ekspertów zapewnia najwyższą jakość usług | Rozmawiasz ze mną — z osobą, która wykona robotę. |
 | Zapraszamy do kontaktu w celu przedstawienia oferty | Napisz w dwóch zdaniach, co się dzieje. Odpowiem w 24 godziny. |
 | Wykorzystujemy najnowsze technologie chmurowe i AI | Wdrażam AI tam, gdzie realnie oszczędza czas. Bez wciskania na siłę. |
-| Cena zależy od zakresu prac | Diagnoza: 300 zł netto za godzinę. Jeśli robimy projekt, odliczam ją od wyceny. |
+| Cena zależy od zakresu prac | Diagnoza: 350 zł netto za godzinę. Jeśli robimy projekt, odliczam ją od wyceny. |
 | Gwarantujemy pełne bezpieczeństwo Państwa danych | Kopie zapasowe według zasady 3-2-1. Sprzęt i dane zostają Twoje. |
 
 ### Słownik marki

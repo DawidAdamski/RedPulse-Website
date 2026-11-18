@@ -1,30 +1,30 @@
 {
   "title": "How I can help",
-  "subtitle": "You know up front what I do and what it costs. No surprises on the invoice.",
+  "subtitle": "You know up front what I do and what it costs. Prices for businesses, net of VAT. Clients in Poland: see PLN prices on the Polish site.",
   "items": [
     {
       "icon": "search",
       "title": "Diagnosis and consultation",
-      "price": "from 200 PLN net",
-      "description": "A consultation (30 minutes, 200 PLN net) — you ask, you get a straight answer and know what to do next. A diagnosis (one hour, 300 PLN net) — I go into the problem, establish the cause and tell you what to do about it. If a project follows, the cost of the diagnosis comes off the quote."
+      "price": "from €50 net",
+      "description": "A consultation (30 minutes, €50 net) — you ask, you get a straight answer and know what to do next. A diagnosis (€90 net per hour) — I go into the problem, establish the cause and tell you what to do about it. If a project follows, the cost of the diagnosis comes off the quote. Urgent work starting within one business day: rate +50%."
     },
     {
       "icon": "server",
       "title": "Infrastructure projects",
-      "price": "priced by outcome",
-      "description": "A concrete project with a clear result: architecture that doesn't fall over at the first failure, backups following the 3-2-1 rule, migration to new hardware. You pay for the outcome, in instalments — and you know up front what you get."
+      "price": "€90 net / hour, by outcome",
+      "description": "A concrete project with a clear result: architecture that doesn't fall over at the first failure, backups following the 3-2-1 rule, migration to new hardware. I calculate the quote from a rate of €90 net per hour — a typical project takes 10–40 hours. You pay for the outcome, in instalments, and you know up front what you get."
     },
     {
       "icon": "zap",
       "title": "Automation & AI",
-      "price": "custom quote",
-      "description": "I hand repetitive office work over to the computer, so no one loses hours on it. I bring in AI tools where they genuinely save time — without pushing trendy solutions for their own sake."
+      "price": "€90 net / hour",
+      "description": "I hand repetitive office work over to the computer, so no one loses hours on it. I bring in AI tools where they genuinely save time — without pushing trendy solutions for their own sake. A typical implementation takes 6–10 hours, and you know the price before I start."
     },
     {
       "icon": "chart",
       "title": "AI training",
-      "price": "custom quote",
-      "description": "Hands-on training in AI tools for teams — for developers and non-technical people alike. Straight to things you'll use the next day, instead of theory and slides."
+      "price": "€90 net / hour",
+      "description": "Hands-on training in AI tools for teams — for developers and non-technical people alike. Straight to things you'll use the next day, instead of theory and slides. I count delivery and preparation time: a 3-hour workshop usually means about 6 hours of work, roughly €540 net."
     }
   ]
 }

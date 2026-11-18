@@ -1,30 +1,30 @@
 {
   "title": "Jak mogę pomóc",
-  "subtitle": "Wiesz z góry, co robię i za ile. Bez niespodzianek na fakturze.",
+  "subtitle": "Wiesz z góry, co robię i za ile. Ceny dla firm: netto + 23% VAT.",
   "items": [
     {
       "icon": "search",
       "title": "Diagnoza i konsultacja",
       "price": "od 200 zł netto",
-      "description": "Konsultacja (30 minut, 200 zł netto) — pytasz, dostajesz konkretną odpowiedź i wiesz, co robić dalej. Diagnoza (godzina, 300 zł netto) — wchodzę w problem, ustalam przyczynę i mówię, co z nią zrobić. Jeśli dojdzie do projektu, koszt diagnozy odliczam od wyceny."
+      "description": "Konsultacja (30 minut, 200 zł netto) — pytasz, dostajesz konkretną odpowiedź i wiesz, co robić dalej. Diagnoza (350 zł netto za godzinę) — wchodzę w problem, ustalam przyczynę i mówię, co z nią zrobić. Jeśli dojdzie do projektu, koszt diagnozy odliczam od wyceny. Pilne zlecenie ze startem w ciągu jednego dnia roboczego: stawka +50%."
     },
     {
       "icon": "server",
       "title": "Projekty infrastrukturalne",
-      "price": "wycena za rezultat",
-      "description": "Konkretny projekt z jasnym efektem: architektura, która nie pada przy pierwszej awarii, kopie zapasowe według zasady 3-2-1, migracja na nowy sprzęt. Płacisz za rezultat, w transzach — i z góry wiesz, co dostajesz."
+      "price": "350 zł netto / godz., za rezultat",
+      "description": "Konkretny projekt z jasnym efektem: architektura, która nie pada przy pierwszej awarii, kopie zapasowe według zasady 3-2-1, migracja na nowy sprzęt. Wycenę liczę ze stawki 350 zł netto za godzinę — typowy projekt to 10–40 godzin. Płacisz za rezultat, w transzach, i z góry wiesz, co dostajesz."
     },
     {
       "icon": "zap",
       "title": "Automatyzacje i AI",
-      "price": "wycena indywidualna",
-      "description": "Powtarzalną pracę biurową oddaję komputerowi, żeby nikt nie tracił na nią godzin. Wdrażam narzędzia AI tam, gdzie realnie oszczędzają czas — bez wciskania modnych rozwiązań na siłę."
+      "price": "350 zł netto / godz.",
+      "description": "Powtarzalną pracę biurową oddaję komputerowi, żeby nikt nie tracił na nią godzin. Wdrażam narzędzia AI tam, gdzie realnie oszczędzają czas — bez wciskania modnych rozwiązań na siłę. Typowe wdrożenie to 6–10 godzin pracy, a cenę znasz przed startem."
     },
     {
       "icon": "chart",
       "title": "Szkolenia z AI",
-      "price": "wycena indywidualna",
-      "description": "Praktyczne szkolenia z narzędzi AI dla zespołów — zarówno dla programistów, jak i dla osób nietechnicznych. Od razu rzeczy, których użyjesz następnego dnia, zamiast teorii i slajdów."
+      "price": "350 zł netto / godz.",
+      "description": "Praktyczne szkolenia z narzędzi AI dla zespołów — zarówno dla programistów, jak i dla osób nietechnicznych. Od razu rzeczy, których użyjesz następnego dnia, zamiast teorii i slajdów. Liczę godziny prowadzenia i przygotowania: 3-godzinny warsztat to zwykle ok. 6 godzin pracy, czyli ok. 2 100 zł netto."
     }
   ]
 }

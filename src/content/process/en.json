@@ -5,7 +5,7 @@
     {
       "icon": "lightbulb",
       "title": "Consultation or diagnosis",
-      "duration": "200 PLN net / 30 min · 300 PLN net / hour",
+      "duration": "€50 net / 30 min · €90 net / hour",
       "description": "You pick the format: a consultation when you have questions and want to know which way to go, or a diagnosis when something is broken and the cause has to be established. Either way you get a concrete answer, even if that is where we stop."
     },
     {
@@ -17,7 +17,7 @@
     {
       "icon": "check",
       "title": "Delivery",
-      "duration": "priced by outcome",
+      "duration": "by outcome, at €90 net / hour",
       "description": "I do what we agreed — in instalments, with a clear end result. I leave documentation behind, so anyone else can work on it after me."
     }
   ],
