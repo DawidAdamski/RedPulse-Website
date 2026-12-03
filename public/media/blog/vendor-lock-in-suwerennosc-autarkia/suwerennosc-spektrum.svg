@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Spektrum zależności: od zależności bez wyjścia, przez drogę wyjścia, do autarkii</title>
+<rect width="900" height="270" fill="#faf8f6"/>
+<line x1="60" y1="150" x2="840" y2="150" stroke="#c9c1ba" stroke-width="3"/>
+<circle cx="150" cy="150" r="12" fill="#554d48"/>
+<text x="150" y="105" font-size="19" font-weight="600" fill="#17120f" text-anchor="middle">Zależność bez wyjścia</text>
+<text x="150" y="195" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">tanio na start,</text>
+<text x="150" y="217" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">drogo przy odejściu</text>
+<circle cx="450" cy="150" r="18" fill="#c1272d"/>
+<text x="450" y="105" font-size="19" font-weight="600" fill="#c1272d" text-anchor="middle">Droga wyjścia</text>
+<text x="450" y="195" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">wiesz, od kogo zależysz</text>
+<text x="450" y="217" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">i ile kosztuje odejście</text>
+<circle cx="750" cy="150" r="12" fill="#554d48"/>
+<text x="750" y="105" font-size="19" font-weight="600" fill="#17120f" text-anchor="middle">Autarkia</text>
+<text x="750" y="195" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">wszystko własne,</text>
+<text x="750" y="217" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">najdrożej i najwolniej</text>
+<text x="450" y="60" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">Cel dla firmy</text>
+<path d="M450 66 L450 80" stroke="#8d837c" stroke-width="1.5"/>
+</svg>
