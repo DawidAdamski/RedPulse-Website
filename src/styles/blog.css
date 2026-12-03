@@ -120,7 +120,7 @@
 
 /* ---------- Single post ---------- */
 .blog-post {
-  max-width: 720px;
+  max-width: 840px;
   margin: 0 auto;
 }
 
@@ -436,13 +436,15 @@
 
 .depth-level-header {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--level-color, var(--graphite));
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--gray-200);
+  letter-spacing: 0.12em;
+  color: #fff;
+  /* przyciemnione o ~22%, żeby biały tekst miał kontrast ≥ 4,5:1 także na bursztynowych poziomach */
+  background: color-mix(in srgb, var(--level-color, var(--graphite)) 78%, #000);
+  margin-bottom: 1.5rem;
+  padding: 0.7rem 1rem;
 }
 
 /* ---------- Go deeper button ---------- */
@@ -725,4 +727,51 @@
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-border, #e2dbd4);
   font-size: 0.95em;
+}
+
+/* Odnośniki do źródeł [n] i cel w stopce (pod przyklejonym nagłówkiem strony) */
+.prose a.ref {
+  font-size: 0.85em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.post-footer [id^='zrodlo-'] {
+  scroll-margin-top: 6rem;
+}
+.post-footer li:target {
+  background: var(--gray-100);
+}
+
+/* Bloki kodu: numery wierszy (poza zaznaczeniem) i przycisk kopiowania */
+.prose pre.astro-code {
+  position: relative;
+}
+.prose pre.astro-code code {
+  counter-reset: wiersz;
+}
+.prose pre.astro-code .line::before {
+  counter-increment: wiersz;
+  content: counter(wiersz);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: #6a737d;
+  user-select: none;
+}
+.kopiuj-kod {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  color: #e1e4e8;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+.kopiuj-kod:hover,
+.kopiuj-kod:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
 }
