@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Oś czasu: awaria Microsoft 365, reguła BIS, Data Act 12.01.2027, stanowisko Parlamentu w sprawie CADA, planowane przyjęcie CADA</title>
+<rect width="920" height="260" fill="#faf8f6"/>
+<line x1="40" y1="120" x2="880" y2="120" stroke="#c9c1ba" stroke-width="3"/>
+<line x1="362" y1="70" x2="362" y2="300" stroke="#8d837c" stroke-dasharray="4 4"/>
+<text x="368" y="82" font-size="12" font-weight="400" fill="#8d837c" text-anchor="start">dziś (XII 2026)</text>
+<circle cx="115" cy="120" r="8" fill="#8d837c"/>
+<text x="115" y="100" font-size="14" font-weight="600" fill="#8d837c" text-anchor="middle">12&#8211;13.11.2026</text>
+<text x="115" y="158" font-size="16" font-weight="600" fill="#17120f" text-anchor="middle">awaria Microsoft 365</text>
+<text x="115" y="182" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">ponad 12 h, 74 kraje</text>
+<circle cx="275" cy="120" r="8" fill="#8d837c"/>
+<text x="275" y="100" font-size="14" font-weight="600" fill="#8d837c" text-anchor="middle">19.11.2026</text>
+<text x="275" y="158" font-size="16" font-weight="600" fill="#17120f" text-anchor="middle">reguła BIS</text>
+<text x="275" y="182" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">licencje na zdalny</text>
+<text x="275" y="202" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">dostęp do chipów</text>
+<circle cx="450" cy="120" r="11" fill="#c1272d"/>
+<text x="450" y="100" font-size="14" font-weight="600" fill="#c1272d" text-anchor="middle">12.01.2027</text>
+<text x="450" y="158" font-size="16" font-weight="600" fill="#17120f" text-anchor="middle">Data Act</text>
+<text x="450" y="182" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">zero opłat za</text>
+<text x="450" y="202" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">zmianę dostawcy chmury</text>
+<circle cx="635" cy="120" r="8" fill="#17120f"/>
+<text x="635" y="100" font-size="14" font-weight="600" fill="#17120f" text-anchor="middle">27.04.2027</text>
+<text x="635" y="158" font-size="16" font-weight="600" fill="#17120f" text-anchor="middle">Parlament UE</text>
+<text x="635" y="182" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">stanowisko w sprawie</text>
+<text x="635" y="202" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">projektu CADA</text>
+<circle cx="815" cy="120" r="8" fill="#17120f"/>
+<text x="815" y="100" font-size="14" font-weight="600" fill="#17120f" text-anchor="middle">IV kw. 2027</text>
+<text x="815" y="158" font-size="16" font-weight="600" fill="#17120f" text-anchor="middle">CADA</text>
+<text x="815" y="182" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">planowane przyjęcie;</text>
+<text x="815" y="202" font-size="13" font-weight="400" fill="#554d48" text-anchor="middle">stosowanie +18 mies.</text>
+</svg>
