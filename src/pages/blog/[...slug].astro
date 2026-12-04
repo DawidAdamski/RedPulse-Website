@@ -8,6 +8,7 @@ import ShareButtons from '../../components/ShareButtons.astro';
 import { getTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { wstawWykresy } from '../../lib/charts';
 import '../../styles/blog.css';
 
 export async function getStaticPaths() {
@@ -24,9 +25,10 @@ const levels = await Promise.all(
   post.data.levels.map(async (lvl) => ({
     name: lvl.name,
     audience: lvl.audience,
-    html: (await processor.render(lvl.body)).code,
+    html: wstawWykresy((await processor.render(lvl.body)).code, post.data.charts),
   }))
 );
+const footerHtml = post.data.footer ? (await processor.render(post.data.footer)).code : '';
 
 // Plain text for text-to-speech: strip code blocks, then tags/entities.
 const stripForSpeech = (html: string) =>
@@ -115,9 +117,119 @@ const blogPostingSchema = {
       )}
       <ListenButton text={speechText} lang="pl-PL" labels={t.blog.listen} client:load />
       <ArticleDepth levels={levels} labels={t.blog.depth} client:visible />
+      {footerHtml && <div class="prose post-footer" set:html={footerHtml} />}
       <ShareButtons url={canonicalURL} title={post.data.title} labels={t.blog.share} />
     </article>
   </main>
   <Footer t={t} lastUpdated={buildDate} locale={currentLocale} basePath="/" client:load />
   <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
+  <script>
+    // Warstwa interaktywna wykresu TCO. Serwer oddaje gotowy SVG, więc bez JS
+    // czytelnik i tak widzi poprawny wykres z domyślnymi założeniami. Ten skrypt
+    // tylko dokłada suwaki i przerysowuje SVG z nowych liczb.
+    import { svgPrzeciecie, przeciecie, roznicaNaKoniec, zl } from '../../lib/charts/tco';
+
+    type Zalozenia = Parameters<typeof svgPrzeciecie>[0];
+
+    const podepnij = (figura: HTMLElement) => {
+      if (figura.dataset.gotowy) return;
+      const surowe = figura.dataset.zalozenia;
+      const plotno = figura.querySelector<HTMLElement>('.wykres-plotno');
+      if (!surowe || !plotno) return;
+      let bazowe: Zalozenia;
+      try {
+        bazowe = JSON.parse(surowe) as Zalozenia;
+      } catch {
+        return;
+      }
+      figura.dataset.gotowy = '1';
+
+      const stan: Zalozenia = { ...bazowe };
+      const panel = document.createElement('div');
+      panel.className = 'wykres-sterowanie';
+      panel.innerHTML = `
+        <p class="wykres-sterowanie-wstep">Podstaw swoje liczby.</p>
+        <label>Liczba osób <output data-out="osoby"></output>
+          <input type="range" data-pole="osoby" min="3" max="60" step="1">
+        </label>
+        <label>Stawka utrzymania <output data-out="stawkaGodz"></output>
+          <input type="range" data-pole="stawkaGodz" min="100" max="400" step="10">
+        </label>
+        <p class="wykres-wynik" role="status" aria-live="polite"></p>
+        <button type="button" class="wykres-reset">Wróć do wartości z artykułu</button>`;
+      figura.appendChild(panel);
+
+      const wynik = panel.querySelector<HTMLElement>('.wykres-wynik')!;
+      const pola = Array.from(panel.querySelectorAll<HTMLInputElement>('input[data-pole]'));
+
+      const odswiez = () => {
+        for (const pole of pola) {
+          const klucz = pole.dataset.pole as 'osoby' | 'stawkaGodz';
+          pole.value = String(stan[klucz]);
+          const out = panel.querySelector<HTMLElement>(`[data-out="${klucz}"]`);
+          if (out) out.textContent = klucz === 'osoby' ? String(stan.osoby) : `${zl(stan.stawkaGodz)} zł/h`;
+        }
+        plotno.innerHTML = svgPrzeciecie(stan);
+        const m = przeciecie(stan.abonament, stan.wlasny, stan);
+        const r = roznicaNaKoniec(stan);
+        wynik.textContent =
+          m === null
+            ? `Przy tych liczbach abonament zostaje najtańszy przez całe ${stan.miesiace} miesięcy.`
+            : `Przecięcie w ${m}. miesiącu. Różnica na ${stan.miesiace} miesięcy: ${zl(Math.abs(r))} zł netto na korzyść ${
+                r >= 0 ? 'własnego serwera' : 'abonamentu'
+              }.`;
+      };
+
+      for (const pole of pola) {
+        pole.addEventListener('input', () => {
+          const klucz = pole.dataset.pole as 'osoby' | 'stawkaGodz';
+          stan[klucz] = Number(pole.value);
+          odswiez();
+        });
+      }
+      panel.querySelector('.wykres-reset')!.addEventListener('click', () => {
+        Object.assign(stan, bazowe);
+        odswiez();
+      });
+
+      odswiez();
+    };
+
+    // Treść wpisu montuje Vue (client:visible), więc figury pojawiają się
+    // w DOM-ie po starcie skryptu. Stąd obserwator zamiast jednorazowego skanu.
+    const skanuj = () =>
+      document
+        .querySelectorAll<HTMLElement>('figure.wykres[data-zalozenia]')
+        .forEach(podepnij);
+
+    skanuj();
+    new MutationObserver(skanuj).observe(document.body, { childList: true, subtree: true });
+  </script>
+  <script>
+    // Przycisk „Kopiuj” przy blokach kodu. Treść wpisu montuje Vue (client:visible),
+    // więc bloki pojawiają się po starcie skryptu: obserwator zamiast jednorazowego skanu.
+    const dodajKopiuj = (pre: HTMLElement) => {
+      if (pre.dataset.kopiuj) return;
+      pre.dataset.kopiuj = '1';
+      const przycisk = document.createElement('button');
+      przycisk.type = 'button';
+      przycisk.className = 'kopiuj-kod';
+      przycisk.textContent = 'Kopiuj';
+      przycisk.addEventListener('click', async () => {
+        const kod = pre.querySelector('code')?.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(kod);
+          przycisk.textContent = 'Skopiowano';
+        } catch {
+          przycisk.textContent = 'Nie udało się';
+        }
+        setTimeout(() => (przycisk.textContent = 'Kopiuj'), 2000);
+      });
+      pre.appendChild(przycisk);
+    };
+    const skanujKod = () =>
+      document.querySelectorAll<HTMLElement>('.prose pre.astro-code').forEach(dodajKopiuj);
+    skanujKod();
+    new MutationObserver(skanujKod).observe(document.body, { childList: true, subtree: true });
+  </script>
 </Layout>

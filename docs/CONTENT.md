@@ -606,3 +606,82 @@ allow editing directly on GitHub. No change to `public/admin/config.yml` is need
 for that — the `github` backend is already set.
 
 Until then, edit locally as described in section (a).
+
+---
+
+## Wykresy we wpisie (stan aktualny względem schematu)
+
+> Uwaga: sekcje wyżej opisują pola `surface` / `dive` / `depth`. Schemat w
+> `src/content.config.ts` używa dziś tablicy `levels[]` (`name`, `audience`,
+> `body`). Ta sekcja jest zgodna ze schematem; starsze akapity czekają na
+> aktualizację.
+
+Wykres nie jest plikiem graficznym. We frontmatterze wpisu leżą tylko założenia,
+a SVG powstaje z nich przy buildzie i trafia wprost do HTML-u strony. Dzięki temu
+w repozytorium nie przybywa żadnej grafiki, nie ma dodatkowego requestu ani
+przeskoku layoutu, a wykres widzi zarówno wyszukiwarka, jak i czytelnik
+z wyłączonym JavaScriptem.
+
+### Frontmatter
+
+```yaml
+charts:
+  tco:                      # identyfikator używany w znaczniku
+    typ: tco                # rysownik z src/lib/charts
+    dane:                   # założenia przekazywane rysownikowi
+      miesiace: 36
+      osoby: 15
+      stawkaGodz: 180
+      abonament: { nazwa: Abonament, wdrozenie: 0, zaOsobeMies: 120 }
+      wlasny:
+        nazwa: Własny serwer u dostawcy
+        wdrozenie: 18000
+        hostingMies: 250
+        utrzymanieGodzMies: 2
+        drugiCzlowiek: 6000
+      dedyk:
+        nazwa: Serwer dedykowany
+        wdrozenie: 34000
+        hostingMies: 350
+        utrzymanieGodzMies: 3
+        drugiCzlowiek: 6000
+```
+
+### Znacznik w treści
+
+```
+{{wykres:tco.przeciecie}}
+{{wykres:tco.skladniki|Czerwone to wszystko, czego nie ma w ofercie.}}
+```
+
+Składnia to `{{wykres:<identyfikator>.<widok>}}`, opcjonalnie z podpisem po
+pionowej kresce. Znacznik stawiasz w osobnym akapicie; podmiana usuwa otaczające
+`<p>`, więc figura nie ląduje w środku akapitu.
+
+### Dostępne widoki
+
+| Typ | Widok | Co pokazuje |
+|---|---|---|
+| `tco` | `przeciecie` | Koszt skumulowany trzech wariantów w czasie, z zaznaczonym miesiącem przecięcia. Ten widok dostaje suwaki. |
+| `tco` | `skladniki` | Kaskada: kwota z oferty plus pozycje spoza oferty, z sumą na dole. |
+
+### Warstwa interaktywna
+
+Widoki z listy `INTERAKTYWNE` w `src/lib/charts/index.ts` dostają atrybut
+`data-zalozenia` z założeniami w JSON. Skrypt na stronie wpisu dorysowuje pod
+wykresem suwaki i przerysowuje SVG z nowych liczb. Bez JavaScriptu suwaki się
+nie pojawiają, a czytelnik widzi wykres z wartościami z frontmattera.
+
+### Nowy typ wykresu
+
+1. Dopisz moduł w `src/lib/charts/` z funkcjami budującymi SVG jako string.
+   Moduł musi być izomorficzny (żadnego Node API), bo działa i przy buildzie,
+   i w przeglądarce.
+2. Zarejestruj typ i jego widoki w `REJESTR` w `src/lib/charts/index.ts`.
+3. Jeśli widok ma być interaktywny, dodaj `typ.widok` do `INTERAKTYWNE`.
+
+### Czego to nie załatwia
+
+Podgląd linku na LinkedInie i Facebooku nie uruchamia JavaScriptu i nie renderuje
+osadzonego SVG, więc `heroImage` i obrazek OG muszą pozostać rastrem. Generuje je
+`npm run og` ze stron `/og/<lang>`.

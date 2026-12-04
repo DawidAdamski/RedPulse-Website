@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+  <title>Cztery pytania przed daniem agentowi AI dostępu</title>
+  <rect width="800" height="420" fill="#faf8f6"/>
+  <rect x="40" y="40" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="40" y="40" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="70" y="88" font-size="30" font-weight="700" fill="#c1272d">1</text>
+  <text x="104" y="86" font-size="17" font-weight="600" fill="#17120f">Co może pójść nie tak?</text>
+  <text x="70" y="130" font-size="14" fill="#554d48">Największa możliwa szkoda</text>
+  <text x="70" y="152" font-size="14" fill="#554d48">(blast radius), rozpisana przed kodem.</text>
+  <rect x="410" y="40" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="410" y="40" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="440" y="88" font-size="30" font-weight="700" fill="#c1272d">2</text>
+  <text x="474" y="86" font-size="17" font-weight="600" fill="#17120f">Jak to wycofam?</text>
+  <text x="440" y="130" font-size="14" fill="#554d48">Kopia przed każdą akcją, która kasuje.</text>
+  <text x="440" y="152" font-size="14" fill="#554d48">Na start praca na sucho.</text>
+  <rect x="40" y="230" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="40" y="230" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="70" y="278" font-size="30" font-weight="700" fill="#c1272d">3</text>
+  <text x="104" y="276" font-size="17" font-weight="600" fill="#17120f">Kto to zobaczy i jak zatrzymam?</text>
+  <text x="70" y="320" font-size="14" fill="#554d48">Dziennik każdego wywołania</text>
+  <text x="70" y="342" font-size="14" fill="#554d48">i jeden wyłącznik.</text>
+  <rect x="410" y="230" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="410" y="230" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="440" y="278" font-size="30" font-weight="700" fill="#c1272d">4</text>
+  <text x="474" y="276" font-size="17" font-weight="600" fill="#17120f">Czy musi mieć tyle uprawnień?</text>
+  <text x="440" y="320" font-size="14" fill="#554d48">Tylko potrzebne narzędzia.</text>
+  <text x="440" y="342" font-size="14" fill="#554d48">Sekrety w sejfie, nie w prompcie.</text>
+</svg>

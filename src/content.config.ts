@@ -22,6 +22,22 @@ const blogSchema = z.object({
   // own per-post name + audience (who it's for) and its markdown body. The
   // first level is the required "surface"; a single level renders as a plain
   // article, two or more turn on the interactive depth reader.
+  // Wykresy wpisu. Klucz to identyfikator używany w znaczniku w treści
+  // ({{wykres:<klucz>.<widok>}}), `typ` wybiera rysownik z src/lib/charts,
+  // `dane` to jego założenia. Wykres nie jest plikiem: SVG powstaje z tych
+  // liczb przy buildzie i trafia wprost do HTML-u strony.
+  charts: z
+    .record(
+      z.string(),
+      z.object({
+        typ: z.string(),
+        dane: z.record(z.string(), z.any()),
+      })
+    )
+    .optional(),
+  // Wspólna stopka wpisu (markdown): źródła, notka o powstaniu tekstu. Renderowana
+  // pod czytnikiem poziomów, widoczna niezależnie od wybranego poziomu.
+  footer: z.string().optional(),
   levels: z
     .array(
       z.object({

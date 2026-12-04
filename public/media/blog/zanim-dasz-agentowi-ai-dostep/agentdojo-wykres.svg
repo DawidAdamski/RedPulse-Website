@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+  <title>AgentDojo: skuteczność ataku prompt injection na GPT-4o spada z 57,69% do 6,84% po filtrze narzędzi</title>
+  <rect width="800" height="320" fill="#faf8f6"/>
+  <text x="40" y="44" font-size="18" font-weight="600" fill="#17120f">Skuteczność ataku na GPT-4o (AgentDojo)</text>
+  <text x="40" y="96" font-size="15" fill="#554d48">Bez ochrony</text>
+  <rect x="40" y="108" width="346" height="40" rx="4" fill="#c1272d"/>
+  <text x="398" y="135" font-size="18" font-weight="600" fill="#17120f">57,69%</text>
+  <text x="40" y="190" font-size="15" fill="#554d48">Z filtrem narzędzi (agent dostaje tylko te potrzebne do zadania)</text>
+  <rect x="40" y="202" width="41" height="40" rx="4" fill="#8d837c"/>
+  <text x="93" y="229" font-size="18" font-weight="600" fill="#17120f">6,84%</text>
+  <line x1="40" y1="260" x2="640" y2="260" stroke="#c9c1ba"/>
+  <text x="40" y="282" font-size="12" fill="#8d837c">0%</text>
+  <text x="640" y="282" text-anchor="end" font-size="12" fill="#8d837c">100%</text>
+  <text x="40" y="308" font-size="12" fill="#8d837c">Źródło: Debenedetti i in., AgentDojo, 2024</text>
+</svg>
