@@ -824,3 +824,6 @@
 .prose .ramka p { margin: 0 0 0.75rem; }
 .prose .ramka pre { margin: 0 0 0.75rem; }
 .prose .ramka ol, .prose .ramka ul { margin: 0 0 0.75rem; }
+
+/* Długie polecenia w komórkach tabel łamią się, zamiast rozpychać tabelę. */
+.prose td code { white-space: normal; overflow-wrap: anywhere; }

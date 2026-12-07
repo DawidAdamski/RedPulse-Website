@@ -586,7 +586,7 @@ levels:
       |---|---|
       | czy to builtin, alias czy program | `type echo ls` |
       | wszystkie syscalle i ich liczbę | `strace ls`, `strace -c ls` |
-      | przekierowanie w powłoce | `strace -f -e trace=openat,dup2,write bash -c 'echo t > p'` |
+      | przekierowanie w powłoce | `strace -f -e trace=openat,fcntl,dup2,close,write bash -c 'echo t > p'` |
       | ile danych czeka na zapis | `grep -E 'Dirty\|Writeback' /proc/meminfo` |
       | układ dysków od partycji do systemu plików | `lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS` |
       | budowa XFS (grupy, dziennik, `ftype`) | `xfs_info /` |
