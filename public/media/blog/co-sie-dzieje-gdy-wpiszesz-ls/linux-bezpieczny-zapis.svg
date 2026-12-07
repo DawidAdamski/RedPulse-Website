@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Porównanie: przekierowanie najpierw obcina plik do zera i zostawia okno z pustym plikiem; bezpieczny wzorzec to plik tymczasowy, fsync, rename i fsync katalogu</title>
+<rect width="900" height="370" fill="#faf8f6"/>
+<text x="40" y="40" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">echo tekst &gt; plik</text>
+<text x="480" y="40" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">Wzorzec z rename</text>
+<rect x="40" y="60" width="400" height="66" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="60" width="8" height="66" rx="4" fill="#c1272d"/>
+<text x="64" y="88" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">openat(O_TRUNC)</text>
+<text x="64" y="110" font-size="14" font-weight="600" fill="#c1272d" text-anchor="start">plik ma teraz 0 bajtów</text>
+<rect x="40" y="140" width="400" height="66" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="140" width="8" height="66" rx="4" fill="#17120f"/>
+<text x="64" y="168" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">write()</text>
+<text x="64" y="190" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">dane w page cache</text>
+<rect x="40" y="220" width="400" height="66" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="220" width="8" height="66" rx="4" fill="#17120f"/>
+<text x="64" y="248" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">close()</text>
+<text x="64" y="270" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">dalej nie ma gwarancji</text>
+<text x="40" y="330" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">Czytelnik w tym oknie widzi pusty</text>
+<text x="40" y="350" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">albo niepełny plik.</text>
+<rect x="480" y="60" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="60" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="86" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">1. write() do pliku.tmp</text>
+<text x="504" y="106" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">ten sam katalog</text>
+<rect x="480" y="132" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="132" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="158" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">2. fsync(plik.tmp)</text>
+<text x="504" y="178" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">dane i metadane na dysku</text>
+<rect x="480" y="204" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="204" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="230" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">3. rename(tmp → plik)</text>
+<text x="504" y="250" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">podmiana atomowa</text>
+<rect x="480" y="276" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="276" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="302" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">4. fsync(katalog)</text>
+<text x="504" y="322" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">wpis w katalogu na dysku</text>
+</svg>

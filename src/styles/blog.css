@@ -794,3 +794,33 @@
 .kopiuj-kod:focus-visible {
   background: rgba(255, 255, 255, 0.18);
 }
+
+/* Ramki „ciekawostka” / „z mojego homelaba” (jak w podręczniku) */
+.prose .ramka {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-left: 4px solid var(--red-500);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+}
+.prose .ramka > :last-child { margin-bottom: 0; }
+.prose .ramka-tytul {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red-600);
+  margin: 0 0 0.5rem;
+}
+
+/* Przybliżanie diagramów: klik otwiera SVG w pełnym rozmiarze */
+.prose .fig-zoom { display: block; cursor: zoom-in; }
+.prose .fig-link {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-style: normal;
+  white-space: nowrap;
+}
+.prose .ramka p { margin: 0 0 0.75rem; }
+.prose .ramka pre { margin: 0 0 0.75rem; }
+.prose .ramka ol, .prose .ramka ul { margin: 0 0 0.75rem; }
