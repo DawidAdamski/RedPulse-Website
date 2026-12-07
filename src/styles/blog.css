@@ -286,6 +286,9 @@
 
 .prose li {
   color: var(--gray-700);
+  /* Ten sam rozmiar co akapit; bez tego punkty dziedziczą większe
+     1.125rem z .prose i wyglądają na wyróżnione. */
+  font-size: 1.0625rem;
 }
 
 .prose blockquote {
@@ -347,6 +350,38 @@
   border: none;
   border-top: 1px solid var(--gray-200);
   margin: 2.5rem 0;
+}
+
+/* Tabele w treści wpisu: na wąskim ekranie przewijają się w poziomie,
+   zamiast rozpychać kolumnę tekstu. */
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.prose th,
+.prose td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--gray-200);
+  text-align: left;
+  vertical-align: top;
+  color: var(--gray-700);
+}
+
+.prose thead th {
+  background: var(--gray-100);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 /* ============================================================= */

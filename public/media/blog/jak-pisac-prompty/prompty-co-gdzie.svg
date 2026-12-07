@@ -44,5 +44,5 @@
 <rect x="40" y="480" width="820" height="62" rx="10" fill="#fff" stroke="#c1272d" stroke-width="2"/>
 <text x="64" y="507" font-size="14" font-weight="600" fill="#c1272d" text-anchor="start">Pytanie, które rozstrzyga:</text>
 <text x="64" y="530" font-size="15" font-weight="400" fill="#17120f" text-anchor="start">co agent musi wiedzieć przed uruchomieniem narzędzi, żeby skrócić drogę do celu?</text>
-<text x="40" y="568" font-size="12" font-weight="400" fill="#8d837c" text-anchor="start">Na podstawie lekcji S02E01 kursu AI_devs 4 (Adam Gospodarczyk).</text>
+<text x="40" y="568" font-size="12" font-weight="400" fill="#8d837c" text-anchor="start">Na podstawie kursu AI_devs (Adam Gospodarczyk).</text>
 </svg>
