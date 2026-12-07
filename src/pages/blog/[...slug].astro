@@ -9,6 +9,7 @@ import { getTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { wstawWykresy } from '../../lib/charts';
+import { wstawOferte } from '../../lib/oferta';
 import '../../styles/blog.css';
 
 export async function getStaticPaths() {
@@ -25,10 +26,10 @@ const levels = await Promise.all(
   post.data.levels.map(async (lvl) => ({
     name: lvl.name,
     audience: lvl.audience,
-    html: wstawWykresy((await processor.render(lvl.body)).code, post.data.charts),
+    html: wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
   }))
 );
-const footerHtml = post.data.footer ? (await processor.render(post.data.footer)).code : '';
+const footerHtml = post.data.footer ? (await processor.render(wstawOferte(post.data.footer))).code : '';
 
 // Plain text for text-to-speech: strip code blocks, then tags/entities.
 const stripForSpeech = (html: string) =>
