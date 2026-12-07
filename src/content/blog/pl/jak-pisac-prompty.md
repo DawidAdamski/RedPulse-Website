@@ -82,7 +82,21 @@ levels:
 
       **Długa rozmowa się psuje.** W badaniu na 15 modelach to samo polecenie podane w jednej wiadomości dawało wyraźnie lepsze wyniki niż rozbite na kilka tur <a class="ref" href="#zrodlo-16">[16]</a>. Umiejętności modelu spadały niewiele, za to mocno rosła jego zawodność: przyjmował założenia na początku i potem się ich trzymał. Autorzy piszą, że modele, które raz skręcą w złą stronę, „gubią się i już nie wracają”. Praktyczna rada: gdy rozmowa się rozjeżdża, poproś model o podsumowanie ustaleń, otwórz nową rozmowę i wklej to podsumowanie w pierwszej wiadomości razem z całym poleceniem.
 
-      **Niech model Cię wypyta.** Często nie wiesz, czego model potrzebuje, żeby dobrze zrobić zadanie. Prośba „powiedz mi, czego nie wiem” jest absurdalna, bo skąd miałbyś to wiedzieć. Lepiej odwrócić role: każ modelowi zadawać pytania, zanim cokolwiek zrobi, i odpowiadaj na nie po kolei. W katalogu wzorców promptów White'a i współautorów nazywa się to „flipped interaction”: model pyta tak długo, aż ma dość informacji do zadania <a class="ref" href="#zrodlo-17">[17]</a>. Blisko temu do pytań sokratejskich, czyli dopytywania o definicje, sprzeczności i kontrprzykłady. Edward Chang opisał je jako technikę pracy z modelem językowym <a class="ref" href="#zrodlo-18">[18]</a>. W praktyce wystarczy dopisać do polecenia: „Zanim zaczniesz, zadaj mi po kolei pytania, bez których nie zrobisz tego dobrze”.
+      **Niech model Cię wypyta.** Często nie wiesz, czego model potrzebuje, żeby dobrze zrobić zadanie. Prośba „powiedz mi, czego nie wiem” jest absurdalna, bo skąd miałbyś to wiedzieć. Lepiej odwrócić role: każ modelowi zadawać pytania, zanim cokolwiek zrobi, i odpowiadaj na nie po kolei. W katalogu wzorców promptów White'a i współautorów nazywa się to „flipped interaction”: model pyta tak długo, aż ma dość informacji do zadania <a class="ref" href="#zrodlo-17">[17]</a>. Blisko temu do pytań sokratejskich, czyli dopytywania o definicje, sprzeczności i kontrprzykłady. Edward Chang opisał je jako technikę pracy z modelem językowym <a class="ref" href="#zrodlo-18">[18]</a>. W praktyce wystarczy dopisać do polecenia: „Zanim zaczniesz, zadaj mi po kolei pytania, bez których nie zrobisz tego dobrze”. Pełniejsza wersja, z elementami metody sokratejskiej:
+
+      ```text
+      Chcę przygotować ofertę wdrożenia automatyzacji dla biura rachunkowego.
+      Zanim cokolwiek napiszesz, zadawaj mi pytania, po jednym naraz.
+      Dopytuj metodą sokratejską:
+      - poproś, żebym zdefiniował pojęcia, których używam,
+      - wskaż, gdzie moje odpowiedzi sobie przeczą,
+      - podaj kontrprzykład, gdy za bardzo uogólniam,
+      - zapytaj, co się stanie, jeśli moje założenie okaże się fałszywe.
+      Skończ pytać, gdy będziesz w stanie zrobić zadanie bez zgadywania.
+      Wtedy streść, co ustaliliśmy, i poczekaj na moje „ok”.
+      ```
+
+      Pierwsze zdanie podmień na swoje zadanie. Cztery rodzaje pytań to definicja, wychwytywanie sprzeczności, kontrprzykład i rozumowanie „co jeśli”, czyli techniki, które Chang opisuje jako sokratejskie <a class="ref" href="#zrodlo-18">[18]</a>.
 
       **Metaprompting, czyli niech model napisze prompt za Ciebie.** Wszystkie zasady z tego poziomu możesz dać modelowi i poprosić, żeby na ich podstawie napisał albo poprawił Twój prompt. Model dopyta o to, czego brakuje, i zwróci prompt gotowy do wklejenia. OpenAI w przewodniku do GPT-5 pisze, że testerzy z powodzeniem używali modelu jako „metapromptera” dla samego siebie <a class="ref" href="#zrodlo-19">[19]</a>. Anthropic przez dwa lata miał w konsoli generator i ulepszacz promptów. W sierpniu wycofał je razem ze starym Workbenchem, a dziś w dokumentacji odsyła do gotowego metapromptu w swoim Cookbooku <a class="ref" href="#zrodlo-20">[20]</a>. Można pójść dalej i optymalizować prompt automatycznie: model generuje kilka wersji, inny model ocenia je na przypadkach testowych, a najlepsza wersja przechodzi do następnej rundy. Gotowy przykład takiej pętli jest w publicznym repozytorium AI_devs <a class="ref" href="#zrodlo-21">[21]</a>. Poniżej mój metaprompt. Zaczyna właśnie od pytań do Ciebie. Wklej go do dowolnego czatu, a pod nim opisz zadanie własnymi słowami.
 
