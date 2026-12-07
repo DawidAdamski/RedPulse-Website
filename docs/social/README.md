@@ -49,8 +49,8 @@ Nowy komponent pod treścią wpisu, bez żadnych skryptów zewnętrznych — sam
 
 | Platforma | Adres |
 |---|---|
-| LinkedIn | `https://www.linkedin.com/sharing/share-offsite/?url={URL}` |
-| Facebook | `https://www.facebook.com/sharer/sharer.php?u={URL}` |
+| LinkedIn | `https://www.linkedin.com/feed/?shareActive=true&text={TYTUŁ}%0A%0A{URL}` (od 7.12.2026; gotowy tekst z linkiem w oknie posta; nieudokumentowane, w razie problemów wrócić do `https://www.linkedin.com/sharing/share-offsite/?url={URL}`) |
+| Facebook | `https://www.facebook.com/sharer/sharer.php?u={URL}` (dodane 7.12.2026; Facebook nie pozwala wpisać gotowego tekstu) |
 | X | `https://twitter.com/intent/tweet?url={URL}&text={TYTUŁ}` |
 | dowolna | `navigator.share()` — natywne menu systemowe na telefonie |
 | zawsze | „Kopiuj link" — najczęściej używana opcja, a prawie zawsze pomijana |
