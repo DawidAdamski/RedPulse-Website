@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 225" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Rynek chmury w Europie w 2024: Amazon, Microsoft i Google 70%, dostawcy europejscy 15%, pozostali 15%</title>
+<rect width="900" height="225" fill="#faf8f6"/>
+<text x="40" y="44" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Rynek chmury w Europie, 2024</text>
+<rect x="40" y="70" width="574.0" height="56" fill="#17120f"/>
+<text x="327.0" y="106" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">70%</text>
+<rect x="614.0" y="70" width="122.99999999999999" height="56" fill="#c1272d"/>
+<text x="675.5" y="106" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">15%</text>
+<rect x="737.0" y="70" width="122.99999999999999" height="56" fill="#c9c1ba"/>
+<text x="798.5" y="106" font-size="18" font-weight="700" fill="#17120f" text-anchor="middle">15%</text>
+<rect x="40" y="150" width="14" height="14" fill="#17120f"/>
+<text x="62" y="162" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">Amazon, Microsoft, Google</text>
+<rect x="290" y="150" width="14" height="14" fill="#c1272d"/>
+<text x="312" y="162" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">dostawcy europejscy</text>
+<rect x="540" y="150" width="14" height="14" fill="#c9c1ba"/>
+<text x="562" y="162" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">pozostali</text>
+<text x="40" y="205" font-size="12" font-weight="400" fill="#8d837c" text-anchor="start">Źródło: Synergy Research Group, 24.07.2025 (rynek 61 mld €). Nowszego wydania nie ma.</text>
+</svg>
