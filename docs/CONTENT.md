@@ -685,3 +685,29 @@ nie pojawiają, a czytelnik widzi wykres z wartościami z frontmattera.
 Podgląd linku na LinkedInie i Facebooku nie uruchamia JavaScriptu i nie renderuje
 osadzonego SVG, więc `heroImage` i obrazek OG muszą pozostać rastrem. Generuje je
 `npm run og` ze stron `/og/<lang>`.
+
+## Dane oferty w treści wpisu
+
+Ceny i kontakt nie są wpisywane do artykułów na sztywno. W markdownie poziomu
+albo stopki wpisu (tylko blog PL) piszesz znacznik, a przy buildzie zamienia się
+on na wartość z `src/lib/oferta.ts`. Zmiana ceny albo adresu w tym jednym pliku
+zmienia ją we wszystkich wpisach.
+
+| Znacznik | Wartość |
+|---|---|
+| `{{oferta:konsultacja-cena}}` | 200 zł netto |
+| `{{oferta:konsultacja-czas}}` | 30 minut |
+| `{{oferta:diagnoza-cena}}` | 350 zł netto |
+| `{{oferta:email}}` | e-mail z `src/content/contact/pl.json` |
+| `{{oferta:formularz}}` | `/#contact` |
+
+Przykład:
+
+```
+Godzina kosztuje {{oferta:diagnoza-cena}}. Napisz na
+[{{oferta:email}}](mailto:{{oferta:email}}) albo przez [formularz]({{oferta:formularz}}).
+```
+
+Nieznany klucz przerywa build. Test: `bun test src/lib/oferta.test.ts`.
+Ceny na stronie głównej (`src/content/services`, `faq`, `process`, `src/i18n`)
+są na razie osobnymi tekstami w JSON-ach.
