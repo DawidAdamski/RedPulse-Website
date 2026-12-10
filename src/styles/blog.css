@@ -360,91 +360,6 @@
   gap: 2rem;
 }
 
-/* ---------- Depth meter (row of level steps) ---------- */
-.depth-meter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 0.25rem;
-  margin-bottom: 0.5rem;
-}
-
-/* Per-level identification colors are interpolated in ArticleDepth.vue and set
-   inline as --level-color / --level-tint on each step and section, so any level
-   count (2–5) runs calm-teal → deep-brand-red. The rules below just consume them. */
-.depth-step {
-  flex: 1 1 180px;
-  min-height: 44px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
-  padding: 0.85rem 1rem;
-  text-align: left;
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-left: 3px solid var(--level-color, var(--gray-300));
-  color: var(--gray-600);
-  cursor: pointer;
-  transition: border-color var(--transition-base), color var(--transition-base),
-    background var(--transition-base), opacity var(--transition-base),
-    box-shadow var(--transition-base);
-}
-
-.depth-step:hover {
-  border-color: var(--level-color);
-  color: var(--black);
-}
-
-.depth-step:focus-visible {
-  outline: 2px solid var(--level-color, var(--red-500));
-  outline-offset: 2px;
-}
-
-.depth-step.is-revealed {
-  color: var(--black);
-}
-
-.depth-step.is-active {
-  border-color: var(--level-color);
-  color: var(--black);
-  background: var(--level-tint);
-  box-shadow: inset 0 0 0 1px var(--level-color);
-}
-
-.depth-step.is-locked {
-  opacity: 0.6;
-  border-style: dashed;
-}
-
-/* The "ribbon": a small colored tag identifying the level. */
-.depth-step-index {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--white);
-  background: var(--level-color, var(--gray-400));
-  padding: 0.15rem 0.5rem;
-  border-radius: 0;
-  line-height: 1.4;
-}
-
-.depth-step-name {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.2;
-  color: inherit;
-}
-
-.depth-step-meta {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--graphite);
-  letter-spacing: 0.14em;
-}
-
 /* ---------- Individual depth level ---------- */
 .depth-level {
   position: relative;
@@ -466,68 +381,153 @@
   padding: 0.7rem 1rem;
 }
 
-/* ---------- Go deeper button ---------- */
-.go-deeper-wrap {
-  display: flex;
-  justify-content: center;
-  margin: 0.5rem 0 1rem;
+/* ---------- Spis treści ---------- */
+/* Wąski ekran: zwijany blok nad treścią. Szeroki: kolumna po lewej obok
+   tekstu, przyklejona pod menu strony. Kolumna tekstu (840px) się nie zmienia. */
+.article-depth {
+  position: relative;
 }
 
-.go-deeper {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
+.depth-level,
+.depth-level .prose h3 {
+  scroll-margin-top: 6rem;
+}
+
+.depth-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.depth-toc a {
+  display: block;
+  color: var(--gray-600);
+  text-decoration: none;
+  line-height: 1.35;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    padding-left var(--transition-fast);
+}
+
+/* Lekkie podświetlenie pod kursorem: tło w kolorze poziomu i mały odsunięty krok. */
+.depth-toc a:hover {
+  color: var(--black);
+  background: var(--level-tint, var(--sand));
+}
+
+.depth-toc a:focus-visible {
+  outline: 2px solid var(--red-500);
+  outline-offset: 2px;
+}
+
+.depth-toc .toc-level {
+  font-weight: 600;
+  color: var(--black);
+  border-left: 3px solid var(--level-color, var(--gray-300));
+}
+
+.depth-toc--inline {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--red-500);
+  background: var(--paper);
+}
+
+.depth-toc--inline summary {
+  cursor: pointer;
+  padding: 0.85rem 1rem;
   min-height: 44px;
-  width: 100%;
-  max-width: 420px;
-  padding: 0.9rem 1.75rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--black);
-  background: var(--white);
-  border: 1px solid var(--black);
-  cursor: pointer;
-  transition: background var(--transition-base), color var(--transition-base),
-    border-color var(--transition-base);
 }
 
-.go-deeper:hover {
-  background: var(--red-500);
-  border-color: var(--red-500);
-  color: var(--white);
+.depth-toc--inline nav {
+  padding: 0 1rem 1rem;
+  font-size: 0.95rem;
 }
 
-.go-deeper:focus-visible {
-  outline: 2px solid var(--red-500);
-  outline-offset: 2px;
+.depth-toc--inline .toc-level {
+  margin-top: 0.75rem;
+  padding: 0.3rem 0 0.3rem 0.75rem;
 }
 
-.go-deeper-chevron {
-  transition: transform var(--transition-base);
+.depth-toc--inline ol ol a {
+  padding: 0.35rem 0 0.35rem 1.1rem;
 }
 
-.go-deeper:hover .go-deeper-chevron {
-  transform: translateY(2px);
+.depth-toc--side {
+  display: none;
 }
 
-/* ---------- Mobile (≤640px) ---------- */
-@media (max-width: 640px) {
-  .depth-meter {
-    flex-direction: column;
-    gap: 0.5rem;
+@media (min-width: 1320px) {
+  .depth-toc--inline {
+    display: none;
   }
 
-  .depth-step {
-    flex: 1 1 auto;
-    width: 100%;
+  .depth-toc--side {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: calc(100% + 1.5rem);
+    width: 210px;
+    height: 100%;
   }
 
-  .go-deeper {
-    max-width: none;
+  .depth-toc--side nav {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    font-size: 0.82rem;
+    padding: 0.9rem 0.8rem 1rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--red-500);
+    scrollbar-width: thin;
+  }
+
+  .depth-toc--side ol ol a:hover {
+    padding-left: 1rem;
+  }
+
+  .depth-toc--side .toc-title {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--graphite);
+    margin: 0 0 0.6rem;
+  }
+
+  .depth-toc--side .toc-level {
+    margin-top: 0.7rem;
+    padding: 0.25rem 0 0.25rem 0.6rem;
+  }
+
+  .depth-toc--side .toc-meta {
+    display: block;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--graphite);
+  }
+
+  .depth-toc--side ol ol a {
+    padding: 0.2rem 0 0.2rem 0.75rem;
+    border-left: 3px solid transparent;
+  }
+
+  .depth-toc--side .is-current .toc-level {
+    background: var(--level-tint);
+  }
+
+  .depth-toc--side ol ol a.is-active {
+    color: var(--black);
+    border-left-color: var(--level-color);
+    background: var(--level-tint);
   }
 }
 

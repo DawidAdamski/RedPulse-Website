@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Strona główna",
-    "about": "O nas",
+    "about": "O mnie",
     "services": "Usługi",
     "process": "Współpraca",
     "faq": "FAQ",
@@ -35,7 +35,7 @@
     "noPosts": "Wkrótce pojawią się pierwsze wpisy.",
     "readingTime": "min czytania",
     "depth": {
-      "goDeeper": "Zanurkuj głębiej",
+      "toc": "Spis treści",
       "readingTime": "min czytania",
       "levelLabel": "Poziom"
     },
