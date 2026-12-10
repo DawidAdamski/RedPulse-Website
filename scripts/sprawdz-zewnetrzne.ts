@@ -60,6 +60,29 @@ export function czyAwaria(martwe: number, wszystkie: number): boolean {
   return wszystkie > 0 && martwe / wszystkie > PROG_AWARII;
 }
 
+// Linki zewnętrzne tylko z treści wpisu: od znacznika data-tresc-wpisu do
+// data-koniec-tresci (oba w szablonie wpisu). Menu i stopka strony nie
+// przechodzą przez podmianę na kopie, więc nie mogą trafić do mapy.
+export function linkiZTresciWpisu(html: string): string[] {
+  const start = html.indexOf('data-tresc-wpisu');
+  const koniec = html.indexOf('data-koniec-tresci', start);
+  if (start < 0 || koniec < 0) return [];
+  const tresc = html.slice(start, koniec).replace(/<pre[\s\S]*?<\/pre>/gi, '');
+  const linki: string[] = [];
+  for (const [, href] of tresc.matchAll(/<a\b[^>]*\shref="(https?:\/\/[^"]+)"/gi)) {
+    const url = rozwinEncje(href);
+    let host: string;
+    try {
+      host = new URL(url).hostname;
+    } catch {
+      continue;
+    }
+    if (host === 'redpulse.tech' || host.endsWith('.redpulse.tech') || host === 'web.archive.org') continue;
+    if (!linki.includes(url)) linki.push(url);
+  }
+  return linki;
+}
+
 async function linkiZWpisow(dist: string): Promise<string[]> {
   const linki = new Set<string>();
   for (const podkatalog of ['blog', 'en/blog']) {
@@ -71,13 +94,7 @@ async function linkiZWpisow(dist: string): Promise<string[]> {
     }
     for (const w of wpisy) {
       if (!w.isFile() || !w.name.endsWith('.html')) continue;
-      const html = (await readFile(join(w.parentPath, w.name), 'utf8')).replace(/<pre[\s\S]*?<\/pre>/gi, '');
-      for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(https?:\/\/[^"]+)"/gi)) {
-        const url = rozwinEncje(href);
-        const host = new URL(url).hostname;
-        if (host.endsWith('redpulse.tech') || host === 'web.archive.org') continue;
-        linki.add(url);
-      }
+      for (const url of linkiZTresciWpisu(await readFile(join(w.parentPath, w.name), 'utf8'))) linki.add(url);
     }
   }
   return [...linki].sort();

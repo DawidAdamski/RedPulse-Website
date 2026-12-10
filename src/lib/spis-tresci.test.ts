@@ -24,6 +24,11 @@ describe('zbudujSpis', () => {
     expect(w[0].naglowki[0].id).toBe('level-2-2');
   });
 
+  test('h3 nie dostaje id zajętego przez inny element we wcześniejszym poziomie', () => {
+    const w = zbudujSpis(['<h2 id="pułapki">P</h2>', '<h3 id="pułapki">P</h3>']);
+    expect(w[1].naglowki[0].id).toBe('pułapki-2');
+  });
+
   test('tekst bez tagów i z rozwiniętymi encjami Astro', () => {
     const [a] = zbudujSpis(['<h3 id="g"><code>gate.py</code> &#x26; sędzia</h3>']);
     expect(a.naglowki[0].tekst).toBe('gate.py & sędzia');

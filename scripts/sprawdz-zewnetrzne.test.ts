@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { czyAwaria, czyMartwy, zapiszMape, zaktualizujMape, znajdzKopie } from './sprawdz-zewnetrzne';
+import { czyAwaria, czyMartwy, linkiZTresciWpisu, zapiszMape, zaktualizujMape, znajdzKopie } from './sprawdz-zewnetrzne';
 
 describe('czyMartwy', () => {
   test('404, 410 i brak domeny to martwy link', () => {
@@ -78,5 +78,23 @@ describe('czyAwaria', () => {
     expect(czyAwaria(4, 10)).toBe(true);
     expect(czyAwaria(3, 10)).toBe(false);
     expect(czyAwaria(0, 0)).toBe(false);
+  });
+});
+
+describe('linkiZTresciWpisu', () => {
+  test('bierze tylko linki z treści wpisu, pomija menu, stopkę, własne domeny i błędne adresy', () => {
+    const html =
+      '<header><a href="https://calendly.com/x">Umów</a></header>' +
+      '<div data-tresc-wpisu><p><a href="https://a.pl/x?p=1&#x26;q=2">a</a>' +
+      '<a href="https://redpulse.tech/blog/">r</a><a href="https://www.redpulse.tech/">w</a>' +
+      '<a href="https://web.archive.org/web/1/x">k</a><a href="https://notredpulse.tech/">n</a>' +
+      '<a href="https://[zly">z</a></p><pre><a href="https://kod.pl/">c</a></pre></div>' +
+      '<span data-koniec-tresci hidden></span>' +
+      '<footer><a href="https://github.com/x">gh</a></footer>';
+    expect(linkiZTresciWpisu(html)).toEqual(['https://a.pl/x?p=1&q=2', 'https://notredpulse.tech/']);
+  });
+
+  test('strona bez znacznika treści (lista wpisów) nie daje linków', () => {
+    expect(linkiZTresciWpisu('<a href="https://a.pl/">a</a>')).toEqual([]);
   });
 });

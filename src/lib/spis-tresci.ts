@@ -26,12 +26,14 @@ export function zbudujSpis(poziomy: string[]): PoziomSpisu[] {
     for (const [, id] of html.matchAll(DOWOLNE_ID)) zajete.add(id);
   }
   const uzyte = new Set<string>();
+  // Id dowolnych elementów z poziomów już przetworzonych (np. h2 o tym samym tytule).
+  const wczesniejsze = new Set<string>();
 
   return poziomy.map((html) => {
     const naglowki: NaglowekSpisu[] = [];
     const nowyHtml = html.replace(H3, (_calosc, id: string, reszta: string, wnetrze: string) => {
       let wynik = id;
-      if (uzyte.has(id) || /^level-\d+$/.test(id)) {
+      if (uzyte.has(id) || wczesniejsze.has(id) || /^level-\d+$/.test(id)) {
         let n = 2;
         while (zajete.has(`${id}-${n}`) || uzyte.has(`${id}-${n}`)) n += 1;
         wynik = `${id}-${n}`;
@@ -41,6 +43,7 @@ export function zbudujSpis(poziomy: string[]): PoziomSpisu[] {
       naglowki.push({ id: wynik, tekst: tekstNaglowka(wnetrze) });
       return `<h3 id="${wynik}"${reszta}>${wnetrze}</h3>`;
     });
+    for (const [, id] of nowyHtml.matchAll(DOWOLNE_ID)) wczesniejsze.add(id);
     return { html: nowyHtml, naglowki };
   });
 }
