@@ -1,0 +1,88 @@
+# Cotygodniowe sprawdzanie linków zewnętrznych we wpisach bloga.
+# Martwy link (404, 410, brak domeny) z kopią w Wayback Machine trafia do
+# src/data/archiwum-linkow.json i przy budowaniu prowadzi do kopii; bez kopii
+# zostaje w raporcie. Zmiana mapy idzie przez PR z gałęzi linki/archiwum,
+# który scala właściciel. Kolejne tygodnie aktualizują ten sam PR.
+#
+# Uwaga: PR otwarty tokenem GITHUB_TOKEN nie uruchamia innych workflowów
+# (w tym links.yml), dlatego job „sprawdz” sam robi testy, build i kontrolę
+# linków wewnętrznych. Wymaga w repo: Settings → Actions → General →
+# „Allow GitHub Actions to create and approve pull requests”.
+name: Linki zewnętrzne
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    container: oven/bun:1
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Zależności
+        run: bun install --frozen-lockfile
+
+      - name: Testy
+        run: bun test
+
+      - name: Build
+        run: bun run build
+
+      - name: Kontrola linków wewnętrznych
+        run: bun run links
+
+      - name: Sprawdzenie linków zewnętrznych
+        run: |
+          bun scripts/sprawdz-zewnetrzne.ts dist > raport.md
+          cat raport.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Zapis wyników
+        uses: actions/upload-artifact@v4
+        with:
+          name: linki-zewnetrzne
+          path: |
+            src/data/archiwum-linkow.json
+            raport.md
+
+  pr:
+    needs: sprawdz
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pobranie wyników
+        uses: actions/download-artifact@v4
+        with:
+          name: linki-zewnetrzne
+          path: wyniki
+
+      - name: PR ze zmianą mapy
+        run: |
+          cp wyniki/src/data/archiwum-linkow.json src/data/archiwum-linkow.json
+          if git diff --quiet -- src/data/archiwum-linkow.json; then
+            echo "Mapa bez zmian."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C linki/archiwum
+          git add src/data/archiwum-linkow.json
+          git commit -m "Linki: kopie z archive.org"
+          git push --force origin linki/archiwum
+          if gh pr view linki/archiwum --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit linki/archiwum --body-file wyniki/raport.md
+          else
+            gh pr create --head linki/archiwum --title "Linki: kopie z archive.org" --body-file wyniki/raport.md
+          fi
