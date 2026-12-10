@@ -35,7 +35,7 @@
     "noPosts": "First posts coming soon.",
     "readingTime": "min read",
     "depth": {
-      "goDeeper": "Dive deeper",
+      "toc": "Contents",
       "readingTime": "min read",
       "levelLabel": "Level"
     },

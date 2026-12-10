@@ -10,7 +10,8 @@
     "astro": "astro",
     "icons": "node scripts/generate-icons.mjs",
     "icons:registry": "node scripts/generate-icons-registry.mjs",
-    "og": "node scripts/generate-og.mjs"
+    "og": "node scripts/generate-og.mjs",
+    "links": "bun scripts/sprawdz-linki.ts dist"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.2.1",

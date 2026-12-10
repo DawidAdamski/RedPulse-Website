@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { zbudujSpis, type NaglowekSpisu } from '../lib/spis-tresci';
 
 interface LevelInput {
   name: string;
@@ -10,9 +11,9 @@ interface LevelInput {
 const props = defineProps<{
   levels: LevelInput[];
   labels: {
-    goDeeper: string; // e.g. "Zanurkuj głębiej"
     readingTime: string; // e.g. "min czytania"
     levelLabel: string; // e.g. "Poziom"
+    toc: string; // e.g. "Spis treści"
   };
 }>();
 
@@ -24,6 +25,7 @@ interface Level {
   minutes: number;
   color: string;
   tint: string;
+  headings: NaglowekSpisu[];
 }
 
 const stripTags = (html: string): string =>
@@ -60,74 +62,84 @@ const levelRgb = (index: number, count: number): [number, number, number] => {
   return [lerp(from[0], to[0], u), lerp(from[1], to[1], u), lerp(from[2], to[2], u)];
 };
 
-const levels = computed<Level[]>(() =>
-  props.levels.map((lvl, i) => {
+// Spis treści: nagłówki ### (h3) z każdego poziomu, z unikalnymi id (src/lib/spis-tresci.ts).
+const levels = computed<Level[]>(() => {
+  const spis = zbudujSpis(props.levels.map((lvl) => lvl.html));
+  return props.levels.map((lvl, i) => {
     const [r, g, b] = levelRgb(i, props.levels.length);
     return {
       id: `level-${i + 1}`,
       name: lvl.name,
       audience: lvl.audience,
-      html: lvl.html,
+      html: spis[i].html,
       minutes: readingMinutes(lvl.html),
       color: `rgb(${r}, ${g}, ${b})`,
       tint: `rgba(${r}, ${g}, ${b}, 0.08)`,
+      headings: spis[i].naglowki,
     };
-  })
-);
+  });
+});
 
 const hasDepth = computed(() => levels.value.length >= 2);
 
-// openLevel = how many levels are revealed (1..levels.length)
-const openLevel = ref(1);
+// Podświetlenie bieżącej sekcji: ostatni poziom albo nagłówek, którego górna
+// krawędź minęła linię tuż pod przyklejonym menu strony.
+const activeId = ref<string>('');
+const activeLevel = ref<string>('');
+const mobileToc = ref<HTMLDetailsElement | null>(null);
+const SPY_LINE = 140;
 
-const revealThrough = (index: number) => {
-  if (index > openLevel.value) {
-    openLevel.value = Math.min(index, levels.value.length);
+let ticking = false;
+const updateActive = () => {
+  ticking = false;
+  let current = '';
+  let currentLevel = '';
+  for (const level of levels.value) {
+    const el = document.getElementById(level.id);
+    if (!el) continue;
+    if (el.getBoundingClientRect().top - SPY_LINE <= 0) {
+      current = level.id;
+      currentLevel = level.id;
+    }
+    for (const h of level.headings) {
+      const hEl = document.getElementById(h.id);
+      if (hEl && hEl.getBoundingClientRect().top - SPY_LINE <= 0) {
+        current = h.id;
+        currentLevel = level.id;
+      }
+    }
+  }
+  activeId.value = current;
+  activeLevel.value = currentLevel;
+};
+
+const onScroll = () => {
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(updateActive);
   }
 };
 
-const scrollToId = (id: string) => {
-  if (typeof document === 'undefined') return;
-  const el = document.getElementById(id);
-  if (el && typeof el.scrollIntoView === 'function') {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-};
-
-const setHash = (id: string) => {
-  if (typeof window === 'undefined') return;
-  try {
-    window.history.replaceState(null, '', `#${id}`);
-  } catch {
-    window.location.hash = id;
-  }
-};
-
-const onStepClick = (index: number, id: string) => {
-  revealThrough(index);
-  setHash(id);
-  requestAnimationFrame(() => scrollToId(id));
-};
-
-const onGoDeeper = () => {
-  const next = Math.min(openLevel.value + 1, levels.value.length);
-  openLevel.value = next;
-  const nextLevel = levels.value[next - 1];
-  if (nextLevel) {
-    setHash(nextLevel.id);
-    requestAnimationFrame(() => scrollToId(nextLevel.id));
-  }
+// Na wąskim ekranie spis jest zwijanym blokiem; po wyborze pozycji zwijamy go.
+const closeMobileToc = () => {
+  if (mobileToc.value) mobileToc.value.open = false;
 };
 
 onMounted(() => {
-  if (typeof window === 'undefined') return;
-  const hash = window.location.hash.replace(/^#/, '');
-  if (!hash) return;
-  const idx = levels.value.findIndex((l) => l.id === hash);
-  if (idx >= 0) {
-    revealThrough(idx + 1);
-    requestAnimationFrame(() => scrollToId(levels.value[idx].id));
+  if (!hasDepth.value) return;
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateActive();
+  // Treść montuje się po załadowaniu strony, więc przeglądarka mogła nie
+  // trafić w kotwicę z adresu (np. stare linki #level-2). Przewijamy sami.
+  const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+  if (hash) {
+    const el = document.getElementById(hash);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
   }
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll);
 });
 </script>
 
@@ -135,70 +147,78 @@ onMounted(() => {
   <!-- Single level: a normal article, no depth UI -->
   <div v-if="!hasDepth" class="prose" v-html="levels[0].html"></div>
 
-  <!-- Multiple levels: interactive depth reader -->
+  <!-- Multiple levels: all levels visible, table of contents on the side -->
   <div v-else class="article-depth">
-    <nav class="depth-meter" :aria-label="labels.levelLabel">
-      <button
-        v-for="(level, i) in levels"
-        :key="level.id"
-        type="button"
-        class="depth-step"
-        :style="{ '--level-color': level.color, '--level-tint': level.tint }"
-        :class="{
-          'is-active': i + 1 === openLevel,
-          'is-revealed': i + 1 <= openLevel,
-          'is-locked': i + 1 > openLevel,
-        }"
-        :aria-current="i + 1 === openLevel ? 'true' : undefined"
-        @click="onStepClick(i + 1, level.id)"
-      >
-        <span class="depth-step-index">{{ labels.levelLabel }} {{ i + 1 }}</span>
-        <span class="depth-step-name">{{ level.name }}</span>
-        <span class="depth-step-meta">
-          {{ level.audience }} · ~{{ level.minutes }} {{ labels.readingTime }}
-        </span>
-      </button>
-    </nav>
-
-    <template v-for="(level, i) in levels" :key="level.id">
-      <!-- Every level stays in the DOM for SEO; hidden via v-show (display:none) -->
-      <section
-        :id="level.id"
-        class="depth-level"
-        :style="{ '--level-color': level.color, '--level-tint': level.tint }"
-        v-show="i + 1 <= openLevel"
-      >
-        <header class="depth-level-header">
-          {{ level.name }} · {{ level.audience }} · ~{{ level.minutes }}
-          {{ labels.readingTime }}
-        </header>
-        <div class="prose" v-html="level.html"></div>
-      </section>
-
-      <!-- goDeeper appears between the last revealed level and the next hidden one -->
-      <div
-        v-if="i + 1 === openLevel && i + 1 < levels.length"
-        class="go-deeper-wrap"
-      >
-        <button type="button" class="go-deeper" @click="onGoDeeper">
-          <span>{{ labels.goDeeper }}</span>
-          <svg
-            class="go-deeper-chevron"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="square"
-            stroke-linejoin="miter"
-            aria-hidden="true"
-            focusable="false"
+    <details ref="mobileToc" class="depth-toc depth-toc--inline">
+      <summary>{{ labels.toc }}</summary>
+      <nav :aria-label="labels.toc">
+        <ol>
+          <li
+            v-for="level in levels"
+            :key="level.id"
+            :style="{ '--level-color': level.color, '--level-tint': level.tint }"
           >
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-      </div>
-    </template>
+            <a class="toc-level" :href="`#${level.id}`" @click="closeMobileToc">{{
+              level.name
+            }}</a>
+            <ol v-if="level.headings.length">
+              <li v-for="h in level.headings" :key="h.id">
+                <a :href="`#${h.id}`" @click="closeMobileToc">{{ h.tekst }}</a>
+              </li>
+            </ol>
+          </li>
+        </ol>
+      </nav>
+    </details>
+
+    <aside class="depth-toc depth-toc--side">
+      <nav :aria-label="labels.toc">
+        <p class="toc-title">{{ labels.toc }}</p>
+        <ol>
+          <li
+            v-for="level in levels"
+            :key="level.id"
+            :style="{ '--level-color': level.color, '--level-tint': level.tint }"
+            :class="{ 'is-current': activeLevel === level.id }"
+          >
+            <a
+              class="toc-level"
+              :class="{ 'is-active': activeId === level.id }"
+              :href="`#${level.id}`"
+              :aria-current="activeId === level.id ? 'location' : undefined"
+            >
+              {{ level.name }}
+              <span class="toc-meta">~{{ level.minutes }} {{ labels.readingTime }}</span>
+            </a>
+            <ol v-if="level.headings.length">
+              <li v-for="h in level.headings" :key="h.id">
+                <a
+                  :class="{ 'is-active': activeId === h.id }"
+                  :href="`#${h.id}`"
+                  :aria-current="activeId === h.id ? 'location' : undefined"
+                  >{{ h.tekst }}</a
+                >
+              </li>
+            </ol>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <section
+      v-for="(level, i) in levels"
+      :id="level.id"
+      :key="level.id"
+      class="depth-level"
+      :style="{ '--level-color': level.color, '--level-tint': level.tint }"
+    >
+      <header class="depth-level-header">
+        {{ labels.levelLabel }} {{ i + 1 }} · {{ level.name }} · {{ level.audience }} · ~{{
+          level.minutes
+        }}
+        {{ labels.readingTime }}
+      </header>
+      <div class="prose" v-html="level.html"></div>
+    </section>
   </div>
 </template>
