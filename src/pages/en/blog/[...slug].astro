@@ -9,6 +9,8 @@ import { getTranslations } from '../../../i18n';
 import { getCollection } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { wstawWykresy } from '../../../lib/charts';
+import { podmienArchiwum, type MapaArchiwum } from '../../../lib/archiwum';
+import archiwumLinkow from '../../../data/archiwum-linkow.json';
 import '../../../styles/blog.css';
 
 export async function getStaticPaths() {
@@ -21,11 +23,12 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 
 const processor = await createMarkdownProcessor();
+const mapaArchiwum = archiwumLinkow as MapaArchiwum;
 const levels = await Promise.all(
   post.data.levels.map(async (lvl) => ({
     name: lvl.name,
     audience: lvl.audience,
-    html: wstawWykresy((await processor.render(lvl.body)).code, post.data.charts),
+    html: podmienArchiwum(wstawWykresy((await processor.render(lvl.body)).code, post.data.charts), mapaArchiwum),
   }))
 );
 

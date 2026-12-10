@@ -9,6 +9,8 @@ import { getTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { wstawWykresy } from '../../lib/charts';
+import { podmienArchiwum, type MapaArchiwum } from '../../lib/archiwum';
+import archiwumLinkow from '../../data/archiwum-linkow.json';
 import { wstawOferte } from '../../lib/oferta';
 import '../../styles/blog.css';
 
@@ -22,14 +24,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 
 const processor = await createMarkdownProcessor();
+const mapaArchiwum = archiwumLinkow as MapaArchiwum;
 const levels = await Promise.all(
   post.data.levels.map(async (lvl) => ({
     name: lvl.name,
     audience: lvl.audience,
-    html: wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
+    html: podmienArchiwum(
+      wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
+      mapaArchiwum
+    ),
   }))
 );
-const footerHtml = post.data.footer ? (await processor.render(wstawOferte(post.data.footer))).code : '';
+const footerHtml = post.data.footer
+  ? podmienArchiwum((await processor.render(wstawOferte(post.data.footer))).code, mapaArchiwum)
+  : '';
 
 // Plain text for text-to-speech: strip code blocks, then tags/entities.
 const stripForSpeech = (html: string) =>
