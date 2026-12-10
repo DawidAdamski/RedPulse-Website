@@ -1,0 +1,31 @@
+# Kontrola linków wewnętrznych na każdym PR: buduje stronę i sprawdza, czy
+# każdy link do naszych stron, plików i kotwic trafia w coś, co istnieje.
+# Nie jest wymaganym checkiem w ochronie gałęzi: artykuły scala automat
+# publikacji o zadanej godzinie, a czerwony wynik to sygnał dla właściciela.
+name: Linki wewnętrzne
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linki:
+    runs-on: ubuntu-latest
+    container: oven/bun:1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Zależności
+        run: bun install --frozen-lockfile
+
+      - name: Testy
+        run: bun test
+
+      - name: Build
+        run: bun run build
+
+      - name: Kontrola linków
+        run: bun run links
