@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" width="1180" height="400" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Oś czasu zmiany w harnessie Kalety</title>
+<desc id="d">Dwanaście momentów w życiu zmiany, od edycji przez agenta po produkcję. Dla każdego zaznaczone sprawdzenia statyczne i dynamiczne. Luki: brak sprawdzeń dynamicznych przy edycji i commicie, brak testu dymnego przy wydaniu, nic przy aktualizacji modelu lub narzędzi agenta, statyczne poza repozytorium na produkcji.</desc>
+<rect width="1180" height="400" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Oś czasu zmiany: co sprawdzam w każdym momencie</text>
+<text x="40" y="56" font-size="12" fill="#554d48">Kaleta po poprawkach · pełne kółko: jest sprawdzenie · czerwony pierścień: luka</text>
+<line x1="130" y1="110" x2="1110" y2="110" stroke="#1f2a44" stroke-width="2"/>
+<path d="M1110,104 L1122,110 L1110,116 z" fill="#1f2a44"/>
+<text x="40" y="219" font-size="13" font-weight="600" fill="#17120f">statycznie</text>
+<line x1="130" y1="215" x2="1110" y2="215" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="40" y="319" font-size="13" font-weight="600" fill="#17120f">dynamicznie</text>
+<line x1="130" y1="315" x2="1110" y2="315" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="150.0" y1="110" x2="150.0" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="150.0" cy="110" r="5" fill="#1f2a44"/>
+<text x="150.0" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">edycja</text>
+<text x="150.0" y="91" font-size="11" fill="#554d48" text-anchor="middle">agenta</text>
+<circle cx="150.0" cy="215" r="8" fill="#1f2a44"/>
+<text x="150.0" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">blokada plików</text>
+<circle cx="150.0" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="150.0" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">brak</text>
+<line x1="236.36363636363637" y1="110" x2="236.36363636363637" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="236.36363636363637" cy="110" r="5" fill="#1f2a44"/>
+<text x="236.36363636363637" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">koniec</text>
+<text x="236.36363636363637" y="91" font-size="11" fill="#554d48" text-anchor="middle">pracy agenta</text>
+<circle cx="236.36363636363637" cy="215" r="8" fill="#1f2a44"/>
+<text x="236.36363636363637" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">krytyk LLM</text>
+<circle cx="236.36363636363637" cy="315" r="8" fill="#1f2a44"/>
+<text x="236.36363636363637" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">verify.sh</text>
+<text x="236.36363636363637" y="355" font-size="10.5" fill="#554d48" text-anchor="middle">e2e</text>
+<line x1="322.72727272727275" y1="110" x2="322.72727272727275" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="322.72727272727275" cy="110" r="5" fill="#1f2a44"/>
+<text x="322.72727272727275" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">commit</text>
+<circle cx="322.72727272727275" cy="215" r="8" fill="#1f2a44"/>
+<text x="322.72727272727275" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">ruff</text>
+<text x="322.72727272727275" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">gitleaks</text>
+<circle cx="322.72727272727275" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="322.72727272727275" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">brak</text>
+<line x1="409.09090909090907" y1="110" x2="409.09090909090907" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="409.09090909090907" cy="110" r="5" fill="#1f2a44"/>
+<text x="409.09090909090907" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">push</text>
+<circle cx="409.09090909090907" cy="215" r="8" fill="#1f2a44"/>
+<text x="409.09090909090907" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">mypy</text>
+<text x="409.09090909090907" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">import-linter</text>
+<circle cx="409.09090909090907" cy="315" r="8" fill="#1f2a44"/>
+<text x="409.09090909090907" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">testy szybkie</text>
+<line x1="495.45454545454544" y1="110" x2="495.45454545454544" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="495.45454545454544" cy="110" r="5" fill="#1f2a44"/>
+<text x="495.45454545454544" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">PR</text>
+<circle cx="495.45454545454544" cy="215" r="8" fill="#1f2a44"/>
+<text x="495.45454545454544" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">CodeQL</text>
+<text x="495.45454545454544" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">AI review</text>
+<circle cx="495.45454545454544" cy="315" r="8" fill="#1f2a44"/>
+<text x="495.45454545454544" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">obraz</text>
+<text x="495.45454545454544" y="355" font-size="10.5" fill="#554d48" text-anchor="middle">Trivy</text>
+<line x1="581.8181818181818" y1="110" x2="581.8181818181818" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="581.8181818181818" cy="110" r="5" fill="#1f2a44"/>
+<text x="581.8181818181818" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">merge</text>
+<text x="581.8181818181818" y="91" font-size="11" fill="#554d48" text-anchor="middle">do main</text>
+<circle cx="581.8181818181818" cy="215" r="8" fill="#1f2a44"/>
+<text x="581.8181818181818" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">archiwum planu</text>
+<circle cx="581.8181818181818" cy="315" r="8" fill="#1f2a44"/>
+<text x="581.8181818181818" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">testy wolne</text>
+<line x1="668.1818181818181" y1="110" x2="668.1818181818181" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="668.1818181818181" cy="110" r="5" fill="#1f2a44"/>
+<text x="668.1818181818181" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">wydanie</text>
+<circle cx="668.1818181818181" cy="215" r="8" fill="#1f2a44"/>
+<text x="668.1818181818181" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">SBOM</text>
+<text x="668.1818181818181" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">provenance</text>
+<circle cx="668.1818181818181" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="668.1818181818181" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">brak</text>
+<line x1="754.5454545454545" y1="110" x2="754.5454545454545" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="754.5454545454545" cy="110" r="5" fill="#1f2a44"/>
+<text x="754.5454545454545" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">nocą</text>
+<circle cx="754.5454545454545" cy="215" r="8" fill="#1f2a44"/>
+<text x="754.5454545454545" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">audyt zależności</text>
+<circle cx="754.5454545454545" cy="315" r="8" fill="#1f2a44"/>
+<text x="754.5454545454545" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">pełne testy</text>
+<line x1="840.9090909090909" y1="110" x2="840.9090909090909" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="840.9090909090909" cy="110" r="5" fill="#1f2a44"/>
+<text x="840.9090909090909" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">przed wyd.</text>
+<text x="840.9090909090909" y="91" font-size="11" fill="#554d48" text-anchor="middle">ręcznie</text>
+<circle cx="840.9090909090909" cy="215" r="8" fill="#1f2a44"/>
+<text x="840.9090909090909" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">TLS</text>
+<circle cx="840.9090909090909" cy="315" r="8" fill="#1f2a44"/>
+<text x="840.9090909090909" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">ZAP</text>
+<text x="840.9090909090909" y="355" font-size="10.5" fill="#554d48" text-anchor="middle">fuzzing</text>
+<line x1="927.2727272727273" y1="110" x2="927.2727272727273" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="927.2727272727273" cy="110" r="5" fill="#1f2a44"/>
+<text x="927.2727272727273" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">aktualizacja</text>
+<text x="927.2727272727273" y="91" font-size="11" fill="#554d48" text-anchor="middle">zależności</text>
+<circle cx="927.2727272727273" cy="215" r="8" fill="#1f2a44"/>
+<text x="927.2727272727273" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">Dependabot</text>
+<circle cx="927.2727272727273" cy="315" r="8" fill="#1f2a44"/>
+<text x="927.2727272727273" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">CI na PR</text>
+<line x1="1013.6363636363636" y1="110" x2="1013.6363636363636" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="1013.6363636363636" cy="110" r="5" fill="#1f2a44"/>
+<text x="1013.6363636363636" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">aktualizacja</text>
+<text x="1013.6363636363636" y="91" font-size="11" fill="#554d48" text-anchor="middle">modelu/agenta</text>
+<circle cx="1013.6363636363636" cy="215" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="1013.6363636363636" y="241" font-size="10.5" fill="#c1272d" text-anchor="middle">brak</text>
+<circle cx="1013.6363636363636" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="1013.6363636363636" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">brak</text>
+<line x1="1100.0" y1="110" x2="1100.0" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="1100.0" cy="110" r="5" fill="#1f2a44"/>
+<text x="1100.0" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">produkcja</text>
+<circle cx="1100.0" cy="215" r="8" fill="#fff" stroke="#554d48" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="1100.0" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">poza repo</text>
+<circle cx="1100.0" cy="315" r="8" fill="#1f2a44"/>
+<text x="1100.0" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">zdarzenia błędów</text>
+</svg>

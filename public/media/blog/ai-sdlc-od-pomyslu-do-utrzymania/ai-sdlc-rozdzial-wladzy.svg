@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" width="1180" height="400" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Rozdział władzy w harnessie Kalety</title>
+<desc id="d">Agent pisze kod. Krytyk szuka problemów z dowodem plik i linia, ale nie wydaje werdyktu. Sędzia, hook Stop, zbiera dowody i decyduje według profilu podpisanego przez właściciela: block i agent pracuje dalej, exhausted po sześciu próbach albo escalated. Każda decyzja trafia do dziennika z łańcuchem skrótów.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#554d48"/></marker></defs>
+<rect width="1180" height="400" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Kto pisze, kto szuka, kto decyduje</text>
+<text x="40" y="56" font-size="12" fill="#554d48">agent nie ocenia sam siebie; sędzia stosuje zasady człowieka zapisane w profilu</text>
+<rect x="40" y="100" width="230" height="120" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="56" y="128" font-size="14.5" font-weight="700" fill="#17120f" text-anchor="start">Agent</text>
+<text x="56" y="152" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">pisze kod według planu</text>
+<text x="56" y="170" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">nie ocenia sam siebie</text>
+<rect x="340" y="100" width="250" height="120" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="356" y="128" font-size="14.5" font-weight="700" fill="#17120f" text-anchor="start">Krytyk</text>
+<text x="356" y="152" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">szuka problemów</text>
+<text x="356" y="170" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">dowód: plik:linia w diffie</text>
+<text x="356" y="188" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">werdyktu nie wydaje</text>
+<rect x="660" y="100" width="250" height="150" rx="8" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="676" y="128" font-size="14.5" font-weight="700" fill="#fff" text-anchor="start">Sędzia (hook Stop)</text>
+<text x="676" y="152" font-size="12.5" font-weight="400" fill="#e8e3de" text-anchor="start">gate.py zbiera dowody</text>
+<text x="676" y="170" font-size="12.5" font-weight="400" fill="#e8e3de" text-anchor="start">kryteria, verify.sh, weta</text>
+<text x="676" y="188" font-size="12.5" font-weight="400" fill="#e8e3de" text-anchor="start">porównuje wynik krytyka</text>
+<text x="676" y="206" font-size="12.5" font-weight="400" fill="#e8e3de" text-anchor="start">z progiem z profilu</text>
+<rect x="960" y="100" width="180" height="150" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="976" y="128" font-size="14.5" font-weight="700" fill="#17120f" text-anchor="start">Dziennik</text>
+<text x="976" y="152" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">każda decyzja</text>
+<text x="976" y="170" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">tylko dopisywanie</text>
+<text x="976" y="188" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">łańcuch skrótów</text>
+<rect x="660" y="290" width="250" height="80" rx="8" fill="#f7f4f1" stroke="#c1272d" stroke-width="1.5"/>
+<text x="676" y="318" font-size="14.5" font-weight="700" fill="#17120f" text-anchor="start">Profil</text>
+<text x="676" y="342" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">podpisuje właściciel:</text>
+<text x="676" y="360" font-size="12.5" font-weight="400" fill="#554d48" text-anchor="start">klasy ryzyka, progi, autonomia</text>
+<line x1="270" y1="160" x2="336" y2="160" stroke="#554d48" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="303" y="150" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="middle">diff</text>
+<line x1="590" y1="160" x2="656" y2="160" stroke="#554d48" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="623" y="150" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="middle">odsetek</text>
+<line x1="910" y1="175" x2="956" y2="175" stroke="#554d48" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="785" y1="290" x2="785" y2="254" stroke="#c1272d" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M700,250 C700,300 155,300 155,224" fill="none" stroke="#554d48" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="400" y="312" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">„block” z powodem: agent pracuje dalej</text>
+<text x="400" y="330" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">po 6 próbach „exhausted”, gdy sędzia nie ruszy: „escalated”</text>
+</svg>
