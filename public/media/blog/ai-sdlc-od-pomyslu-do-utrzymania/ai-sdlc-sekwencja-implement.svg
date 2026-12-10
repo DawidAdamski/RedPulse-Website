@@ -4,7 +4,7 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c1272d"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#554d48"/></marker></defs>
 <rect width="1180" height="720" fill="#fff"/>
 <text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">/implement-plan w Kalecie, krok po kroku</text>
-<text x="40" y="56" font-size="12" fill="#554d48">pytania padają przy wyborze planu; potem agent pracuje sam, a o końcu pracy decyduje sędzia</text>
+<text x="40" y="56" font-size="12" fill="#554d48">pytania padają przed startem, przy pisaniu planu; potem agent pracuje sam, a o końcu pracy decyduje sędzia</text>
 <rect x="40" y="80" width="140" height="44" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
 <text x="110" y="107" font-size="13.5" font-weight="700" fill="#1f2a44" text-anchor="middle">Ja</text>
 <line x1="110" y1="124" x2="110" y2="690" stroke="#e2dbd4" stroke-width="1.5" stroke-dasharray="4 4"/>

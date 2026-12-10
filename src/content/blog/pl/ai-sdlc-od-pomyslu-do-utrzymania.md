@@ -40,18 +40,18 @@ levels:
 
       Agent nie jest tu winny. Bez specyfikacji generuje cokolwiek, a robi to szybko, więc w złą stronę też dojeżdża w godzinę.
 
-      Do tego dochodzi zasada Pareto. Agent bardzo szybko dowozi pierwsze 80%. Wspomniani już Patoarchitekci omawiają ten problem w tym samym odcinku 204 i wskazują, że największą udręką są pozostałe 20%: przy frameworkach i bibliotekach agent zrobi „te pierwsze 80%”, a resztę będziesz poprawiał i przeklinał <a class="ref" href="#zrodlo-1">[1]</a>. Kusi, żeby te 80% wydać jako produkt. Taki niedokończony produkt zemści się przy utrzymaniu, bo nikt nie wie, czego w nim brakuje, i nie da się go utrzymać.
+      Do tego dochodzi zasada Pareto, czyli 80% efektu z 20% pracy. Agent bardzo szybko dowozi pierwsze 80%. Wspomniani już Patoarchitekci omawiają ten problem w tym samym odcinku 204 i wskazują, że największą udręką są pozostałe 20%: przy frameworkach i bibliotekach agent zrobi „te pierwsze 80%”, a resztę będziesz poprawiał i przeklinał <a class="ref" href="#zrodlo-1">[1]</a>. Kusi, żeby te 80% wydać jako produkt. Taki niedokończony produkt zemści się przy utrzymaniu, bo nikt nie wie, czego w nim brakuje, i nie da się go utrzymać.
 
-      Cory Doctorow, pisarz i publicysta technologiczny, ma na podobne psucie się słowo: **enshittification**. Opisał nim, jak umierają platformy internetowe: najpierw są dobre dla użytkowników, potem wykorzystują użytkowników na korzyść klientów biznesowych, a na końcu wyciskają klientów biznesowych, żeby całą wartość zabrać dla siebie <a class="ref" href="#zrodlo-4">[4]</a>. U Doctorowa ktoś psuje platformę celowo, dla zysku. Niedokończone 80% psuje się bez niczyjej złej woli, ale efekt widzę podobny: każda szybka łatka dokleja się do kodu, którego nikt nie rozumie, i produkt z wydania na wydanie jest gorszy dla użytkownika. Doctorow pisze o tym w eseju „Code is a liability (not an asset)”: im dłużej system działa, tym więcej długu technicznego w sobie niesie, a „AI can write code, but AI can't do software engineering” <a class="ref" href="#zrodlo-5">[5]</a>.
+      Cory Doctorow, pisarz i publicysta technologiczny, ma na podobne psucie się słowo: **enshittification**. Opisał nim, jak umierają platformy internetowe: najpierw są dobre dla użytkowników, potem wykorzystują użytkowników na korzyść klientów biznesowych, a na końcu wyciskają klientów biznesowych, żeby całą wartość zabrać dla siebie <a class="ref" href="#zrodlo-4">[4]</a>. U Doctorowa ktoś psuje platformę celowo, dla zysku. Niedokończone 80% psuje się bez niczyjej złej woli, ale efekt widzę podobny: każda szybka łatka dokleja się do kodu, którego nikt nie rozumie, i produkt z wydania na wydanie jest gorszy dla użytkownika. Doctorow pisze o tym w eseju „Code is a liability (not an asset)”: im dłużej system działa, tym więcej długu technicznego (piszę o nim niżej) w sobie niesie, a „AI can write code, but AI can't do software engineering” <a class="ref" href="#zrodlo-5">[5]</a>.
 
       <aside class="ramka ramka-ciekawostka">
       <p class="ramka-tytul">Ciekawostka</p>
 
-      Słowo enshittification przyjęło się szybko. American Dialect Society wybrało je słowem roku 2023 <a class="ref" href="#zrodlo-6">[6]</a>, a australijski słownik Macquarie słowem roku 2024 <a class="ref" href="#zrodlo-7">[7]</a>. Po polsku mówi się „gównowacenie”. Pod takim tytułem wydawnictwo Otwarte wydało w sierpniu 2026 przekład książki Doctorowa: „Gównowacenie. Jak cyfrowi giganci zmieniają nasz świat na gorsze” <a class="ref" href="#zrodlo-8">[8]</a>.
+      Słowo enshittification przyjęło się szybko. American Dialect Society wybrało je słowem roku 2023 <a class="ref" href="#zrodlo-6">[6]</a>, a australijski słownik Macquarie słowem roku 2024 <a class="ref" href="#zrodlo-7">[7]</a>. Polskim odpowiednikiem jest „gównowacenie”. Pod takim tytułem wydawnictwo Otwarte wydało w sierpniu 2026 przekład książki Doctorowa: „Gównowacenie. Jak cyfrowi giganci zmieniają nasz świat na gorsze” <a class="ref" href="#zrodlo-8">[8]</a>.
 
       </aside>
 
-      Pracę z agentem, w której inżynier nadal pilnuje kodu, Willison nazwał **vibe engineeringiem**, a Kent Beck, twórca TDD (test-driven development: najpierw test, potem kod), augmented codingiem. Kod nadal pisze agent, ale Beck pilnuje kodu, jego złożoności, testów i ich pokrycia <a class="ref" href="#zrodlo-9">[9]</a>. Willison zauważa, że narzędzia AI wzmacniają wiedzę, którą inżynier już ma <a class="ref" href="#zrodlo-10">[10]</a>. Senior z agentem pracuje szybciej, a ktoś bez tej wiedzy szybciej produkuje problemy.
+      Pracę z agentem, w której inżynier nadal pilnuje kodu, Willison nazwał **vibe engineeringiem** <a class="ref" href="#zrodlo-9">[9]</a>, a Kent Beck, twórca TDD (test-driven development: najpierw test, potem kod), augmented codingiem. Kod nadal pisze agent, ale Beck pilnuje kodu, jego złożoności, testów i ich pokrycia <a class="ref" href="#zrodlo-10">[10]</a>. Willison zauważa, że narzędzia AI wzmacniają wiedzę, którą inżynier już ma <a class="ref" href="#zrodlo-9">[9]</a>. Senior z agentem pracuje szybciej, a ktoś bez tej wiedzy szybciej produkuje problemy.
 
       | | Vibe coding | Podejście inżynierskie |
       |---|---|---|
@@ -86,9 +86,9 @@ levels:
       <figcaption>Trzy warstwy dokumentów zbiegają się w kontrakt, a kontrakt zasila pętlę. Numery kroków odsyłają do drugiej części tekstu.</figcaption>
       </figure>
 
-      Nie każdy projekt potrzebuje wszystkich dokumentów. Dzielę je na trzy poziomy, a każdy wyższy zawiera niższe:
+      Nie każdy projekt potrzebuje wszystkich dokumentów. Dzielę je na trzy szczeble, a każdy wyższy zawiera niższe:
 
-      | Poziom | Kiedy | Co dochodzi |
+      | Szczebel | Kiedy | Co dochodzi |
       |---|---|---|
       | Maksimum | wiele usług, regulacje, dane wrażliwe, ryzyko krytyczne | kontrakty między usługami, model zagrożeń, wymagania regulacyjne i opis integracji, każdy scenariusz powiązany z testem, lista składników oprogramowania (SBOM, software bill of materials) przy każdym wydaniu |
       | Optimum | produkt, który ma żyć latami, albo praca zespołu | PRD, czyli dokument wymagań produktu, z zakresem pierwszej wersji, słownik dziedziny i scenariusze zachowania, wymagania niefunkcjonalne, decyzje architektoniczne (ADR) i opis stosu technologii, środowisko testowe stawiane jednym poleceniem |
@@ -96,12 +96,12 @@ levels:
 
       <figure>
       <a class="fig-zoom" href="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-piramida-dokumentow.svg" target="_blank" rel="noopener" title="Otwórz w pełnym rozmiarze"><img src="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-piramida-dokumentow.svg" alt="Piramida dokumentów: u podstawy minimum dla każdego projektu, wyżej optimum dla produktu na lata, na szczycie maksimum przy wielu usługach, regulacjach i ryzyku krytycznym" loading="lazy"></a>
-      <figcaption>Im wyżej, tym mniej projektów potrzebuje danego poziomu. Każdy dokument opisuję w poziomie 2.</figcaption>
+      <figcaption>Im wyżej, tym mniej projektów potrzebuje danego szczebla. Każdy dokument opisuję w drugiej części tekstu (Poziom 2).</figcaption>
       </figure>
 
       ### Dlaczego dokumenty idą na początek
 
-      Ludzie też wypełniają dziury domysłami. W odcinku 211 Łukasz dał Szymonowi do rozwiązania na żywo zadanie z własnego projektu: narzędzie do przeszukiwania logów firewalli. Szymon od początku zakładał, że będzie „full agentic”. Okazało się, że korzysta z niego człowiek, który odpala zapytania wtedy, kiedy czegoś potrzebuje. Łukasz odpowiedział mu trzema słowami: „i nie dopytałeś” <a class="ref" href="#zrodlo-19">[19]</a>.
+      Ludzie też wypełniają dziury domysłami. W odcinku 211 Łukasz dał Szymonowi do rozwiązania na żywo zadanie z własnego projektu: narzędzie do przeszukiwania logów firewalli. Szymon od początku zakładał, że będzie „full agentic”, czyli w całości oparte na agentach. Okazało się, że korzysta z niego człowiek, który odpala zapytania wtedy, kiedy czegoś potrzebuje. Łukasz odpowiedział mu trzema słowami: „i nie dopytałeś” <a class="ref" href="#zrodlo-19">[19]</a>.
 
       Agent robi to samo, tylko szybciej. Jeśli w dokumentach nie ma, kto jest użytkownikiem, założy jedno i zbuduje pod to cały system. Sam z siebie nie dopyta.
 
@@ -227,7 +227,7 @@ levels:
   - name: "Nurkowanie"
     audience: "Dla zespołu, który już pracuje z agentami i chce poukładać cały cykl, od pomysłu do utrzymania"
     body: |
-      Idę w kolejności, w jakiej to robię. Krok zero to przygotowanie projektu. Kroki od 1 do 4 to dokumenty i kontrakt. Krok 5 łączy obie części, bo dokumenty żyją dalej po starcie. Kroki od 6 do 14 to pętla w harnessie, od pierwszej linii kodu po utrzymanie i sprawdzanie cudzych paczek. Każdy krok kończy się ramką „Do zapamiętania”. Razem dają zestaw wytycznych, który można przenieść do kontraktu dla agenta.
+      Idę w kolejności, w jakiej to robię. Krok zero to przygotowanie projektu. Kroki od 1 do 4 to dokumenty i kontrakt. Krok 5 łączy obie części, bo dokumenty żyją dalej po starcie. Kroki od 6 do 14 to pętla w harnessie, od pierwszej linii kodu po utrzymanie i sprawdzanie cudzych paczek. Każdy krok kończy się ramką „Do zapamiętania”. Razem dają zestaw wytycznych, który można przenieść do kontraktu dla agenta, czyli pliku, który agent czyta na starcie sesji (krok 4).
 
       <figure>
       <a class="fig-zoom" href="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-os-krokow.svg" target="_blank" rel="noopener" title="Otwórz w pełnym rozmiarze"><img src="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-os-krokow.svg" alt="Oś z krokami od 0 do 14: krok 0 fundament, klamra nad krokami 1–4 dokumenty i kontrakt, klamra nad krokami 6–14 pętla w harnessie, krok 5 połączony przerywaną linią z całym cyklem" loading="lazy"></a>
@@ -240,13 +240,13 @@ levels:
 
       Fundament to to samo, co obowiązywało w dobrych zespołach ludzi:
 
-      - środowisko testowe, które stawiam jednym poleceniem i które daje ten sam wynik u mnie, u agenta i w CI;
-      - bramki weryfikujące: lint, sprawdzanie typów, testy, skan sekretów i skan zależności;
+      - środowisko testowe, które stawiam jednym poleceniem i które daje ten sam wynik u mnie, u agenta i w CI (automatycznym potoku budowania i testów);
+      - bramki weryfikujące: lint (automatyczne sprawdzanie stylu i typowych błędów), sprawdzanie typów, testy, skan sekretów i skan zależności;
       - definicja ukończenia, czyli spisane warunki, kiedy zadanie jest skończone;
-      - ochrona gałęzi głównej i review przed merge'em;
+      - ochrona gałęzi głównej i review przed merge'em, czyli włączeniem zmiany do gałęzi głównej;
       - CI, które blokuje zmianę, a nie tylko o niej raportuje.
 
-      Nic z tego nie jest nowe. W odcinku 210 Patoarchitektów Łukasz i Szymon mówią, że Extreme Programming z 1996 roku zostaje aktualne w całości, a kto umie pracować z ludźmi, ten umie pracować z agentami <a class="ref" href="#zrodlo-30">[30]</a>. Simon Willison, programista piszący od lat o narzędziach AI, wymienia prawie tę samą listę jako to, co sprawia, że agenci działają: testy, plan przed kodem, dokumentacja, kontrola wersji, CI, lintery, code review i ręczne testy <a class="ref" href="#zrodlo-10">[10]</a>. Agent podnosi stawkę, bo pisze szybciej, niż człowiek przeczyta. Bez bramek błędy przechodzą hurtem.
+      Nic z tego nie jest nowe. W odcinku 210 Patoarchitektów Łukasz i Szymon mówią, że Extreme Programming z 1996 roku zostaje aktualne w całości, a kto umie pracować z ludźmi, ten umie pracować z agentami <a class="ref" href="#zrodlo-30">[30]</a>. Simon Willison, programista piszący od lat o narzędziach AI, wymienia prawie tę samą listę jako to, co sprawia, że agenci działają: testy, plan przed kodem, dokumentacja, kontrola wersji, CI, lintery, code review i ręczne testy <a class="ref" href="#zrodlo-9">[9]</a>. Agent podnosi stawkę, bo pisze szybciej, niż człowiek przeczyta. Bez bramek błędy przechodzą hurtem.
 
       Anthropic, firma, która robi modele Claude, w dobrych praktykach dla Claude Code, swojego agenta do kodowania w terminalu, dzieli instrukcje na dwa rodzaje. `CLAUDE.md`, plik z instrukcjami, który agent czyta na starcie, jest na wytyczne. Reguły bez wyjątków idą do hooków, czyli skryptów uruchamianych automatycznie przy akcjach agenta, reguł blokujących i ustawień zarządzanych <a class="ref" href="#zrodlo-40">[40]</a>. Przykładam to do fundamentu: jeśli coś ma się dziać zawsze, wymuszam to narzędziem, bo sam zapis w pliku nie wystarczy.
 
@@ -320,7 +320,7 @@ levels:
 
       W Kalecie warstwa biznesowa to trzy miejsca <a class="ref" href="#zrodlo-46">[46]</a>:
 
-      - `.ai/prd.md`, krótki PRD na 34 linie. Opisuje problem: chaos przy wielu kontach i przelewach wewnętrznych. Jedno z trzech kryteriów sukcesu to szybkie dodanie transakcji z klawiatury. Poza zakresem wymienia inwestycje, synchronizacja z bankiem przez PSD2 i podatki.
+      - `.ai/prd.md`, krótki PRD na 34 linie. Opisuje problem: chaos przy wielu kontach i przelewach wewnętrznych. Jedno z trzech kryteriów sukcesu to szybkie dodanie transakcji z klawiatury. Poza zakresem wymienia inwestycje, synchronizacja z bankiem przez PSD2 (unijną dyrektywę o usługach płatniczych, która otwiera konta bankowe dla zewnętrznych aplikacji) i podatki.
       - `.ai/mvp.md`, plan MVP w sześciu fazach. Jedno zdanie z niego to kontrakt w wersji zero: „Agents should implement these phases sequentially, asking for user review after completing each phase.”
       - `docs/bdd.md`, prawie 5,9 tysiąca linii scenariuszy. Każdy ma nad sobą identyfikator i tag, np. `KAL-TXN-001 @automated`. Tagi mówią o stanie: 455 scenariuszy jest zautomatyzowanych, 81 sprawdzanych ręcznie, 13 zaplanowanych, 14 usuniętych. Tag `@planned` plik opisuje jako backlog produktu w wykonywalnej formie. Scenariusze idą według rytmu pracy użytkownika (codzienne wpisy, cykl miesięczny, cykl roczny), a nie według ekranów.
 
@@ -361,7 +361,7 @@ levels:
 
       Nie zestarzała się za to ADR-32. Mówi, że widoki wołają serwisy bezpośrednio, a import-linter, narzędzie pilnujące, które moduły mogą importować które, w `pyproject.toml` wymusza to przy każdym pushu i w CI. Gdy decyzję sprawdza narzędzie, rozjazd od razu wywraca build. Decyzja zapisana tylko prozą rozjeżdża się po cichu.
 
-      Poprawki weszły w PR #471: ADR-3 ma status „superseded” z linkami w obie strony, ADR-35 i ADR-39 są „accepted” z datami, ADR-8 opisuje dzisiejszy stan <a class="ref" href="#zrodlo-47">[47]</a>. Automatycznego strażnika świeżości przy 39 plikach nie budowałem. Checklista przeglądu, czyli lista pytań, według której recenzent AI ocenia PR, dostała za to pytanie, czy zmiana zmienia decyzję z istniejącego ADR <a class="ref" href="#zrodlo-55">[55]</a>.
+      Poprawki weszły w PR #471 (pull request, czyli zgłoszeniu zmiany do włączenia): ADR-3 ma status „superseded” z linkami w obie strony, ADR-35 i ADR-39 są „accepted” z datami, ADR-8, wcześniej aktualna tylko częściowo, opisuje dzisiejszy stan <a class="ref" href="#zrodlo-47">[47]</a>. Automatycznego strażnika świeżości przy 39 plikach nie budowałem. Checklista przeglądu, czyli lista pytań, według której recenzent AI ocenia PR, dostała za to pytanie, czy zmiana zmienia decyzję z istniejącego ADR <a class="ref" href="#zrodlo-55">[55]</a>.
 
       </aside>
 
@@ -383,7 +383,7 @@ levels:
 
       Ostatnia warstwa to technika. Tu są specyfikacja i plan konkretnego zadania, testy jako specyfikacja i kontrakt narzędzi, z których korzysta system.
 
-      Testy jako specyfikacja to TDD (test-driven development: najpierw test, potem kod), które Kent Beck opisał w 2002 roku <a class="ref" href="#zrodlo-56">[56]</a>. Przy agentach ta technika dostaje nową rolę. Beck w tekście „Augmented Coding: Beyond the Vibes” opisuje, jak narzuca agentowi w instrukcjach rytm TDD: jeden czerwony test, minimum kodu, refaktor, osobne commity dla zmian struktury i zachowania <a class="ref" href="#zrodlo-9">[9]</a>. Test napisany przed kodem trzyma oczekiwania w miejscu, więc agent nie dopasuje ich do tego, co akurat napisał.
+      Testy jako specyfikacja to TDD (test-driven development: najpierw test, potem kod), które Kent Beck opisał w 2002 roku <a class="ref" href="#zrodlo-56">[56]</a>. Przy agentach ta technika dostaje nową rolę. Beck w tekście „Augmented Coding: Beyond the Vibes” opisuje, jak narzuca agentowi w instrukcjach rytm TDD: jeden czerwony test, minimum kodu, refaktor, osobne commity dla zmian struktury i zachowania <a class="ref" href="#zrodlo-10">[10]</a>. Test napisany przed kodem trzyma oczekiwania w miejscu, więc agent nie dopasuje ich do tego, co akurat napisał.
 
       Narzędzia do spec-driven development (SDD, pracy, w której kod wynika ze specyfikacji) układają tę warstwę po swojemu. Spec Kit, zestaw poleceń od GitHuba dla agentów, ma sekwencję od konstytucji projektu przez specyfikację, plan i zadania po implementację, a od czerwca 2026 także polecenie `converge`, które porównuje kod ze specyfikacją i dopisuje brakującą pracę jako nowe zadania <a class="ref" href="#zrodlo-13">[13]</a>. Kiro, edytor z agentem od AWS, trzyma każdą specyfikację w trzech plikach: wymagania, projekt i zadania <a class="ref" href="#zrodlo-15">[15]</a>. Red Hat na konferencji QCon AI opowiadał o agentowym SDLC, w którym korzysta m.in. z części Spec Kitu. Osobny agent rozbił tam 12 przerośniętych zgłoszeń na 44 dobrze określone <a class="ref" href="#zrodlo-17">[17]</a>.
 
@@ -493,7 +493,7 @@ levels:
 
       ### 5. Dokumenty żyją dalej
 
-      Dokumenty z kroków 1–4 piszę przed kodem, ale potem kod idzie swoją drogą. W krokach 2 i 4 widać, co się dzieje, gdy nikt ich nie aktualizuje: ADR-y z nieaktualnym statusem i kontrakt z regułami, które przeżyły swój powód. Dlatego po każdym merge'u dokumenty też dostają zmianę. Plan wraca do repozytorium jako zapis tego, co zrobiono. ADR dostaje nowy status albo następcę. Kontrakt zmienia się razem z kodem. Ręcznie nikt tego długo nie robi, więc warto oddać to automatowi.
+      Dokumenty z kroków 1–4 piszę przed kodem, ale potem kod idzie swoją drogą. W krokach 2 i 4 widać, co się dzieje, gdy nikt ich nie aktualizuje: ADR-y z nieaktualnym statusem i kontrakt z regułami, które przeżyły swój powód. Dlatego po każdym merge'u dokumenty też dostają zmianę. Plan trafia do archiwum jako zapis tego, co zrobiono. ADR dostaje nowy status albo następcę. Kontrakt zmienia się razem z kodem. Ręcznie nikt tego długo nie robi, więc warto oddać to automatowi.
 
       <aside class="ramka ramka-kaleta">
       <p class="ramka-tytul">Z Kalety</p>
@@ -504,9 +504,9 @@ levels:
 
       Dostawcy idą w tę samą stronę. GitHub na swojej konferencji Universe 2026 pokazał mechanizm (na razie w preview), który offline przegląda sesje agentów, wyciąga wnioski i dopisuje je do pamięci, a docelowo do instrukcji i skilli (spakowanych instrukcji do konkretnych zadań) w repozytorium. Łukasz i Szymon podsumowali, że narzędzie zdejmuje z ludzi to, czego i tak nie robią <a class="ref" href="#zrodlo-29">[29]</a>. Aktualizowanie dokumentów to dokładnie ta praca, którą się odkłada, więc dobrze, że ktoś ją automatyzuje.
 
-      Drugi wzorzec to osobny recenzent, który sprawdza wynik, zanim błąd pójdzie dalej. Anthropic pokazał go w czerwcu 2026 w Claude Science, środowisku pracy dla naukowców. Jeden agent tworzy treść, a osobny agent-recenzent sprawdza cytowania i obliczenia, wyłapuje liczby, których nie da się prześledzić, i wykresy niezgodne z kodem, który je wygenerował <a class="ref" href="#zrodlo-65">[65]</a>. Przy dokumentach projektu działa to tak samo: recenzent porównuje dokument z kodem.
+      Obok automatu po merge'u drugi wzorzec to osobny recenzent, który sprawdza wynik, zanim błąd pójdzie dalej. Anthropic pokazał go w czerwcu 2026 w Claude Science, środowisku pracy dla naukowców. Jeden agent tworzy treść, a osobny agent-recenzent sprawdza cytowania i obliczenia, wyłapuje liczby, których nie da się prześledzić, i wykresy niezgodne z kodem, który je wygenerował <a class="ref" href="#zrodlo-65">[65]</a>. Przy dokumentach projektu działa to tak samo: recenzent porównuje dokument z kodem.
 
-      Google udostępniło w październiku 2026, na licencji Apache 2.0, plugin Elephant-Goldfish Model do spec-driven development. Jedna długa sesja pisze z człowiekiem specyfikację, a recenzują ją subagenci ze świeżym kontekstem, którzy nie znają wcześniejszej rozmowy. Plugin ma też skill `egm-drift-report`, który porównuje dokumenty z aktualnym kodem <a class="ref" href="#zrodlo-66">[66]</a>. Metodę Elephant-Goldfish rozkładam na części w osobnym artykule: [„Elephant i Goldfish: jak recenzować plany AI świeżymi oczami”](/blog/elephant-goldfish-recenzja-planow/).
+      Google udostępniło w październiku 2026, na licencji Apache 2.0, plugin Elephant-Goldfish Model do pracy prowadzonej projektem (Google pisze „design-driven”), bliskiej SDD. Jedna długa sesja pisze z człowiekiem specyfikację, a recenzują ją subagenci ze świeżym kontekstem, którzy nie znają wcześniejszej rozmowy. Plugin ma też skill `egm-drift-report`, który porównuje dokumenty z aktualnym kodem <a class="ref" href="#zrodlo-66">[66]</a>. Metodę Elephant-Goldfish rozkładam na części w osobnym artykule: [„Elephant i Goldfish: jak recenzować plany AI świeżymi oczami”](/blog/elephant-goldfish-recenzja-planow/).
 
       <aside class="ramka ramka-wniosek">
       <p class="ramka-tytul">Do zapamiętania</p>
@@ -536,7 +536,7 @@ levels:
 
       <figure>
       <a class="fig-zoom" href="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-sekwencja-implement.svg" target="_blank" rel="noopener" title="Otwórz w pełnym rozmiarze"><img src="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-sekwencja-implement.svg" alt="Diagram sekwencji: ja, agent, hook protect-files, repozytorium, krytyk i sędzia; od wyboru planu przez uzbrojenie bramki, pętlę edycji i małych commitów, verify.sh i krytyka po decyzję sędziego block albo pass i raport bez pusha" loading="lazy"></a>
-      <figcaption>Jedna implementacja planu w Kalecie. Pytania padają tylko przy wyborze planu, o końcu pracy decyduje sędzia.</figcaption>
+      <figcaption>Jedna implementacja planu w Kalecie. Pytania padają przed startem, przy pisaniu planu, a o końcu pracy decyduje sędzia.</figcaption>
       </figure>
 
       <aside class="ramka ramka-wniosek">
@@ -572,7 +572,7 @@ levels:
       <figcaption>Każdy moment w życiu zmiany ma swoje sprawdzenia. Puste miejsca widać od razu.</figcaption>
       </figure>
 
-      Kilka nazw z tabeli: gitleaks szuka sekretów, actionlint sprawdza pliki workflowów, mypy sprawdza typy, CodeQL i Trivy szukają podatności (Trivy także w obrazach kontenerów), SBOM to lista składników wydania, a Dependabot to bot GitHuba, który proponuje aktualizacje zależności. Provenance to zapis, z czego i jak zbudowano obraz, a fuzzing to testowanie losowymi danymi wejściowymi. Te same narzędzia działają w kilku momentach. Hook pre-commit daje szybką odpowiedź, a CI daje pewność, że nikt hooka nie pominął. Wiersz „aktualizacja modelu albo narzędzi agenta” jest pusty także w Kalecie. Wracam do niego w kroku 13.
+      Kilka nazw z tabeli: gitleaks szuka sekretów, actionlint sprawdza pliki workflowów, mypy sprawdza typy, CodeQL i Trivy szukają podatności (Trivy także w obrazach kontenerów), SBOM to lista składników wydania, a Dependabot to bot GitHuba, który proponuje aktualizacje zależności. Provenance to zapis, z czego i jak zbudowano obraz, a fuzzing to testowanie losowymi danymi wejściowymi. Te same narzędzia działają w kilku momentach. Hook pre-commit daje szybką odpowiedź, a CI daje pewność, że nikt hooka nie pominął. Wiersz „aktualizacja modelu albo narzędzi agenta” jest w Kalecie pusty. Wracam do niego w kroku 13.
 
       <aside class="ramka ramka-wniosek">
       <p class="ramka-tytul">Do zapamiętania</p>
@@ -604,7 +604,7 @@ levels:
 
       Weryfikator może rozszerzać sam agent, jeśli wynik weryfikatora zostaje deterministyczny. Tak jest w Apache Iggy. Piotr Gankiewicz, gość odcinka 213, opowiadał o własnym symulatorze do deterministycznego testowania (DST, testów, które przy tych samych danych zawsze dają ten sam wynik). Modele językowe nauczyły się go używać i same dopisują kolejne symulacje, które sprawdzają sens kodu. To ten sam układ co w Kalecie: AI dopisuje testy, a sędzia i krytyk pilnują, żeby nie było green-washingu, czyli pomijania testów albo luzowania asercji, żeby wszystko świeciło na zielono. Agent rozszerza deterministyczny weryfikator, ale dopóki ktoś pilnuje, żeby go nie osłabiał, nie przekona go, że zły kod jest dobry. Różni nas narzędzie: w Iggy to symulator całego systemu, w Kalecie testy, sędzia i krytyk. Rozmówcy od razu zastrzegają, że metody formalne (matematyczne dowodzenie poprawności) i mocna symulacja to kierunek dla rzeczy infrastrukturalnych, a nie dla kodu biznesowego <a class="ref" href="#zrodlo-20">[20]</a>.
 
-      Harness zależy też od frameworka. Kaleta ma interfejs w NiceGUI i tu typy ani testy nie powiedzą, czy ekran wygląda jak makieta, czyli projekt graficzny ekranu przygotowany przed implementacją. Wyszło to przy zmianie wyglądu aplikacji. Program dowiózł 15 planów, a aplikacja nadal nie wyglądała jak makieta. 13 z nich powstało z opisu słownego i w ogóle nie otworzyło pliku makiety, a układ ekranu jest właśnie w tym pliku. Każdy plan zamykał porównanie jako `[manual]`, czyli wizualny przegląd właściciela, i żaden krok nie pokazał aplikacji obok makiety <a class="ref" href="#zrodlo-95">[95]</a>.
+      Harness zależy też od frameworka. Kaleta ma interfejs w NiceGUI (bibliotece interfejsu w Pythonie) i tu typy ani testy nie powiedzą, czy ekran wygląda jak makieta, czyli projekt graficzny ekranu przygotowany przed implementacją. Wyszło to przy zmianie wyglądu aplikacji. Pierwsze podejście do nowego wyglądu objęło 15 planów, a aplikacja nadal nie wyglądała jak makieta. 13 z nich powstało z opisu słownego i w ogóle nie otworzyło pliku makiety, a układ ekranu jest właśnie w tym pliku. Każdy plan zamykał porównanie jako `[manual]`, czyli wizualny przegląd właściciela, i żaden krok nie pokazał aplikacji obok makiety <a class="ref" href="#zrodlo-95">[95]</a>.
 
       Teraz robi to skrypt `restyle_fidelity.py`. Polecenie `shoot` robi zrzut makiety i aplikacji z danymi testowymi, w tej samej szerokości i motywie, i liczy średnią różnicę na siatce 4×4 kafelków. Polecenie `critique` uruchamia krytyka, tego samego typu co w kroku 6: sesję tylko do odczytu, która widzi oba zrzuty, makietę i kod widoku, ale nie rozmowę, w której ekran powstał. Krytyk zapisuje raport z wierszem na każdy element ekranu i statusem: zgodny, z odstępstwem albo do poprawy. Takie raporty ma 13 makiet Kalety. Przy innym frontendzie narzędzia do zrzutów będą inne, ale zasadę przenoszę bez zmian: model porównuje obraz z obrazem, a człowiek dostaje listę różnic.
 
@@ -638,7 +638,7 @@ levels:
 
       Inaczej podchodzi do tego zespół Apache Iggy. Zdarza mu się akceptować własne PR-y pisane z agentem na 10 tysięcy linii, bo to jedna spójna zmiana w serwerze i prawie 10 SDK (bibliotekach klienckich), a przed terminem wydania przyjmują ją od razu. Kto chce, sprawdza ją i poprawia później. Wobec zewnętrznych PR-ów są surowsi: PR w całości od agenta można zamknąć bez review, np. gdy w opisie został niewycięty fragment promptu <a class="ref" href="#zrodlo-20">[20]</a>. Projekt świadomie wybrał taki złoty środek. W systemie, który obsługuje pieniądze, byłby to błąd.
 
-      Zespół Claude Code w Anthropic zapisał podział w regułach. Zmiany niskiego ryzyka, jak dokumentacja i funkcje za feature flagą (przełącznikiem, który pozwala włączyć funkcję później), przechodzą bez człowieka. Średnie zatwierdza jedna osoba, wysokie dwie, a wrażliwe obszary, np. workflowy CI, zawsze człowiek. Po trzech rundach review autor ma przemyśleć implementację. Według Anthropic odsetek zmian, które trzeba było wycofać, spadł o ponad 40% <a class="ref" href="#zrodlo-105">[105]</a>. Łukasz i Szymon w odcinku 202, „Kto się podpisze pod kodem od AI?”, doszli do tego, że nie ma sensu przeglądać drobiazgów. Frontend, który nie jest krytyczny dla biznesu ani dla wizerunku i przechodzi testy, nie musi być czytany, pod warunkiem że backend dobrze waliduje dane <a class="ref" href="#zrodlo-106">[106]</a>. Opanuj.AI pisze o drugim końcu skali: bankowość i medycyna wymagają czytania każdej linijki, a w innych modułach analiza statyczna i dobre testy zdejmują sporą część review <a class="ref" href="#zrodlo-107">[107]</a>.
+      Zespół Claude Code w Anthropic zapisał podział w regułach. Zmiany niskiego ryzyka, jak dokumentacja i funkcje za feature flagą (przełącznikiem, który pozwala włączyć funkcję później), przechodzą bez człowieka. Średnie zatwierdza jedna osoba, wysokie dwie, a wrażliwe obszary, np. workflowy CI, zawsze człowiek. Po trzech rundach review autor ma przemyśleć implementację. Według Anthropic odsetek zmian, które trzeba było wycofać, spadł o ponad 40% <a class="ref" href="#zrodlo-105">[105]</a>. Łukasz i Szymon w odcinku 202, „Kto się podpisze pod kodem od AI?”, doszli do tego, że nie ma sensu przeglądać drobiazgów. Frontend, który nie jest krytyczny dla biznesu ani dla wizerunku i przechodzi testy, nie musi być czytany, pod warunkiem że backend dobrze waliduje dane <a class="ref" href="#zrodlo-106">[106]</a>. Przemek Smyrdek z bloga Opanuj.AI pisze o drugim końcu skali: bankowość i medycyna wymagają czytania każdej linijki, a w innych modułach analiza statyczna i dobre testy zdejmują sporą część review <a class="ref" href="#zrodlo-107">[107]</a>.
 
       Dlatego udział człowieka dobieram do ryzyka aplikacji i ryzyka konkretnej zmiany:
 
@@ -724,7 +724,7 @@ levels:
 
       </aside>
 
-      Opanuj.AI dokłada do tego dwie rzeczy. Plan ma mieć listę no-goes, czyli tego, czego w zmianie nie robimy, bo to chroni przed PR-em z 2000 linii zamiast 200. Testy muszą umieć zaświecić się na czerwono: agent robi poprawkę, potem celowo psuje poprawiony kod i sprawdza, czy test to wykryje <a class="ref" href="#zrodlo-107">[107]</a>.
+      Smyrdek dokłada do tego dwie rzeczy. Plan ma mieć listę no-goes, czyli tego, czego w zmianie nie robimy, bo to chroni przed PR-em z 2000 linii zamiast 200. Testy muszą umieć zaświecić się na czerwono: agent robi poprawkę, potem celowo psuje poprawiony kod i sprawdza, czy test to wykryje <a class="ref" href="#zrodlo-107">[107]</a>.
 
       <aside class="ramka ramka-wniosek">
       <p class="ramka-tytul">Do zapamiętania</p>
@@ -768,9 +768,7 @@ levels:
 
       ### 12. Wydanie
 
-      Przy wydaniu kod trafia do innych ludzi. Harness pilnuje tu wersji, changelogu, listy składników, pochodzenia artefaktu i licencji.
-
-      Listę składników nazywa się SBOM (software bill of materials). To spis wszystkiego, co siedzi w wydaniu, trochę jak skład na opakowaniu: jakie biblioteki, w jakich wersjach i na jakich licencjach. Gdy wychodzi podatność w popularnej bibliotece, po SBOM od razu widać, które wydania jej używają, bez przeszukiwania kodu.
+      Przy wydaniu kod trafia do innych ludzi. Harness pilnuje tu wersji, changelogu, listy składników z ich licencjami i pochodzenia artefaktu.
 
       <aside class="ramka ramka-kaleta">
       <p class="ramka-tytul">Z Kalety</p>
@@ -779,6 +777,8 @@ levels:
 
       </aside>
 
+      Listę składników nazywa się SBOM (software bill of materials). To spis wszystkiego, co siedzi w wydaniu, trochę jak skład na opakowaniu: jakie biblioteki, w jakich wersjach i na jakich licencjach. Gdy wychodzi podatność w popularnej bibliotece, po SBOM od razu widać, które wydania jej używają, bez przeszukiwania kodu.
+
       Coraz częściej SBOM jest obowiązkiem. Cyber Resilience Act (CRA), unijne rozporządzenie o cyberbezpieczeństwie produktów z elementami cyfrowymi, od 11 września 2026 wymaga zgłaszania aktywnie wykorzystywanych podatności, a główne obowiązki zaczną obowiązywać od 11 grudnia 2027 <a class="ref" href="#zrodlo-118">[118]</a>. Wśród wymagań jest identyfikacja i dokumentowanie komponentów, m.in. przez SBOM w powszechnie używanym, maszynowo czytelnym formacie, obejmujący co najmniej zależności najwyższego poziomu <a class="ref" href="#zrodlo-119">[119]</a>. ENISA, unijna agencja ds. cyberbezpieczeństwa, w doradztwie technicznym z października 2026 wskazuje jako najczęstsze formaty CycloneDX i SPDX <a class="ref" href="#zrodlo-120">[120]</a>. Nie badałem, czy Kaleta jako projekt jednej osoby w ogóle podlega CRA, i to nie jest porada prawna. SBOM i tak kosztował mnie dwie linie konfiguracji.
 
       Pochodzenie artefaktu (provenance, czyli zapis, z jakiego kodu i jak zbudowano wydanie) opisuje SLSA, framework poziomów bezpieczeństwa łańcucha dostaw, dziś w wersji 1.2, która obok ścieżki dla budowania dodała ścieżkę dla kodu źródłowego <a class="ref" href="#zrodlo-121">[121]</a>. Podpis obrazu daje Sigstore, otwarta infrastruktura do podpisywania artefaktów, z narzędziem Cosign <a class="ref" href="#zrodlo-122">[122]</a>.
@@ -786,7 +786,7 @@ levels:
       <aside class="ramka ramka-kaleta">
       <p class="ramka-tytul">Z Kalety</p>
 
-      Po PR #471 obrazy Kalety wypychane na `main`, przy tagach i wydaniach mają SBOM i provenance w trybie `mode=max`. SBOM tworzy przy budowaniu obrazu BuildKit, domyślnie skanerem opartym na Syft, w formacie SPDX, i dołącza go do obrazu jako atestację <a class="ref" href="#zrodlo-123">[123]</a>. Na PR obraz jest tylko ładowany lokalnie, więc atestacji tam nie ma, bo lokalne ładowanie ich nie przenosi <a class="ref" href="#zrodlo-47">[47]</a>. Podpisu Cosign świadomie nie dodałem. Najpierw trzeba wybrać między kluczem a podpisem bez klucza, opisać weryfikację dla osób, które same hostują Kaletę, i zdecydować, który rejestr podpisuję. Bez tego nikt nie umiałby podpisu sprawdzić.
+      Po PR #471 obrazy Kalety wypychane na `main`, przy tagach i wydaniach mają SBOM i provenance w trybie `mode=max`. SBOM tworzy przy budowaniu obrazu BuildKit, silnik budowania obrazów w Dockerze, domyślnie skanerem opartym na Syft, w formacie SPDX, i dołącza go do obrazu jako atestację <a class="ref" href="#zrodlo-123">[123]</a>. Na PR obraz jest tylko ładowany lokalnie, więc atestacji tam nie ma, bo lokalne ładowanie ich nie przenosi <a class="ref" href="#zrodlo-47">[47]</a>. Podpisu Cosign świadomie nie dodałem. Najpierw trzeba wybrać między kluczem a podpisem bez klucza, opisać weryfikację dla osób, które same hostują Kaletę, i zdecydować, który rejestr podpisuję. Bez tego nikt nie umiałby podpisu sprawdzić.
 
       </aside>
 
@@ -845,7 +845,7 @@ levels:
 
       Modele i narzędzia agenta to wiersz, który zostawał pusty w tabeli z kroku 7. Nowa wersja modelu albo agenta potrafi zmienić zachowanie tak samo jak nowa wersja biblioteki. Profil sędziego w Kalecie przewiduje kalibrację krytyka na zestawie znanych przypadków. Zestaw przypadków już jest, ale na wersji 0.11.0 nie było jeszcze raportu z kalibracji ani procedury, która uruchamia ją przy zmianie modelu. Zależności są pilnowane, model jeszcze nie, i podejrzewam, że w większości projektów jest podobnie.
 
-      Piotr Karwatka testował ostatnio harness Open Mercato, open source'owego frameworka do budowania aplikacji biznesowych, który rozwija z agentami, na małym modelu gpt-oss-20b, na laptopie z 32 GB RAM. Mały model czyta harness dosłownie i ujawnił błędy niewidoczne przy Claude, np. zmienioną składnię polecenia CLI do generowania migracji <a class="ref" href="#zrodlo-128">[128]</a>. Przy poprawianiu samego harnessu przydaje się dyscyplina z uczenia maszynowego: jedna zmiana naraz i zbiór zadań ukryty przed agentem, który proponuje poprawki. Tak NVIDIA opisuje pętlę w NeMo, swoim zestawie narzędzi do budowy i ulepszania agentów, w której błędy z zapisanych przebiegów stają się testami <a class="ref" href="#zrodlo-129">[129]</a>. Praca o RRSI (regularyzowanym samodoskonaleniu harnessów) pokazuje, co się dzieje bez takich ograniczeń: harness rozwijany przez samego agenta przeucza się na zadaniach treningowych i puchnie od zbędnej złożoności <a class="ref" href="#zrodlo-130">[130]</a>.
+      Piotr Karwatka opowiadał w odcinku 197 Patoarchitektów, jak testował harness Open Mercato, open source'owego frameworka do budowania aplikacji biznesowych, który rozwija z agentami, na małym modelu gpt-oss-20b, na laptopie z 32 GB RAM. Mały model czyta harness dosłownie i ujawnił błędy niewidoczne przy Claude, np. zmienioną składnię polecenia CLI do generowania migracji <a class="ref" href="#zrodlo-128">[128]</a>. Przy poprawianiu samego harnessu przydaje się dyscyplina z uczenia maszynowego: jedna zmiana naraz i zbiór zadań ukryty przed agentem, który proponuje poprawki. Tak NVIDIA opisuje pętlę w NeMo, swoim zestawie narzędzi do budowy i ulepszania agentów, w której błędy z zapisanych przebiegów stają się testami <a class="ref" href="#zrodlo-129">[129]</a>. Praca o RRSI (regularyzowanym samodoskonaleniu harnessów) pokazuje, co się dzieje bez takich ograniczeń: harness rozwijany przez samego agenta przeucza się na zadaniach treningowych i puchnie od zbędnej złożoności <a class="ref" href="#zrodlo-130">[130]</a>.
 
       Standardy też się zmieniają. Spec Kit w 2026 roku dostał polecenie `converge` i w części integracji zmienił zapis poleceń <a class="ref" href="#zrodlo-13">[13]</a>, a AGENTS.md w ciągu kilku miesięcy przeszedł od OpenAI do fundacji przy Linux Foundation <a class="ref" href="#zrodlo-61">[61]</a>. Kontrakt trzeba czasem przeczytać od nowa, tak jak czyta się changelog ważnej zależności.
 
@@ -913,13 +913,13 @@ levels:
       <figcaption>Rozdział władzy z ADR-39: kto pisze, kto szuka problemów i kto decyduje.</figcaption>
       </figure>
 
-      Ten sam podział ról opisuje Janusz Marcinkowski z Atos dla agentów, którzy sami podejmują działania. Doer proponuje działanie, Critic je kwestionuje i sprawdza ryzyko, dowody i skutki, a Judge decyduje, ile autonomii dać, na podstawie ryzyka, pewności i wpływu. Z tej kalibracji wychodzi pięć trybów, od pełnej autonomii po zatrzymanie, gdy działanie podlega wetu <a class="ref" href="#zrodlo-134">[134]</a>. Zbliżoną skalę ma Kaleta: cztery tryby autonomii od A do D z profilu sędziego, opisane niżej. Jak połączyć ten podział ról z recenzją planu, piszę w [artykule o Elephant i Goldfish](/blog/elephant-goldfish-recenzja-planow/).
+      Ten sam podział ról opisuje Janusz Marcinkowski z Atos dla agentów, którzy sami podejmują działania. Doer proponuje działanie, Critic je kwestionuje i sprawdza ryzyko, dowody i skutki, a Judge decyduje, ile autonomii dać, na podstawie ryzyka, pewności i wpływu. Z tej kalibracji wychodzi pięć trybów, od pełnej autonomii po zatrzymanie, gdy działanie podlega wetu <a class="ref" href="#zrodlo-134">[134]</a>. Zbliżoną skalę ma Kaleta: cztery tryby autonomii od A do D z profilu sędziego, opisane niżej. Jak połączyć ten podział ról z recenzją planu, piszę w [artykule o metodzie Elephant-Goldfish, w której plan recenzują agenci ze świeżym kontekstem,](/blog/elephant-goldfish-recenzja-planow/).
 
-      Sędzia to hook `Stop`, czyli skrypt uruchamiany w momencie, gdy agent chce zakończyć pracę. Działa tylko wtedy, gdy plan jest uzbrojony. Uruchamia `gate.py`, który zbiera dowody:
+      Sędzia to hook `Stop`, czyli skrypt uruchamiany w momencie, gdy agent chce zakończyć pracę. Działa tylko wtedy, gdy plan jest uzbrojony, czyli zapisany jako aktywny poleceniem `/implement-plan`. Uruchamia `gate.py`, który zbiera dowody:
 
       - czy przechodzą kryteria akceptacji z planu;
-      - czy przechodzi `verify.sh`, z testami e2e, jeśli zmieniły się widoki;
-      - czy w diffie nie ma „green-washingu”, czyli pomijanych testów, poluzowanych asercji albo nowych wyjątków w import-linterze;
+      - czy przechodzi `verify.sh`, skrypt uruchamiający wszystkie bramki, z testami e2e, jeśli zmieniły się widoki;
+      - czy w diffie nie ma „green-washingu”, czyli pomijanych testów, poluzowanych asercji albo nowych wyjątków w import-linterze, narzędziu pilnującym granic importów;
       - czy agent nie zmienił chronionych plików i nie wkleił sekretu (pięć wzorców, od kluczy AWS po tokeny Slacka);
       - czy jest świeży przebieg niezależnego krytyka.
 
@@ -929,7 +929,7 @@ levels:
 
       Krytyk dostaje wąskie pytania z pliku `docs/harness/critic-questions.toml`: czy zmiana trzyma się zakresu, czy serwisy mają testy, czy jest test regresji, czy logika nie wyciekła do widoków, czy izolacja gospodarstw jest zachowana. Każda odpowiedź wymaga dowodu w postaci `plik:linia` w diffie. Skrypt `review_gate.sh` uruchamia krytyka kilka razy, opcjonalnie raz na modelu z innej rodziny, i zwraca odsetek prób, które znalazły problem. Decyzję podejmuje sędzia, porównując ten odsetek z progiem z profilu.
 
-      Krytyk najlepiej działa na innym modelu niż agent, który pisał kod. Modele oceniające wolą własne odpowiedzi. W badaniu z konferencji NeurIPS 2024 GPT-3.5 Turbo, GPT-4 i Llama 2 oceniały swoje streszczenia wyżej niż cudze, choć ludzie uznawali je za równie dobre, a im lepiej model rozpoznawał własny tekst, tym mocniej go faworyzował <a class="ref" href="#zrodlo-136">[136]</a>. Do wielu sprawdzeń nie trzeba za to dużego modelu, jak Claude Fable czy Opus, ani w ogóle modelu. Kryteria akceptacji, green-washing w diffie, chronione pliki i sekrety sprawdza w Kalecie deterministyczny skrypt sędziego. Model jest potrzebny tam, gdzie trzeba ocenić sens zmiany. Moim zdaniem przy wąskich pytaniach krytyka często wystarczy mniejszy model, a duży zostaje na rzeczy, których nie da się zapisać jako reguły.
+      Krytyka warto uruchamiać na innym modelu niż agent, który pisał kod. Modele oceniające wolą własne odpowiedzi. W badaniu z konferencji NeurIPS 2024 GPT-3.5 Turbo, GPT-4 i Llama 2 oceniały swoje streszczenia wyżej niż cudze, choć ludzie uznawali je za równie dobre, a im lepiej model rozpoznawał własny tekst, tym mocniej go faworyzował <a class="ref" href="#zrodlo-136">[136]</a>. Badano streszczenia, a nie kod, ale moim zdaniem mechanizm jest ten sam. Do wielu sprawdzeń nie trzeba za to dużego modelu, jak Claude Fable czy Opus, największe modele Anthropic, ani w ogóle modelu. Kryteria akceptacji, green-washing w diffie, chronione pliki i sekrety sprawdza w Kalecie deterministyczny skrypt sędziego. Model jest potrzebny tam, gdzie trzeba ocenić sens zmiany. Moim zdaniem przy wąskich pytaniach krytyka często wystarczy mniejszy model, a duży zostaje na rzeczy, których nie da się zapisać jako reguły.
 
       Profil `docs/harness/profile.toml` podpisuje właściciel. Zawiera klasy ryzyka po ścieżkach, progi krytyka i tryb autonomii dla każdej klasy. Niskie ryzyko dostaje tryb A: zmianę można scalić z samym audytem. Średnie dostaje B: scalam po przeczytaniu notatki z decyzjami. Wysokie dostaje C: potrzebna jest moja akceptacja i próbka krytyka z innej rodziny modeli. D nie jest przypisany do klasy, to zatrzymanie, gdy zadziała weto. W profilu jest też notatka, że progi nie są jeszcze skalibrowane, więc do czasu raportu z kalibracji każda zmiana dostaje najwyżej tryb B.
 
@@ -949,15 +949,15 @@ levels:
 
       Trochę danych dało się wyciągnąć z historii gita. Od zapisania planu do jego archiwizacji po merge'u mija mediana jednego dnia, a blisko 60% planów przechodzi w ciągu doby. Za to statusy aktywnych planów kłamią: w dniu wydania 0.11.0 23 z 29 miało status „in-progress”, a 27 z 29 nikt nie dotknął od co najmniej dwóch tygodni. Szablon nie ma statusu „porzucony”, więc porzucony plan po prostu leży w katalogu.
 
-      Co według mnie warto mierzyć w każdym projekcie z agentami, razem z jednostką, w której to liczę:
+      Co według mnie warto mierzyć w każdym projekcie z agentami, razem z jednostką, w której warto ją liczyć:
 
-      | Miara | Jednostka | Jak liczę |
+      | Miara | Jednostka | Jak liczyć |
       |---|---|---|
       | Przebiegi bez interwencji człowieka | % przebiegów | przebiegi, które przeszły bramkę bez mojej pomocy, przez wszystkie przebiegi w miesiącu |
       | Próby do zakończenia planu | liczba prób, mediana | z dziennika sędziego, dla ukończonych planów |
-      | Czas od planu do merge'a | dni, mediana | od commita z planem do merge'a PR |
-      | Porzucone plany | liczba i % planów w miesiącu | każdy z nazwą i powodem |
-      | Koszt ukończonego planu | USD i tokeny na plan, mediana | z rachunku dostawcy albo z dziennika krytyka |
+      | Czas od planu do merge'a | dni, mediana | od commita z planem do archiwizacji planu po merge'u |
+      | Porzucone plany | liczba i % planów w miesiącu | plany bez commita od dwóch tygodni, każdy z nazwą i powodem |
+      | Koszt ukończonego planu | USD i tokeny na plan, mediana | z rachunku dostawcy (cały plan) i z dziennika krytyka (sama krytyka) |
       | Odrzucone PR-y od agenta | % PR-ów w miesiącu | z kategorią powodu: zakres, testy, architektura, bezpieczeństwo |
 
       Arjun Iyer, szef Signadot, firmy od środowisk testowych, proponuje mierzyć też samą weryfikację: czas do sygnału, odsetek błędów wykrytych dopiero po merge'u i liczbę zmian, które da się weryfikować naraz <a class="ref" href="#zrodlo-138">[138]</a>.
@@ -972,7 +972,7 @@ levels:
 
       Trzeci koszt to sam krytyk. Kilka prób na każdy plan, czasem na drugim modelu, to realne pieniądze przy dużej skali. Przy jednym projekcie i kilku planach tygodniowo to grosze. Przy zespole i nocnych pętlach trzeba to liczyć, a dziennik bramek jest dobrym miejscem, żeby zacząć.
 
-      Twarde liczby podaje benchmark FrontierHarness Eval v1.1 od firm Runta i Baseten: 22 konfiguracje harnessów, 5 modeli open-weight (z publicznie dostępnymi wagami) i 27 280 przebiegów. Ten sam model kosztował do 5× więcej zależnie od harnessu. Na nieudane przebiegi poszło 52,7% wydatków, na timeouty 11,8%, a na udane tylko 35,5%. Z kosztem udanego zadania istotnie korelowała tylko liczba kroków agenta <a class="ref" href="#zrodlo-139">[139]</a>. Liczby z praktyki podał Łukasz w odcinku 202 Patoarchitektów, przy płaceniu za tokeny, a nie za subskrypcję: DevOps przy normalnej pracy na modelach klasy Opus, najdroższych modelach Anthropic, to około 200–300 USD na osobę, a developerzy w okresie migracji starego .NET-u około 500–600 USD <a class="ref" href="#zrodlo-106">[106]</a>. Za jaki okres, w odcinku nie słychać, więc traktuję te kwoty jako rząd wielkości.
+      Twarde liczby podaje benchmark FrontierHarness Eval v1.1 od firm Runta i Baseten: 22 konfiguracje harnessów, 5 modeli open-weight (z publicznie dostępnymi wagami) i 27 280 przebiegów. Ten sam model kosztował do 5× więcej zależnie od harnessu. Na nieudane przebiegi poszło 52,7% wydatków, na timeouty 11,8%, a na udane tylko 35,5%. Z kosztem udanego zadania istotnie korelowała tylko liczba kroków agenta <a class="ref" href="#zrodlo-139">[139]</a>. Liczby z praktyki podał Łukasz w odcinku 202 Patoarchitektów, przy płaceniu za tokeny, a nie za subskrypcję: DevOps przy normalnej pracy na modelach klasy Opus to około 200–300 USD na osobę, a developerzy w okresie migracji starego .NET-u około 500–600 USD <a class="ref" href="#zrodlo-106">[106]</a>. Za jaki okres, w odcinku nie słychać, więc traktuję te kwoty jako rząd wielkości.
 
       <figure>
       <a class="fig-zoom" href="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-koszt-petli.svg" target="_blank" rel="noopener" title="Otwórz w pełnym rozmiarze"><img src="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-koszt-petli.svg" alt="Dwa wykresy: FrontierHarness Eval, wydatki 52,7% na nieudane przebiegi, 11,8% na timeouty, 35,5% na udane, ten sam model do 5 razy droższy zależnie od harnessu; odcinek 202, tokeny na osobę: DevOps 200–300 USD, developerzy przy migracji .NET 500–600 USD, okres nie podany" loading="lazy"></a>
@@ -1019,16 +1019,16 @@ levels:
 
       ### Dokąd to idzie: fabryki kodu i kod, który sam się odnawia
 
-      W jednej z rozmów ktoś opisał mi taki workflow na Kubernetesie. Codziennie pobierane są nowe publikacje z arXiv i sprawdzane względem codebase'u. Jeśli któraś pasuje, agent robi badanie, czy zmiana by pomogła. Potem ją implementuje, wypuszcza jako canary deployment, czyli najpierw na małą część ruchu, i po wygrzaniu automatycznie przenosi na produkcję. To ta sama idea co kod, który sam się odnawia. Nie mam publicznego źródła dla tego konkretnego wdrożenia, więc traktuj to jako relację z rozmowy.
+      W jednej z rozmów ktoś opisał mi taki workflow na Kubernetesie. Codziennie pobierane są nowe publikacje z arXiv i sprawdzane względem codebase'u. Jeśli któraś pasuje, agent robi badanie, czy zmiana by pomogła. Potem ją implementuje, wypuszcza jako canary deployment, czyli najpierw na małą część ruchu, i po wygrzaniu automatycznie przenosi na produkcję. To ta sama idea co kod, który sam się odnawia: system sam znajduje ulepszenie, sprawdza je i wdraża. Nie mam publicznego źródła dla tego konkretnego wdrożenia, więc traktuj to jako relację z rozmowy.
 
-      Addy Osmani, dziś w zespole Claude Code w Anthropic, wcześniej wiele lat w Google, definiuje software factory jako wiele równoległych pętli z agentami, zasilanych kolejką pracy i drenowanych przez bramkę review do produkcji. Przytacza to Arjun Iyer z Signadot, który dodaje, że ludzie trzymają specyfikacje i bramki, razem z danymi Anthropic: około 2 500 mergowanych zmian dziennie w maju i ponad 30 000 we wrześniu <a class="ref" href="#zrodlo-138">[138]</a>. W drugim tekście Iyer podaje, że we wrześniu ponad 40% PR-ów na GitHubie zaczynało się od szkicu agenta, wobec 17% w marcu <a class="ref" href="#zrodlo-151">[151]</a>.
+      Addy Osmani, dziś w zespole Claude Code w Anthropic, wcześniej wiele lat w Google, definiuje software factory jako wiele równoległych pętli z agentami, zasilanych kolejką pracy i drenowanych przez bramkę review do produkcji. Przytacza to Arjun Iyer z Signadot i dodaje, że ludzie trzymają specyfikacje i bramki. W tym samym tekście podaje dane Anthropic: około 2 500 mergowanych zmian dziennie w maju 2026 i ponad 30 000 we wrześniu <a class="ref" href="#zrodlo-138">[138]</a>. W drugim tekście Iyer podaje, że we wrześniu ponad 40% PR-ów na GitHubie zaczynało się od szkicu agenta, wobec 17% w marcu <a class="ref" href="#zrodlo-151">[151]</a>.
 
       <figure>
       <a class="fig-zoom" href="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-fabryka.svg" target="_blank" rel="noopener" title="Otwórz w pełnym rozmiarze"><img src="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-fabryka.svg" alt="Fabryka kodu: kolejka pracy zasila cztery równoległe pętle pisz, sprawdź, popraw, które przechodzą przez jedną bramkę review do produkcji; ludzie trzymają specyfikacje i bramki" loading="lazy"></a>
       <figcaption>Fabryka kodu w ujęciu Osmaniego: pętli może być wiele, bramka jest jedna.</figcaption>
       </figure>
 
-      Klocki takiej pętli są za to opisane publicznie:
+      Klocki pętli z tamtej rozmowy, od publikacji do wdrożenia, są za to opisane publicznie:
 
       - **Radar badań i pipeline od zgłoszenia do kodu.** Maintainerd to zestaw pluginów Claude Code dla maintainerów z radarem publikacji na arXiv i pipeline'em od zgłoszenia przez plan do implementacji. Człowiek zatwierdza plan, każdy PR przechodzi przez agenta przeglądu i przez autora, a harness nie pozwala pipeline'owi zrobić merge'a <a class="ref" href="#zrodlo-152">[152]</a>.
       - **Od publikacji do kodu.** researchswarm bierze publikacje i cel, a zwraca streszczenia, plan, kod i recenzję. Między każdym etapem wymaga zgody użytkownika. To mały projekt, raczej demonstracja <a class="ref" href="#zrodlo-153">[153]</a>.
@@ -1045,13 +1045,15 @@ levels:
 
       ### Pułapki
 
+      Pułapki zbierają wątki z drugiej części tekstu: kontrakt i subagentów (krok 4), SDD i Spec Kit (krok 3), makietę (krok 8) i podpis obrazu Cosignem (krok 12).
+
       - **Teatr specyfikacji.** Kryteria, których nikt nie wykonuje. W pierwszym podejściu do nowego wyglądu Kalety plany miały piętnaście ręcznych porównań z makietą i żadne nie zostało zrobione. Kryterium bez polecenia, które je sprawdzi, zamieniam na skrypt, jak `restyle_fidelity.py` z kroku 8, albo wykreślam.
       - **Sześć plików do jednego buga.** Pełny proces SDD dla poprawki w jednej linii, jak w tytule odcinka 205 Patoarchitektów. Proces dobieram do wielkości zmiany. W Kalecie drobiazg to jedna linia w `docs/plans/chores.md`, a nie plan; na wersji 0.11.0 ta skrzynka miała 111 pozycji.
       - **Review na pokaz.** „Approve”, bo testy są zielone i agent napisał, że wszystko działa. Kto zatwierdza wszystko, z czasem przestaje czytać, co opisują badania nad automation bias z poziomu 1 i kroku 9. W Kalecie checklista recenzenta AI każe prosić o zmiany, gdy w opisie PR brakuje wyniku kryteriów akceptacji (sam recenzent czeka na włączenie), a uwagę człowieka dobieram do ryzyka.
       - **Agent maskujący brak wymagań.** Zamiast ustaleń dostajemy szybki kod do ustaleń, których nie było. Łukasz i Szymon ujęli to tak, że agent pomoże nam nie mieć wymagań dalej <a class="ref" href="#zrodlo-29">[29]</a>. Polecenie `clarify` w Spec Kit dopyta tylko o luki, które agent sam zauważy, więc pytanie „dla kogo to jest” musi paść przy pisaniu dokumentów.
       - **Decyzja zapisana tylko prozą.** Rozjeżdża się z kodem po cichu. W Kalecie ADR-3 miał nieaktualny status, a ADR-32, którego pilnuje import-linter, był aktualny, bo każde złamanie od razu wywraca CI. Najważniejsze decyzje zapisuję więc tak, żeby sprawdzało je narzędzie.
       - **Reguła, która przeżyła swój powód.** Kontrakt starzeje się jak każdy dokument i trzeba go czytać od nowa. W Kalecie reguła mówiła o liście wyjątków import-lintera, której już nie było, a tabela subagentów miała 10 pozycji przy 12 w repozytorium. Agent czyta kontrakt na starcie każdej sesji, więc każdą nieaktualną regułę bierze za obowiązującą.
-      - **Status jako miara.** „In-progress” przy planie nietkniętym od miesiąca nic nie mówi. W dniu wydania Kalety 0.11.0 23 z 29 aktywnych planów miało ten status, a 27 z 29 nikt nie dotknął od co najmniej dwóch tygodni. Szablon nie ma statusu „porzucony”, więc porzucone plany trzeba nazwać i liczyć osobno, jak w tabeli z „Co mierzyć”.
+      - **Status jako miara.** „In-progress” przy planie nietkniętym od miesiąca nic nie mówi. W Kalecie większość aktywnych planów ma ten status, choć nikt ich nie rusza (liczby są w „Co mierzyć”). Porzucone plany trzeba więc nazwać i liczyć osobno.
       - **Pusty wiersz „aktualizacja modelu”.** Zależności są pilnowane, model i narzędzia agenta zwykle nie. Nowa wersja modelu potrafi zmienić zachowanie jak nowa wersja biblioteki: Piotr Karwatka, twórca frameworka Open Mercato, na małym modelu znalazł w harnessie błędy, których przy Claude nie było widać <a class="ref" href="#zrodlo-128">[128]</a>. W Kalecie zestaw przypadków do kalibracji krytyka już jest, ale brakuje raportu i procedury na zmianę modelu.
       - **Podpis, którego nikt nie weryfikuje.** Bez instrukcji weryfikacji to dekoracja. Zanim podpiszę obrazy Kalety Cosignem, muszę wybrać między kluczem a podpisem bez klucza i opisać weryfikację dla osób, które same hostują aplikację. Podpis, którego nikt nie umie sprawdzić, daje tylko poczucie bezpieczeństwa.
 
@@ -1078,6 +1080,9 @@ levels:
       - Sekcję ryzyk i wymagań niefunkcjonalnych w szablonie planu, która przeniesie bezpieczeństwo z przeglądu do planowania.
       - Blokujący skan obrazu: najpierw przegląd znalezisk w obrazie bazowym.
       - Recenzenta AI: najpierw narzędzie do komentowania, potem włączenie.
+      - Kalibrację krytyka przy zmianie modelu: zestaw przypadków już jest, brakuje raportu i procedury (krok 13).
+      - Status „porzucony” w szablonie planu, żeby porzucone plany nie udawały aktywnych.
+      - Test dymny obrazu w CI, którego brakuje w tabeli z kroku 7.
       - Przypinanie akcji do commitów: zamiast ręcznie przepisywać skróty, przejdę na lockfile `actions.lock` z kroku 13, z ręcznym przeglądem PR-ów Dependabota, które go zmieniają.
 
       A to uznałem za niewarte zachodu w projekcie jednej osoby: pełne testy e2e w CI na każdym PR (pokrywa to lokalny `verify.sh` i bramka agenta) i skan dynamiczny w CI (wymaga działającej instancji, wróci przy wersji hostowanej).
@@ -1095,9 +1100,9 @@ footer: |
   5. <span id="zrodlo-5"></span>Cory Doctorow, [Code is a liability (not an asset)](https://pluralistic.net/2026/01/06/1000x-liability/), Pluralistic, 6.01.2026.
   6. <span id="zrodlo-6"></span>American Dialect Society, [2023 Word of the Year Is „Enshittification”](https://www.americandialect.org/2023-word-of-the-year-is-enshittification), 5.01.2024.
   7. <span id="zrodlo-7"></span>Macquarie Dictionary, [Word of the Year 2024](https://www.macquariedictionary.com.au/word-of-the-year-2024/), b.d., stan na 9.12.2026.
-  8. <span id="zrodlo-8"></span>Wikipedia, [Gównowacenie](https://pl.wikipedia.org/wiki/G%C3%B3wnowacenie), stan z 9.11.2026 (polski przekład książki: Wydawnictwo Otwarte, sierpień 2026).
-  9. <span id="zrodlo-9"></span>Kent Beck, [Augmented Coding: Beyond the Vibes](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes), 25.06.2025.
-  10. <span id="zrodlo-10"></span>Simon Willison, [Vibe engineering](https://simonwillison.net/2025/Oct/7/vibe-engineering/), 7.10.2025.
+  8. <span id="zrodlo-8"></span>Wikipedia, [Gównowacenie](https://pl.wikipedia.org/wiki/G%C3%B3wnowacenie), stan na 9.11.2026 (polski przekład książki: Wydawnictwo Otwarte, sierpień 2026).
+  9. <span id="zrodlo-9"></span>Simon Willison, [Vibe engineering](https://simonwillison.net/2025/Oct/7/vibe-engineering/), 7.10.2025.
+  10. <span id="zrodlo-10"></span>Kent Beck, [Augmented Coding: Beyond the Vibes](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes), 25.06.2025.
   11. <span id="zrodlo-11"></span>Anna Gutowska / IBM, [What is spec-driven development?](https://www.ibm.com/think/topics/spec-driven-development), 19.05.2026.
   12. <span id="zrodlo-12"></span>Deepak Babu Piskala / arXiv, [Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants](https://arxiv.org/html/2602.00180v1), 30.01.2026 (raport techniczny, bez recenzji).
   13. <span id="zrodlo-13"></span>GitHub, [github/spec-kit (README)](https://github.com/github/spec-kit), najnowsze wydanie v1.5.0 z 9.12.2026 (gh release list), polecenie `converge` od v0.11.2 z 18.06.2026; repozytorium z 21.08.2025, 154 817 gwiazdek wg GitHub API 10.12.2026.
@@ -1138,7 +1143,7 @@ footer: |
   48. <span id="zrodlo-48"></span>The Open Group, [TOGAF Standard: ADM, Introduction](https://pubs.opengroup.org/togaf-standard/adm/chap01.html), 10th Edition (treść odczytana z kopii web.archive.org z 2024 r., bo pubs.opengroup.org wymaga teraz logowania).
   49. <span id="zrodlo-49"></span>The Open Group, [TOGAF Standard: Introduction, Definitions](https://pubs.opengroup.org/togaf-standard/introduction/chap04.html), 10th Edition (kopia web.archive.org, 2024), def. 4.72 Solution Architecture.
   50. <span id="zrodlo-50"></span>ISO/IEC (sklep IEC), [ISO/IEC 25010:2023 Systems and software engineering: SQuaRE: Product quality model](https://webstore.iec.ch/en/publication/90024), wyd. 2, 15.11.2023.
-  51. <span id="zrodlo-51"></span>Gernot Starke / arc42 (INNOQ), [ISO 25010 w arc42 Quality Model](https://quality.arc42.org/standards/iso-25010), b.d.
+  51. <span id="zrodlo-51"></span>Gernot Starke / arc42 (INNOQ), [ISO 25010 w arc42 Quality Model](https://quality.arc42.org/standards/iso-25010), b.d., stan na 9.12.2026
   52. <span id="zrodlo-52"></span>Kamil Jarosiński / Sekurak.Academy, [Praktyczne wprowadzenie do modelowania zagrożeń](https://www.youtube.com/watch?v=uuM2jHpElQ0), 19.01.2026.
   53. <span id="zrodlo-53"></span>Michael Nygard / Cognitect, [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), 15.11.2011.
   54. <span id="zrodlo-54"></span>ADR GitHub org, [MADR](https://adr.github.io/madr/) oraz [wydania adr/madr](https://github.com/adr/madr/releases), MADR 4.0.0 z 17.09.2024 (nadal najnowsze 9.12.2026).
@@ -1154,34 +1159,34 @@ footer: |
   64. <span id="zrodlo-64"></span>GitHub, [spec-kit: templates/commands/constitution.md](https://github.com/github/spec-kit/blob/main/templates/commands/constitution.md), stan na 9.12.2026.
   65. <span id="zrodlo-65"></span>Anthropic, [Claude Science, an AI workbench for scientists](https://www.anthropic.com/news/claude-science-ai-workbench), 30.06.2026 (beta; od 3.12.2026 dostępne w Claude).
   66. <span id="zrodlo-66"></span>Brian Suchy, Jim Quinn, Elise Ewing, Oliver Newth, Dave Rensin / Google Open Source Blog, [Introducing the Elephant-Goldfish Model plugin: scaling design-driven AI software development](https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html), 22.10.2026 (repozytorium: [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)).
-  67. <span id="zrodlo-67"></span>Google, [Error Prone](https://errorprone.info/), b.d.
-  68. <span id="zrodlo-68"></span>SpotBugs, [spotbugs.github.io](https://spotbugs.github.io/), b.d.
-  69. <span id="zrodlo-69"></span>Checkstyle, [checkstyle.org](https://checkstyle.org/), b.d.
-  70. <span id="zrodlo-70"></span>ArchUnit, [archunit.org](https://www.archunit.org/), b.d.
-  71. <span id="zrodlo-71"></span>Astral, [Ruff](https://docs.astral.sh/ruff/), b.d.
-  72. <span id="zrodlo-72"></span>mypy, [mypy-lang.org](https://mypy-lang.org/), b.d.
-  73. <span id="zrodlo-73"></span>Microsoft, [Pyright](https://github.com/microsoft/pyright), b.d.
-  74. <span id="zrodlo-74"></span>Import Linter, [dokumentacja](https://import-linter.readthedocs.io/en/stable/), b.d.
-  75. <span id="zrodlo-75"></span>Hypothesis, [dokumentacja](https://hypothesis.readthedocs.io/en/latest/), b.d.
-  76. <span id="zrodlo-76"></span>Rust Project, [Clippy](https://doc.rust-lang.org/clippy/), b.d.
-  77. <span id="zrodlo-77"></span>Embark Studios, [cargo-deny](https://embarkstudios.github.io/cargo-deny/), b.d.
-  78. <span id="zrodlo-78"></span>RustSec, [cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit), b.d.
-  79. <span id="zrodlo-79"></span>Rust Project, [Miri](https://github.com/rust-lang/miri), b.d.
-  80. <span id="zrodlo-80"></span>Go Project, [cmd/vet](https://pkg.go.dev/cmd/vet), b.d. (strona dla Go 1.27.5).
-  81. <span id="zrodlo-81"></span>Staticcheck, [staticcheck.dev](https://staticcheck.dev/), b.d.
-  82. <span id="zrodlo-82"></span>golangci-lint, [golangci-lint.run](https://golangci-lint.run/), b.d.
-  83. <span id="zrodlo-83"></span>Go Project, [Go Vulnerability Management](https://go.dev/doc/security/vuln/), b.d.
-  84. <span id="zrodlo-84"></span>Go Project, [Data Race Detector](https://go.dev/doc/articles/race_detector), b.d.
-  85. <span id="zrodlo-85"></span>Go Project, [Go Fuzzing](https://go.dev/doc/security/fuzz/), b.d.
-  86. <span id="zrodlo-86"></span>LLVM, [Clang-Tidy](https://clang.llvm.org/extra/clang-tidy/), b.d.
-  87. <span id="zrodlo-87"></span>Cppcheck, [cppcheck.sourceforge.io](https://cppcheck.sourceforge.io/), b.d.
-  88. <span id="zrodlo-88"></span>LLVM, [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), b.d.
-  89. <span id="zrodlo-89"></span>LLVM, [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html), b.d.
-  90. <span id="zrodlo-90"></span>LLVM, [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), b.d.
-  91. <span id="zrodlo-91"></span>LLVM, [libFuzzer](https://llvm.org/docs/LibFuzzer.html), b.d.
-  92. <span id="zrodlo-92"></span>Semgrep, [dokumentacja](https://docs.semgrep.dev/), b.d.
-  93. <span id="zrodlo-93"></span>GitHub, [CodeQL](https://codeql.github.com/), b.d.
-  94. <span id="zrodlo-94"></span>ZAP by Checkmarx, [zaproxy.org](https://www.zaproxy.org/), b.d.
+  67. <span id="zrodlo-67"></span>Google, [Error Prone](https://errorprone.info/), b.d., stan na 9.12.2026
+  68. <span id="zrodlo-68"></span>SpotBugs, [spotbugs.github.io](https://spotbugs.github.io/), b.d., stan na 9.12.2026
+  69. <span id="zrodlo-69"></span>Checkstyle, [checkstyle.org](https://checkstyle.org/), b.d., stan na 9.12.2026
+  70. <span id="zrodlo-70"></span>ArchUnit, [archunit.org](https://www.archunit.org/), b.d., stan na 9.12.2026
+  71. <span id="zrodlo-71"></span>Astral, [Ruff](https://docs.astral.sh/ruff/), b.d., stan na 9.12.2026
+  72. <span id="zrodlo-72"></span>mypy, [mypy-lang.org](https://mypy-lang.org/), b.d., stan na 9.12.2026
+  73. <span id="zrodlo-73"></span>Microsoft, [Pyright](https://github.com/microsoft/pyright), b.d., stan na 9.12.2026
+  74. <span id="zrodlo-74"></span>Import Linter, [dokumentacja](https://import-linter.readthedocs.io/en/stable/), b.d., stan na 9.12.2026
+  75. <span id="zrodlo-75"></span>Hypothesis, [dokumentacja](https://hypothesis.readthedocs.io/en/latest/), b.d., stan na 9.12.2026
+  76. <span id="zrodlo-76"></span>Rust Project, [Clippy](https://doc.rust-lang.org/clippy/), b.d., stan na 9.12.2026
+  77. <span id="zrodlo-77"></span>Embark Studios, [cargo-deny](https://embarkstudios.github.io/cargo-deny/), b.d., stan na 9.12.2026
+  78. <span id="zrodlo-78"></span>RustSec, [cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit), b.d., stan na 9.12.2026
+  79. <span id="zrodlo-79"></span>Rust Project, [Miri](https://github.com/rust-lang/miri), b.d., stan na 9.12.2026
+  80. <span id="zrodlo-80"></span>Go Project, [cmd/vet](https://pkg.go.dev/cmd/vet), b.d., stan na 9.12.2026 (strona dla Go 1.27.5).
+  81. <span id="zrodlo-81"></span>Staticcheck, [staticcheck.dev](https://staticcheck.dev/), b.d., stan na 9.12.2026
+  82. <span id="zrodlo-82"></span>golangci-lint, [golangci-lint.run](https://golangci-lint.run/), b.d., stan na 9.12.2026
+  83. <span id="zrodlo-83"></span>Go Project, [Go Vulnerability Management](https://go.dev/doc/security/vuln/), b.d., stan na 9.12.2026
+  84. <span id="zrodlo-84"></span>Go Project, [Data Race Detector](https://go.dev/doc/articles/race_detector), b.d., stan na 9.12.2026
+  85. <span id="zrodlo-85"></span>Go Project, [Go Fuzzing](https://go.dev/doc/security/fuzz/), b.d., stan na 9.12.2026
+  86. <span id="zrodlo-86"></span>LLVM, [Clang-Tidy](https://clang.llvm.org/extra/clang-tidy/), b.d., stan na 9.12.2026
+  87. <span id="zrodlo-87"></span>Cppcheck, [cppcheck.sourceforge.io](https://cppcheck.sourceforge.io/), b.d., stan na 9.12.2026
+  88. <span id="zrodlo-88"></span>LLVM, [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), b.d., stan na 9.12.2026
+  89. <span id="zrodlo-89"></span>LLVM, [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html), b.d., stan na 9.12.2026
+  90. <span id="zrodlo-90"></span>LLVM, [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), b.d., stan na 9.12.2026
+  91. <span id="zrodlo-91"></span>LLVM, [libFuzzer](https://llvm.org/docs/LibFuzzer.html), b.d., stan na 9.12.2026
+  92. <span id="zrodlo-92"></span>Semgrep, [dokumentacja](https://docs.semgrep.dev/), b.d., stan na 9.12.2026
+  93. <span id="zrodlo-93"></span>GitHub, [CodeQL](https://codeql.github.com/), b.d., stan na 9.12.2026
+  94. <span id="zrodlo-94"></span>ZAP by Checkmarx, [zaproxy.org](https://www.zaproxy.org/), b.d., stan na 9.12.2026
   95. <span id="zrodlo-95"></span>Kaleta, [plan restyle-fidelity-shell-dashboard](https://github.com/DawidAdamski/kaleta/blob/main/docs/plans/archive/restyle-fidelity-shell-dashboard.md), zarchiwizowany 20.09.2026, i [scripts/restyle_fidelity.py](https://github.com/DawidAdamski/kaleta/blob/main/scripts/restyle_fidelity.py).
   96. <span id="zrodlo-96"></span>Fleischer, Matrosov, Carlini, Nasr / Anthropic Frontier Red Team, [Finding logic bugs without general-purpose bug oracles](https://www.anthropic.com/research/finding-logic-bugs), 2.12.2026.
   97. <span id="zrodlo-97"></span>Abujadallah, Arabat, Sayagh, [Understanding the Rejection of Fixes Generated by Agentic Pull Requests: Insights from the AIDev Dataset](https://arxiv.org/abs/2606.13468), arXiv, 11.06.2026.
@@ -1201,29 +1206,29 @@ footer: |
   111. <span id="zrodlo-111"></span>Kaleta, [docs/goal-mode.md](https://github.com/DawidAdamski/kaleta/blob/main/docs/goal-mode.md), tag v0.11.0, stan na 9.12.2026, sekcja „What the gate does NOT protect against”.
   112. <span id="zrodlo-112"></span>GitGuardian, [The State of Secrets Sprawl 2026](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/), 17.03.2026.
   113. <span id="zrodlo-113"></span>GitGuardian, [State of Secrets Sprawl Report 2025](https://www.gitguardian.com/state-of-secrets-sprawl-report-2025) i [wpis](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2025/), 11.03.2025.
-  114. <span id="zrodlo-114"></span>Gitleaks, [github.com/gitleaks/gitleaks](https://github.com/gitleaks/gitleaks), b.d.
-  115. <span id="zrodlo-115"></span>GitHub Docs, [About push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection), b.d.
+  114. <span id="zrodlo-114"></span>Gitleaks, [github.com/gitleaks/gitleaks](https://github.com/gitleaks/gitleaks), b.d., stan na 9.12.2026
+  115. <span id="zrodlo-115"></span>GitHub Docs, [About push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection), b.d., stan na 9.12.2026
   116. <span id="zrodlo-116"></span>Simon Willison, [External sandboxes for coding agents](https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/), 17.11.2026.
   117. <span id="zrodlo-117"></span>Kaleta, [PR #469: ci(security): narrow the review token, stop workflow injection, scan for secrets](https://github.com/DawidAdamski/kaleta/pull/469), 9.12.2026.
   118. <span id="zrodlo-118"></span>Komisja Europejska, [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) i [komunikat z 11.09.2026](https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en), 11.09.2026.
   119. <span id="zrodlo-119"></span>Unia Europejska, [Rozporządzenie (UE) 2024/2847 (Cyber Resilience Act), załącznik I część II pkt 1](https://publications.europa.eu/resource/oj/L_202402847), Dz.U. L 2024/2847, 20.11.2024. Brzmienie: identyfikacja i dokumentowanie komponentów, „including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies”. SBOM nie musi być publiczny (motyw 77, załącznik VII pkt 8).
   120. <span id="zrodlo-120"></span>ENISA, [Technical Advisory for Software Bill of Materials](https://www.enisa.europa.eu/sites/default/files/2026-10/ENISA%20Technical%20Advisory%20-%20Software%20Bill%20of%20Materials%20-%20v1.10.pdf), październik 2026.
   121. <span id="zrodlo-121"></span>SLSA Community, [Announcing SLSA v1.2](https://slsa.dev/blog/2025/11/announce-slsa-v1.2), 24.11.2025 (spec: [slsa.dev/spec](https://slsa.dev/spec/)).
-  122. <span id="zrodlo-122"></span>Sigstore, [dokumentacja](https://docs.sigstore.dev/), b.d.
+  122. <span id="zrodlo-122"></span>Sigstore, [dokumentacja](https://docs.sigstore.dev/), b.d., stan na 9.12.2026
   123. <span id="zrodlo-123"></span>Docker Docs, [SBOM attestations](https://docs.docker.com/build/metadata/attestations/sbom/), stan z 10.12.2026.
-  124. <span id="zrodlo-124"></span>GitHub Docs, [About Dependabot version updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates), b.d.
+  124. <span id="zrodlo-124"></span>GitHub Docs, [About Dependabot version updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates), b.d., stan na 9.12.2026
   125. <span id="zrodlo-125"></span>GitHub Changelog, [Prioritize Dependabot alerts with reachability analysis](https://blog.github.com/changelog/2026-10-28-prioritize-dependabot-alerts-with-reachability-analysis/), 28.10.2026 (docs: [About reachability analysis](https://docs.github.com/en/code-security/concepts/supply-chain-security/about-reachability-analysis-for-dependabot-alerts)).
-  126. <span id="zrodlo-126"></span>Mend, [Renovate docs](https://docs.renovatebot.com/), b.d.
+  126. <span id="zrodlo-126"></span>Mend, [Renovate docs](https://docs.renovatebot.com/), b.d., stan na 9.12.2026
   127. <span id="zrodlo-127"></span>Claudio Masolo / InfoQ, [GitHub Actions Lockfiles Reach GA to Secure Workflow Dependencies](https://www.infoq.com/news/2026/11/github-actions-lockfiles-ga/), 6.11.2026.
   128. <span id="zrodlo-128"></span>Patoarchitekci, [„AI-assisted development w praktyce: na przykładzie Open Mercato z Piotrem Karwatką”, odc. 197](https://www.youtube.com/watch?v=h4vFCXzH9VU), 5.06.2026.
   129. <span id="zrodlo-129"></span>Patrick Moorhead, Sean Lopp, Moon Chung / NVIDIA Technical Blog, [Use NVIDIA NeMo to Turn Agent Failures into Tests and Harness Fixes](https://developer.nvidia.com/blog/use-nvidia-nemo-to-turn-agent-failures-into-tests-and-harness-fixes/), 4.11.2026.
   130. <span id="zrodlo-130"></span>Peng Xia i in., [RRSI: Regularized Recursive Self-Improvement of Agent Harnesses](https://arxiv.org/abs/2609.24972), arXiv 2609.24972, v1 21.09.2026, v3 4.10.2026.
-  131. <span id="zrodlo-131"></span>OpenSSF, [Scorecard](https://scorecard.dev/), b.d.
-  132. <span id="zrodlo-132"></span>Google, [Open Source Insights (deps.dev)](https://docs.deps.dev/), b.d.
+  131. <span id="zrodlo-131"></span>OpenSSF, [Scorecard](https://scorecard.dev/), b.d., stan na 9.12.2026
+  132. <span id="zrodlo-132"></span>Google, [Open Source Insights (deps.dev)](https://docs.deps.dev/), b.d., stan na 9.12.2026
   133. <span id="zrodlo-133"></span>Datadog Security Labs, [Introducing Supply-Chain Firewall](https://securitylabs.datadoghq.com/articles/introducing-supply-chain-firewall/), 6.12.2024.
   134. <span id="zrodlo-134"></span>Janusz Marcinkowski / Atos, [The real AI debate: Intelligence vs power](https://www.atos.ai/en/news-insights/blog/real-ai-debate-intelligence-vs-power), blog Atos, 30.07.2026.
   135. <span id="zrodlo-135"></span>The New Stack, [Try again, please: Why coding agents should go back and check their work](https://thenewstack.io/coding-agents-try-again/), 6.12.2026.
-  136. <span id="zrodlo-136"></span>Arjun Panickssery, Samuel R. Bowman, Shi Feng, [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076), NeurIPS 2024.
+  136. <span id="zrodlo-136"></span>Arjun Panickssery, Samuel R. Bowman, Shi Feng, [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076), arXiv 2404.13076, 15.04.2024; NeurIPS 2024.
   137. <span id="zrodlo-137"></span>Addy Osmani / Anthropic, [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), 16.11.2026.
   138. <span id="zrodlo-138"></span>Arjun Iyer / The New Stack, [Building an agentic software factory? Start with the sensor.](https://thenewstack.io/agentic-software-factory-sensor/), 24.10.2026 (tekst sponsorowany przez Signadot).
   139. <span id="zrodlo-139"></span>The New Stack, [Your AI coding agent could cost 5x more depending on the harness, benchmark finds](https://thenewstack.io/coding-agent-harness-costs/), 17.11.2026 (benchmark Runta i Baseten).
@@ -1240,10 +1245,10 @@ footer: |
   150. <span id="zrodlo-150"></span>rhysd, [actionlint](https://github.com/rhysd/actionlint), b.d., stan na 9.12.2026: linter plików workflowów GitHub Actions.
   151. <span id="zrodlo-151"></span>Arjun Iyer / The New Stack, [In the software factory, engineers become process engineers](https://thenewstack.io/engineers-become-process-engineers/), 7.11.2026 (tytuł i data wg kopii Wayback z 13.11.2026; strona ma dziś tytuł „AI agents write code faster than humans ever could. So why does it still take so long to ship?” i datę 1.12.2026).
   152. <span id="zrodlo-152"></span>Allen Hutchison, [The Agent That Never Merges](https://allen.hutchison.org/2026/09/08/the-agent-that-never-merges/), 8.09.2026 (repo: github.com/Vycari/maintainerd, MIT).
-  153. <span id="zrodlo-153"></span>Cenrax, [researchswarm](https://github.com/Cenrax/researchswarm), b.d. (MIT, ok. 25 gwiazdek, 10 commitów).
+  153. <span id="zrodlo-153"></span>Cenrax, [researchswarm](https://github.com/Cenrax/researchswarm), b.d., stan na 9.12.2026 (MIT, ok. 25 gwiazdek, 10 commitów).
   154. <span id="zrodlo-154"></span>Google DeepMind, [Introducing CodeMender: an AI agent for code security](https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/), 6.10.2025.
   155. <span id="zrodlo-155"></span>DARPA, [AIxCC results](https://www.darpa.mil/news/2025/aixcc-results), 8.08.2025.
   156. <span id="zrodlo-156"></span>InfoQ, [Uber Autoclean Removes 1 Million Lines of Stale Code and 16,000 Feature Flags](https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/), 4.12.2026.
-  157. <span id="zrodlo-157"></span>Argo Project, [Argo Rollouts: Analysis & Progressive Delivery](https://argoproj.github.io/argo-rollouts/features/analysis/), b.d.
-  158. <span id="zrodlo-158"></span>Flux / CNCF, [Flagger](https://docs.flagger.app/) i [Deployment strategies](https://docs.flagger.app/usage/deployment-strategies), b.d.
+  157. <span id="zrodlo-157"></span>Argo Project, [Argo Rollouts: Analysis & Progressive Delivery](https://argoproj.github.io/argo-rollouts/features/analysis/), b.d., stan na 9.12.2026
+  158. <span id="zrodlo-158"></span>Flux / CNCF, [Flagger](https://docs.flagger.app/) i [Deployment strategies](https://docs.flagger.app/usage/deployment-strategies), b.d., stan na 9.12.2026
 ---
