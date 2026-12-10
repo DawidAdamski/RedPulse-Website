@@ -16,7 +16,7 @@ jobs:
     container: oven/bun:1
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Zależności
         run: bun install --frozen-lockfile

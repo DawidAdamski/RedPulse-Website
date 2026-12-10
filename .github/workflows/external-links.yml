@@ -23,7 +23,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Zależności
         run: bun install --frozen-lockfile
@@ -43,7 +43,7 @@ jobs:
           cat raport.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Zapis wyników
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: linki-zewnetrzne
           path: |
@@ -60,10 +60,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Pobranie wyników
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: linki-zewnetrzne
           path: wyniki
