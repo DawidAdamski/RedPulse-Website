@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 445" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Pięć warstw od klawiatury do dysku: terminal i pty, powłoka, program albo builtin, wywołania systemowe, jądro z VFS, systemem plików, page cache i warstwą blokową</title>
+<rect width="900" height="445" fill="#faf8f6"/>
+<rect x="40" y="30" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="30" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="57" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Terminal i pty</text>
+<text x="68" y="79" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">emulator ↔ master ↔ slave, linia trafia do powłoki</text>
+<text x="450" y="103" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text>
+<rect x="40" y="106" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="106" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="133" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Powłoka bash</text>
+<text x="68" y="155" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">szuka polecenia, robi przekierowanie &gt; przed startem</text>
+<text x="450" y="179" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text>
+<rect x="40" y="182" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="182" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="209" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Program albo builtin</text>
+<text x="68" y="231" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">ls: fork + execve  ·  echo: bash sam woła write()</text>
+<text x="450" y="255" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text>
+<rect x="40" y="258" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="258" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="285" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Wywołania systemowe</text>
+<text x="68" y="307" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">openat, getdents64, statx, write, close</text>
+<text x="450" y="331" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text>
+<rect x="40" y="334" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="334" width="8" height="62" rx="4" fill="#c1272d"/>
+<text x="68" y="361" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Jądro</text>
+<text x="68" y="383" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">VFS → ext4 / Btrfs → page cache → blk-mq → dysk</text>
+<text x="40" y="425" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">Uprawnienia (DAC, potem SELinux) jądro sprawdza na piętrze wywołań systemowych, przy openat.</text>
+</svg>

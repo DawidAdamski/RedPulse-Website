@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Kolejność sprawdzania uprawnień przy openat: najpierw DAC, potem cgroup urządzeń, na końcu moduły LSM jak SELinux; polkit działa poza tą ścieżką, przez D-Bus</title>
+<rect width="900" height="430" fill="#faf8f6"/>
+<text x="40" y="40" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">openat() w jądrze: inode_permission()</text>
+<rect x="40" y="60" width="520" height="70" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="60" width="8" height="70" rx="4" fill="#17120f"/>
+<text x="68" y="104" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">1</text>
+<text x="104" y="90" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">DAC</text>
+<text x="104" y="112" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">prawa właściciel / grupa / reszta, capabilities</text>
+<text x="580" y="102" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">odmowa: błąd, dalej nie idzie</text>
+<rect x="40" y="146" width="520" height="70" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="146" width="8" height="70" rx="4" fill="#17120f"/>
+<text x="68" y="190" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">2</text>
+<text x="104" y="176" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">cgroup urządzeń</text>
+<text x="104" y="198" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">devcgroup_inode_permission</text>
+<text x="580" y="188" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">odmowa: błąd, dalej nie idzie</text>
+<rect x="40" y="232" width="520" height="70" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="232" width="8" height="70" rx="4" fill="#c1272d"/>
+<text x="68" y="276" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">3</text>
+<text x="104" y="262" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">LSM</text>
+<text x="104" y="284" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">SELinux i inne moduły, też BPF LSM</text>
+<text x="580" y="274" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">odmowa: błąd, dalej nie idzie</text>
+<text x="40" y="340" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">Jeśli DAC odmówi, SELinux nie jest pytany i w logu nie ma wpisu AVC.</text>
+<rect x="40" y="355" width="260" height="56" rx="6" fill="#fff" stroke="#c9c1ba" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="56" y="378" font-size="14" font-weight="600" fill="#17120f" text-anchor="start">polkit: poza tą ścieżką</text>
+<text x="56" y="398" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">usługi pytają go przez D-Bus</text>
+</svg>
