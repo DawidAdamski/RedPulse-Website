@@ -27,3 +27,10 @@ test('istniejący title zastąpiony, class i rel zostają', () => {
     '<a class="ref" href="https://web.archive.org/web/2026/https://a.pl/x?p=1&#x26;q=2" title="kopia z archive.org" rel="noopener">A</a>'
   );
 });
+
+test('wpis spoza web.archive.org nie trafia do linku', () => {
+  const html = '<a href="https://a.pl/">A</a>';
+  for (const archiwum of ['javascript:alert(1)', 'https://zly.example/web/2026/https://a.pl/', 'http://web.archive.org/web/2026/https://a.pl/']) {
+    expect(podmienArchiwum(html, { 'https://a.pl/': { archiwum, sprawdzono: '2026-12-14' } })).toBe(html);
+  }
+});

@@ -7,6 +7,11 @@ export type MapaArchiwum = Record<string, { archiwum: string; sprawdzono: string
 
 const TYTUL = 'kopia z archive.org';
 
+// Do linku trafia wyłącznie adres kopii w Wayback Machine. Mapę pisze automat
+// z odpowiedzi API archive.org, więc każdy inny schemat albo host (np.
+// javascript:) odrzucamy, zanim stanie się atrybutem href.
+export const czyKopiaArchiwum = (url: string): boolean => /^https:\/\/web\.archive\.org\/web\//.test(url);
+
 const doAtrybutu = (url: string) => url.replace(/&/g, '&#x26;').replace(/"/g, '&quot;');
 
 export function podmienArchiwum(html: string, mapa: MapaArchiwum): string {
@@ -15,7 +20,7 @@ export function podmienArchiwum(html: string, mapa: MapaArchiwum): string {
     const href = tag.match(/\shref="([^"]*)"/i);
     if (!href) return tag;
     const wpis = mapa[rozwinEncje(href[1])];
-    if (!wpis) return tag;
+    if (!wpis || !czyKopiaArchiwum(wpis.archiwum)) return tag;
     let nowy = tag.replace(href[0], () => ` href="${doAtrybutu(wpis.archiwum)}"`);
     if (/\stitle="[^"]*"/i.test(nowy)) {
       nowy = nowy.replace(/\stitle="[^"]*"/i, ` title="${TYTUL}"`);

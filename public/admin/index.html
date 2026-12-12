@@ -8,10 +8,18 @@
       header, repeated here as a fallback. If the header ever fails to detach
       the strict site-wide CSP, this one is identical, so the intersection of
       the two is still this policy and the CMS keeps working. Sveltia pulls its
-      bundle from unpkg, its typefaces and Material Symbols icon font from
+      bundle from unpkg at a pinned version with an SRI hash (its lazy chunks,
+      locales and helpers come from unpkg at versions pinned inside that
+      bundle), its typefaces and Material Symbols icon font from
       fontsource on jsdelivr, and its backend is the GitHub API. Keep this in
       step with _headers — the two must stay byte-identical or their
       intersection stops being the policy either of them declares.
+
+      Updating Sveltia: change the version in the script URL and recompute the
+      hash from the same file, e.g.
+        curl -sL https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js \
+          | openssl dgst -sha384 -binary | openssl base64 -A
+      scripts/naglowki.test.ts fails if the version or hash is missing.
     -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -20,6 +28,10 @@
     <title>RedPulse CMS</title>
   </head>
   <body>
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.7.1/dist/sveltia-cms.js"
+      integrity="sha384-gG1SW+8KsW6vzmgTVERkAnM+JQAtp4d73O4BYyJMLi1N//aLLWZgypd6LacnVDsf"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>

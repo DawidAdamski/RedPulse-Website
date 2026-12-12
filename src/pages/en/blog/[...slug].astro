@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../../lib/json-ld';
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.vue';
 import Footer from '../../../components/Footer.vue';
@@ -126,7 +127,7 @@ const blogPostingSchema = {
     </article>
   </main>
   <Footer t={t} lastUpdated={buildDate} locale={currentLocale} basePath="/en/" client:load />
-  <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(blogPostingSchema)} />
   <script>
     // Warstwa interaktywna wykresu TCO. Serwer oddaje gotowy SVG, więc bez JS
     // czytelnik i tak widzi poprawny wykres z domyślnymi założeniami. Ten skrypt
