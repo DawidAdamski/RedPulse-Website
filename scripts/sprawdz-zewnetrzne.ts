@@ -7,7 +7,7 @@ import { lookup } from 'node:dns/promises';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { rozwinEncje } from '../src/lib/encje';
-import type { MapaArchiwum } from '../src/lib/archiwum';
+import { czyKopiaArchiwum, type MapaArchiwum } from '../src/lib/archiwum';
 
 const PLIK_MAPY = 'src/data/archiwum-linkow.json';
 const LIMIT_MS = 10_000;
@@ -30,7 +30,8 @@ export async function znajdzKopie(url: string, pobierz: typeof fetch): Promise<s
   };
   const kopia = dane.archived_snapshots?.closest;
   if (!kopia?.available || kopia.status !== '200' || !kopia.url) return null;
-  return kopia.url.replace(/^http:\/\//, 'https://');
+  const adres = kopia.url.replace(/^http:\/\//, 'https://');
+  return czyKopiaArchiwum(adres) ? adres : null;
 }
 
 export function zaktualizujMape(

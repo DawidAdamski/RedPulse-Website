@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/json-ld';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.vue';
 import Hero from '../components/Hero.vue';
@@ -77,5 +78,5 @@ const faqSchema = {
     <Contact contact={contact} social={t.social} />
   </main>
   <Footer t={t} lastUpdated={buildDate} locale={currentLocale} client:load />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
 </Layout>

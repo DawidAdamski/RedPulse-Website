@@ -4,9 +4,15 @@ on:
   push:
     branches: [main]
 
+# The job only reads the repository; pushing to Docker Hub uses its own token.
+permissions:
+  contents: read
+
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    # Deployment environment for the image published from main.
+    environment: production
 
     steps:
       - name: Checkout code

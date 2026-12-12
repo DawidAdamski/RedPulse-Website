@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/json-ld';
 // Self-hosted IBM Plex (brand book §6). Serving the woff2 from our own origin
 // drops the render-blocking @import → googleapis → gstatic waterfall and keeps
 // visitors' IPs away from Google, which is also why font-src in nginx.conf can
@@ -185,8 +186,8 @@ const websiteSchema = {
     <title>{title}</title>
 
     <!-- Structured data -->
-    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script type="application/ld+json" set:html={jsonLd(organizationSchema)} />
+    <script type="application/ld+json" set:html={jsonLd(websiteSchema)} />
   </head>
   <body>
     <a href="#main-content" class="skip-link">{skipText}</a>

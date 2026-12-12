@@ -131,7 +131,13 @@ onMounted(() => {
   updateActive();
   // Treść montuje się po załadowaniu strony, więc przeglądarka mogła nie
   // trafić w kotwicę z adresu (np. stare linki #level-2). Przewijamy sami.
-  const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+  // Uszkodzone kodowanie w adresie (np. samotne %) nie może wywrócić montowania.
+  let hash = '';
+  try {
+    hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+  } catch {
+    return;
+  }
   if (hash) {
     const el = document.getElementById(hash);
     if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));

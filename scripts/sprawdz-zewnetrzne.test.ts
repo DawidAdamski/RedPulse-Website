@@ -40,6 +40,16 @@ describe('znajdzKopie', () => {
     expect(kopia).toBeNull();
   });
 
+  test('adres spoza web.archive.org się nie liczy', async () => {
+    for (const url of ['javascript:alert(1)', 'https://zly.example/web/2026/https://a.pl/']) {
+      const kopia = await znajdzKopie(
+        'https://a.pl/',
+        atrapa({ archived_snapshots: { closest: { available: true, status: '200', url } } }, [])
+      );
+      expect(kopia).toBeNull();
+    }
+  });
+
   test('brak kopii', async () => {
     expect(await znajdzKopie('https://a.pl/', atrapa({ archived_snapshots: {} }, []))).toBeNull();
   });
