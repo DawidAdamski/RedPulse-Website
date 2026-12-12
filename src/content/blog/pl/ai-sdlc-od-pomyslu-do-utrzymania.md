@@ -13,8 +13,8 @@ levels:
       Dużą część tej pracy robi się raz, przy przygotowaniu projektu. Fundament jest taki sam jak w zespołach ludzi: środowisko testowe, bramki i review. Reszta zależy od języka i od tego, co kodujemy.
 
       <figure>
-      <img src="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-naglowek.jpg" alt="Ilustracja: dokumenty na stole po lewej, w środku pętla z bramkami, po prawej działająca aplikacja" loading="lazy">
-      <figcaption>Najpierw dokumenty, potem pętla, która pilnuje kodu do końca jego życia.</figcaption>
+      <img src="/media/blog/ai-sdlc-od-pomyslu-do-utrzymania/ai-sdlc-naglowek.jpg" alt="Ilustracja: biały robot kładzie granatową paczkę na okrągłą taśmę, po której krążą kolejne paczki, a czerwone ramię sprawdza ją przed wysłaniem dalej" loading="lazy">
+      <figcaption>Agent puszcza pracę w obieg, a bramka sprawdza ją przy każdym okrążeniu.</figcaption>
       </figure>
 
       Cały cykl pokazuję na Kalecie, moim budżecie domowym na licencji open source. Pisząc ten tekst, przeszedłem Kaletę według tej samej listy i naprawiłem to, co znalazłem. Opis jest na końcu.
