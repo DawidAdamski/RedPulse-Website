@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" width="1180" height="400" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Kontrakt łączy DDD, BDD i TDD, a razem dają SDD</title>
+<desc id="d">Trzy bloki: DDD daje język dziedziny, BDD scenariusze Given/When/Then, TDD testy jako specyfikację. Klamra pod nimi to kontrakt, jeden plik, który łączy je i który agent czyta na starcie sesji. Po znaku równości SDD: specyfikacja, z której agent wie, co budować, jak system ma się zachowywać i po czym poznać, że praca jest skończona.</desc>
+<rect width="1180" height="400" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">DDD + BDD + TDD = SDD</text>
+<text x="40" y="56" font-size="12" fill="#554d48">kontrakt łączy trzy praktyki w jednym pliku, a razem dają SDD</text>
+<rect x="40" y="90" width="215" height="200" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="58" y="126" font-size="24" font-weight="700" fill="#1f2a44">DDD</text>
+<text x="58" y="150" font-size="13" font-weight="600" fill="#17120f">język dziedziny</text>
+<text x="58" y="180" font-size="12.5" fill="#554d48">co budujemy</text>
+<text x="58" y="199" font-size="12.5" fill="#554d48">encje: Projekt, Schemat,</text>
+<text x="58" y="218" font-size="12.5" fill="#554d48">Błąd, Uczeń</text>
+<text x="58" y="237" font-size="12.5" fill="#554d48">granice kontekstu</text>
+<text x="285" y="202.0" font-size="34" font-weight="600" fill="#554d48" text-anchor="middle">+</text>
+<rect x="315" y="90" width="215" height="200" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="333" y="126" font-size="24" font-weight="700" fill="#1f2a44">BDD</text>
+<text x="333" y="150" font-size="13" font-weight="600" fill="#17120f">scenariusze</text>
+<text x="333" y="180" font-size="12.5" fill="#554d48">Given / When / Then</text>
+<text x="333" y="199" font-size="12.5" fill="#554d48">co system robi</text>
+<text x="333" y="218" font-size="12.5" fill="#554d48">z perspektywy</text>
+<text x="333" y="237" font-size="12.5" fill="#554d48">użytkownika</text>
+<text x="560" y="202.0" font-size="34" font-weight="600" fill="#554d48" text-anchor="middle">+</text>
+<rect x="590" y="90" width="215" height="200" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="608" y="126" font-size="24" font-weight="700" fill="#1f2a44">TDD</text>
+<text x="608" y="150" font-size="13" font-weight="600" fill="#17120f">testy jako specyfikacja</text>
+<text x="608" y="180" font-size="12.5" fill="#554d48">co ma zwrócić</text>
+<text x="608" y="199" font-size="12.5" fill="#554d48">a co odrzucić</text>
+<text x="608" y="218" font-size="12.5" fill="#554d48">test_no_gnd →</text>
+<text x="608" y="237" font-size="12.5" fill="#554d48">„Brak GND”</text>
+<text x="835" y="202.0" font-size="34" font-weight="600" fill="#c1272d" text-anchor="middle">=</text>
+<rect x="865" y="90" width="275" height="200" rx="8" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="883" y="126" font-size="24" font-weight="700" fill="#fff">SDD</text>
+<text x="883" y="150" font-size="13" font-weight="600" fill="#fff">specyfikacja dla agenta</text>
+<text x="883" y="180" font-size="12.5" fill="#e8e3de">co budować</text>
+<text x="883" y="199" font-size="12.5" fill="#e8e3de">jak system ma się zachowywać</text>
+<text x="883" y="218" font-size="12.5" fill="#e8e3de">po czym poznać,</text>
+<text x="883" y="237" font-size="12.5" fill="#e8e3de">że praca jest skończona</text>
+<path d="M40,304 Q40,318 54,318 L408.5,318 Q422.5,318 422.5,332 Q422.5,318 436.5,318 L791,318 Q805,318 805,304" fill="none" stroke="#c1272d" stroke-width="2"/>
+<text x="422.5" y="356" font-size="15" font-weight="700" fill="#c1272d" text-anchor="middle">kontrakt</text>
+<text x="422.5" y="376" font-size="12.5" fill="#554d48" text-anchor="middle">jeden plik (AGENTS.md, CLAUDE.md), który łączy trzy praktyki i który agent czyta na starcie sesji</text>
+</svg>

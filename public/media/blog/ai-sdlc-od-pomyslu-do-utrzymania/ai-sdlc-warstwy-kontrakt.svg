@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" width="1180" height="520" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Trzy warstwy dokumentów, kontrakt i pętla</title>
+<desc id="d">Biznes, rozwiązanie i technika zbiegają się w kontrakt, który agent czyta na starcie sesji. Kontrakt zasila pętlę: implementacja, weryfikacja, wydanie, utrzymanie. Zmiany wracają do dokumentów. Pod spodem przygotowanie projektu.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#554d48"/></marker></defs>
+<rect width="1180" height="520" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Od dokumentów do pętli</text>
+<text x="40" y="56" font-size="12" fill="#554d48">kroki 1–3: warstwy dokumentów · krok 4: kontrakt · kroki 6–14: pętla w harnessie</text>
+<rect x="40" y="85" width="300" height="92" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="56" y="113" font-size="14" font-weight="600" fill="#17120f">Biznes</text>
+<text x="56" y="135" font-size="12.5" fill="#554d48">co budujemy i po co</text>
+<text x="56" y="152" font-size="12.5" fill="#554d48">opis produktu, zakres, scenariusze</text>
+<path d="M340,131 C400,131 400,232 450,232" fill="none" stroke="#554d48" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="197" width="300" height="92" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="56" y="225" font-size="14" font-weight="600" fill="#17120f">Rozwiązanie</text>
+<text x="56" y="247" font-size="12.5" fill="#554d48">granice i standardy</text>
+<text x="56" y="264" font-size="12.5" fill="#554d48">wymagania niefunkcjonalne, decyzje</text>
+<path d="M340,243 C400,243 400,232 450,232" fill="none" stroke="#554d48" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="309" width="300" height="92" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="56" y="337" font-size="14" font-weight="600" fill="#17120f">Technika</text>
+<text x="56" y="359" font-size="12.5" fill="#554d48">jak zbudować i jak sprawdzić</text>
+<text x="56" y="376" font-size="12.5" fill="#554d48">plan z kryteriami akceptacji</text>
+<path d="M340,355 C400,355 400,232 450,232" fill="none" stroke="#554d48" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="455" y="170" width="250" height="124" rx="8" fill="#1f2a44"/>
+<text x="475" y="202" font-size="15" font-weight="600" fill="#fff">Kontrakt</text>
+<text x="475" y="226" font-size="12.5" fill="#e8e3de">jeden plik dla agenta</text>
+<text x="475" y="244" font-size="12.5" fill="#e8e3de">agent czyta go na starcie</text>
+<text x="475" y="262" font-size="12.5" fill="#e8e3de">każdej sesji</text>
+<line x1="705" y1="232" x2="822" y2="232" stroke="#554d48" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="950" cy="232" r="120" fill="none" stroke="#e2dbd4" stroke-width="10"/>
+<path d="M974.9,114.6 A120,120 0 0 1 1067.4,207.1" fill="none" stroke="#1f2a44" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1067.4,256.9 A120,120 0 0 1 974.9,349.4" fill="none" stroke="#1f2a44" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M925.1,349.4 A120,120 0 0 1 832.6,256.9" fill="none" stroke="#1f2a44" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M832.6,207.1 A120,120 0 0 1 925.1,114.6" fill="none" stroke="#1f2a44" stroke-width="2.5" marker-end="url(#a)"/>
+<circle cx="950" cy="112" r="6" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="950" y="98" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">weryfikacja</text>
+<circle cx="1070" cy="232" r="6" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="1084" y="237" font-size="13" font-weight="600" fill="#17120f" text-anchor="start">wydanie</text>
+<circle cx="950" cy="352" r="6" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="950" y="376" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">utrzymanie</text>
+<circle cx="1070" cy="232" r="6" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="844" y="218" font-size="13" font-weight="600" fill="#17120f" text-anchor="start">implementacja</text>
+<text x="950" y="266" font-size="13" fill="#554d48" text-anchor="middle">pisz, sprawdź,</text>
+<text x="950" y="284" font-size="13" fill="#554d48" text-anchor="middle">popraw</text>
+<path d="M950,388 C950,425 190,425 190,405" fill="none" stroke="#c1272d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="600" y="462" font-size="12.5" fill="#c1272d" text-anchor="middle">dokumenty zmieniają się razem z kodem (krok 5)</text>
+<rect x="40" y="474" width="1100" height="30" rx="6" fill="#f7f4f1" stroke="#e2dbd4"/>
+<text x="590.0" y="494" font-size="12.5" fill="#17120f" text-anchor="middle">krok 0, przygotowanie projektu: środowisko testowe, bramki, definicja ukończenia, ochrona gałęzi, blokujące CI</text>
+</svg>

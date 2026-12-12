@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 370" width="1180" height="370" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Kroki od 0 do 14 na jednej osi</title>
+<desc id="d">Oś z piętnastoma krokami. Krok 0 to przygotowanie projektu. Klamra spina kroki 1 do 4: dokumenty i kontrakt, czyli SDD. Klamra spina kroki 6 do 14: pętla w harnessie, od implementacji po open source. Krok 5 łączy obie części, bo dokumenty żyją dalej po starcie.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c1272d"/></marker></defs>
+<rect width="1180" height="370" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Kolejność kroków w poziomie 2</text>
+<text x="40" y="56" font-size="12" fill="#554d48">najpierw fundament, potem dokumenty i kontrakt, na końcu pętla w harnessie; dokumenty zmieniają się przez cały czas</text>
+<line x1="50" y1="170" x2="1130" y2="170" stroke="#554d48" stroke-width="2"/>
+<circle cx="70.0" cy="170" r="15" fill="#fff" stroke="#1f2a44" stroke-width="2"/>
+<text x="70.0" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">0</text>
+<line x1="70.0" y1="186" x2="70.0" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="70.0" y="210" font-size="12" font-weight="600" fill="#17120f" text-anchor="middle">Przygotowanie</text>
+<circle cx="144.28571428571428" cy="170" r="15" fill="#1f2a44" stroke="#1f2a44" stroke-width="2"/>
+<text x="144.28571428571428" y="175" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<line x1="144.28571428571428" y1="186" x2="144.28571428571428" y2="217" stroke="#e2dbd4" stroke-width="1"/>
+<text x="144.28571428571428" y="230" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Biznes</text>
+<circle cx="218.57142857142858" cy="170" r="15" fill="#1f2a44" stroke="#1f2a44" stroke-width="2"/>
+<text x="218.57142857142858" y="175" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<line x1="218.57142857142858" y1="186" x2="218.57142857142858" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="218.57142857142858" y="210" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Rozwiązanie</text>
+<circle cx="292.8571428571429" cy="170" r="15" fill="#1f2a44" stroke="#1f2a44" stroke-width="2"/>
+<text x="292.8571428571429" y="175" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<line x1="292.8571428571429" y1="186" x2="292.8571428571429" y2="217" stroke="#e2dbd4" stroke-width="1"/>
+<text x="292.8571428571429" y="230" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Technika</text>
+<circle cx="367.14285714285717" cy="170" r="15" fill="#1f2a44" stroke="#1f2a44" stroke-width="2"/>
+<text x="367.14285714285717" y="175" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<line x1="367.14285714285717" y1="186" x2="367.14285714285717" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="367.14285714285717" y="210" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Kontrakt</text>
+<circle cx="441.42857142857144" cy="170" r="15" fill="#c1272d" stroke="#c1272d" stroke-width="2"/>
+<text x="441.42857142857144" y="175" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<line x1="441.42857142857144" y1="186" x2="441.42857142857144" y2="217" stroke="#e2dbd4" stroke-width="1"/>
+<text x="441.42857142857144" y="230" font-size="12" font-weight="600" fill="#c1272d" text-anchor="middle">Dokumenty żyją</text>
+<circle cx="515.7142857142858" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="515.7142857142858" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">6</text>
+<line x1="515.7142857142858" y1="186" x2="515.7142857142858" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="515.7142857142858" y="210" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Implementacja</text>
+<circle cx="590.0" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="590.0" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">7</text>
+<line x1="590.0" y1="186" x2="590.0" y2="217" stroke="#e2dbd4" stroke-width="1"/>
+<text x="590.0" y="230" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Tabela harnessu</text>
+<circle cx="664.2857142857143" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="664.2857142857143" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">8</text>
+<line x1="664.2857142857143" y1="186" x2="664.2857142857143" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="664.2857142857143" y="210" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Harness projektu</text>
+<circle cx="738.5714285714286" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="738.5714285714286" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">9</text>
+<line x1="738.5714285714286" y1="186" x2="738.5714285714286" y2="217" stroke="#e2dbd4" stroke-width="1"/>
+<text x="738.5714285714286" y="230" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Review wg ryzyka</text>
+<circle cx="812.8571428571429" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="812.8571428571429" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">10</text>
+<line x1="812.8571428571429" y1="186" x2="812.8571428571429" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="812.8571428571429" y="210" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Diff do oceny</text>
+<circle cx="887.1428571428571" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="887.1428571428571" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">11</text>
+<line x1="887.1428571428571" y1="186" x2="887.1428571428571" y2="217" stroke="#e2dbd4" stroke-width="1"/>
+<text x="887.1428571428571" y="230" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Sekrety</text>
+<circle cx="961.4285714285714" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="961.4285714285714" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">12</text>
+<line x1="961.4285714285714" y1="186" x2="961.4285714285714" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="961.4285714285714" y="210" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Wydanie</text>
+<circle cx="1035.7142857142858" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="1035.7142857142858" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">13</text>
+<line x1="1035.7142857142858" y1="186" x2="1035.7142857142858" y2="217" stroke="#e2dbd4" stroke-width="1"/>
+<text x="1035.7142857142858" y="230" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Utrzymanie</text>
+<circle cx="1110.0" cy="170" r="15" fill="#f7f4f1" stroke="#1f2a44" stroke-width="2"/>
+<text x="1110.0" y="175" font-size="13" font-weight="700" fill="#1f2a44" text-anchor="middle">14</text>
+<line x1="1110.0" y1="186" x2="1110.0" y2="197" stroke="#e2dbd4" stroke-width="1"/>
+<text x="1110.0" y="210" font-size="12" font-weight="400" fill="#17120f" text-anchor="middle">Open source</text>
+<path d="M130.28571428571428,250 Q130.28571428571428,264 144.28571428571428,264 L241.71428571428572,264 Q255.71428571428572,264 255.71428571428572,278 Q255.71428571428572,264 269.7142857142857,264 L367.14285714285717,264 Q381.14285714285717,264 381.14285714285717,250" fill="none" stroke="#1f2a44" stroke-width="1.8"/>
+<text x="255.71428571428572" y="298" font-size="13.5" font-weight="700" fill="#1f2a44" text-anchor="middle">Dokumenty i kontrakt (SDD)</text>
+<text x="255.71428571428572" y="316" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">kroki 1–4</text>
+<path d="M501.7142857142858,250 Q501.7142857142858,264 515.7142857142858,264 L798.8571428571429,264 Q812.8571428571429,264 812.8571428571429,278 Q812.8571428571429,264 826.8571428571429,264 L1110.0,264 Q1124.0,264 1124.0,250" fill="none" stroke="#1f2a44" stroke-width="1.8"/>
+<text x="812.8571428571429" y="298" font-size="13.5" font-weight="700" fill="#1f2a44" text-anchor="middle">Pętla w harnessie</text>
+<text x="812.8571428571429" y="316" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">kroki 6–14, od pierwszej linii kodu po cudze paczki</text>
+<text x="70.0" y="298" font-size="13.5" font-weight="700" fill="#1f2a44" text-anchor="middle">fundament</text>
+<text x="70.0" y="316" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">krok 0</text>
+<path d="M144.28571428571428,148 L144.28571428571428,125 L1110.0,125 L1110.0,148" fill="none" stroke="#c1272d" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="441.42857142857144" y1="125" x2="441.42857142857144" y2="152" stroke="#c1272d" stroke-width="1.6"/>
+<text x="441.42857142857144" y="115" font-size="12.5" font-weight="600" fill="#c1272d" text-anchor="start">krok 5: plan, ADR i kontrakt zmieniają się razem z kodem przez cały cykl</text>
+</svg>
