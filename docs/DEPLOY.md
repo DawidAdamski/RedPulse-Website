@@ -43,8 +43,8 @@ The site is a **static Astro build** (`bun run build` → `dist/`) served by **n
 2. Create a repository named **`redpulse.tech`** under your account. The workflow pushes to `<DOCKER_USERNAME>/redpulse.tech` (see `.github/workflows/docker.yml`), so the repo name must match exactly.
 3. Create an **access token**: Docker Hub → Account Settings → Personal access tokens → Generate. Use this token as `DOCKER_TOKEN` below (not your account password).
 
-### GitHub repo secrets
-The workflow reads two secrets. Add them at **Settings → Secrets and variables → Actions → New repository secret**:
+### GitHub environment secrets
+The `build-and-push` job runs in the **`production`** environment and reads two secrets from it. Create the environment at **Settings → Environments → New environment**, limit **Deployment branches** to `main`, and add both under **Environment secrets**:
 
 | Secret | Value |
 | --- | --- |
