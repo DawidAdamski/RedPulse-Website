@@ -2,10 +2,10 @@ import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
 // Strażnik konfiguracji: panel /admin i nagłówki bezpieczeństwa są w trzech
-// miejscach (meta w index.html, public/_headers dla Cloudflare, nginx.conf dla
+// miejscach (meta w index.astro, public/_headers dla Cloudflare, nginx.conf dla
 // Dockera) i łatwo je rozjechać przy zmianie jednego z nich.
 const czytaj = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const admin = czytaj('public/admin/index.html');
+const admin = czytaj('src/pages/admin/index.astro');
 const headers = czytaj('public/_headers');
 const nginx = czytaj('nginx.conf');
 
@@ -18,11 +18,19 @@ const lokacja = (wzorzec: string) => {
 };
 const cspNginx = (blok: string) => blok.match(/add_header Content-Security-Policy "([^"]+)"/)![1];
 
-test('skrypt CMS ma przypiętą wersję i SRI', () => {
-  const tag = admin.match(/<script\b[^>]*src="[^"]*sveltia[^"]*"[^>]*>/)![0];
-  expect(tag).toMatch(/src="https:\/\/unpkg\.com\/@sveltia\/cms@\d+\.\d+\.\d+\/dist\/sveltia-cms\.js"/);
-  expect(tag).toMatch(/integrity="sha384-[A-Za-z0-9+/]+={0,2}"/);
-  expect(tag).toContain('crossorigin="anonymous"');
+const dyrektywa = (csp: string, nazwa: string) => csp.match(new RegExp(`(?:^|; )${nazwa} ([^;]+)`))?.[1];
+
+test('panel ładuje skrypty wyłącznie z naszej domeny', () => {
+  expect(dyrektywa(cspMeta, 'script-src')).toBe("'self'");
+  expect(cspMeta).not.toMatch(/unpkg|jsdelivr|googleapis|gstatic/);
+  expect(admin).not.toMatch(/<script\b[^>]*\bsrc=/);
+});
+
+test('strona nie dopuszcza skryptów z obcych domen', () => {
+  const strona = headers.match(/^\/\*\n(?: {2}.+\n)*? {2}Content-Security-Policy: (.+)$/m)![1];
+  expect(dyrektywa(strona, 'script-src')).toBe("'self' 'unsafe-inline'");
+  expect(strona).not.toContain('calendly');
+  expect(cspNginx(nginx.slice(0, nginx.indexOf('# Cache static assets')))).toBe(strona);
 });
 
 test('CSP panelu jest taka sama w meta, _headers i nginx', () => {
