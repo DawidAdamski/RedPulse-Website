@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 460" width="1180" height="460" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Vibe coding bez specyfikacji, od euforii do restartu</title>
+<desc id="d">Oś czasu: dzień 1 euforia, tydzień 1 funkcje ad hoc, tydzień 2 błąd psuje trzy inne, miesiąc 1 refaktor bez zrozumienia, miesiąc 2 od nowa.</desc>
+<rect width="1180" height="460" fill="#ffffff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Vibe coding bez specyfikacji: od euforii do restartu</text>
+<text x="40" y="56" font-size="12" fill="#554d48">pionowo: jak bardzo panujesz nad projektem (bez skali, poglądowo)</text>
+<line x1="110" y1="410" x2="1120" y2="410" stroke="#e2dbd4" stroke-width="2"/>
+<path d="M150,140 L378,195 L605,265 L832,325 L1060,380" fill="none" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round"/>
+<line x1="150" y1="140" x2="150" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="150" cy="140" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="150" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Dzień 1</text>
+<text x="150" y="102" font-size="12.5" fill="#17120f" text-anchor="middle">prosisz „zrób apkę”</text>
+<text x="150" y="118" font-size="12.5" fill="#17120f" text-anchor="middle">działa, euforia</text>
+<line x1="378" y1="195" x2="378" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="378" cy="195" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="378" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Tydzień 1</text>
+<text x="378" y="157" font-size="12.5" fill="#17120f" text-anchor="middle">funkcje dokładane ad hoc</text>
+<text x="378" y="173" font-size="12.5" fill="#17120f" text-anchor="middle">trochę się plącze</text>
+<line x1="605" y1="265" x2="605" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="605" cy="265" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="605" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Tydzień 2</text>
+<text x="605" y="225" font-size="12.5" fill="#17120f" text-anchor="middle">błąd w jednym miejscu</text>
+<text x="605" y="241" font-size="12.5" fill="#17120f" text-anchor="middle">psuje trzy inne</text>
+<line x1="832" y1="325" x2="832" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="832" cy="325" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="832" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Miesiąc 1</text>
+<text x="832" y="285" font-size="12.5" fill="#17120f" text-anchor="middle">refaktor: agent nie</text>
+<text x="832" y="301" font-size="12.5" fill="#17120f" text-anchor="middle">rozumie własnego kodu</text>
+<line x1="1060" y1="380" x2="1060" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="1060" cy="380" r="7" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<text x="1060" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Miesiąc 2</text>
+<text x="1060" y="340" font-size="12.5" fill="#c1272d" text-anchor="middle">zaczynasz od nowa</text>
+</svg>

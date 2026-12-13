@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" width="1180" height="430" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Udział człowieka rośnie z ryzykiem</title>
+<desc id="d">Cztery stopnie: niskie, średnie, wysokie, krytyczne. Im wyższy stopień, tym więcej uwagi człowieka: od przeglądu wyniku, przez opis zmiany, każdą zmianę i ręczny merge, po ryzyko przyjęte na piśmie przez konkretną osobę.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#554d48"/></marker></defs>
+<rect width="1180" height="430" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Review proporcjonalne do ryzyka</text>
+<text x="40" y="56" font-size="12" fill="#554d48">im wyższy stopień, tym więcej uwagi człowieka; uwagi nie starczy na wszystko, więc wydaję ją tam, gdzie boli</text>
+<rect x="40" y="260" width="262" height="140" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="56" y="290" font-size="15" font-weight="700" fill="#1f2a44" text-anchor="start">Niskie</text>
+<text x="56" y="310" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">narzędzia wewnętrzne,</text>
+<text x="56" y="326" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">prototypy, dokumentacja</text>
+<text x="56" y="364" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">agent i bramki</text>
+<text x="56" y="381" font-size="12.5" font-weight="400" fill="#17120f" text-anchor="start">człowiek ogląda wynik</text>
+<rect x="314" y="205" width="262" height="195" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="330" y="235" font-size="15" font-weight="700" fill="#1f2a44" text-anchor="start">Średnie</text>
+<text x="330" y="255" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">typowa aplikacja</text>
+<text x="330" y="271" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">biznesowa</text>
+<text x="330" y="364" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">opis zmiany, diagramy, ryzyka</text>
+<text x="330" y="381" font-size="12.5" font-weight="400" fill="#17120f" text-anchor="start">kod tam, gdzie wskaże opis</text>
+<rect x="588" y="150" width="262" height="250" rx="8" fill="#ebe4dc" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="604" y="180" font-size="15" font-weight="700" fill="#1f2a44" text-anchor="start">Wysokie</text>
+<text x="604" y="200" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">pieniądze, dane osobowe,</text>
+<text x="604" y="216" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">uwierzytelnianie, infra</text>
+<text x="604" y="364" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">każda zmiana oceniona</text>
+<text x="604" y="381" font-size="12.5" font-weight="400" fill="#17120f" text-anchor="start">merge zawsze ręczny</text>
+<rect x="862" y="95" width="262" height="305" rx="8" fill="#1f2a44" stroke="#c1272d" stroke-width="2.5"/>
+<text x="878" y="125" font-size="15" font-weight="700" fill="#fff" text-anchor="start">Krytyczne</text>
+<text x="878" y="145" font-size="12" font-weight="400" fill="#e8e3de" text-anchor="start">zdrowie i życie ludzi</text>
+<text x="878" y="364" font-size="12.5" font-weight="600" fill="#fff" text-anchor="start">ryzyko nazwane i przyjęte</text>
+<text x="878" y="381" font-size="12.5" font-weight="400" fill="#fff" text-anchor="start">na piśmie, ślad audytowy</text>
+<line x1="40" y1="408" x2="1124" y2="408" stroke="#554d48" stroke-width="1"/>
+</svg>

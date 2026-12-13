@@ -748,6 +748,25 @@
   font-size: 0.95em;
 }
 
+/* Ramka „Z Kalety”: przykład z własnego projektu, z kotwicą przy lewym boku. */
+/* Podwójna klasa: wygrywa z .prose .ramka niezależnie od kolejności w pliku. */
+.prose .ramka.ramka-kaleta {
+  position: relative;
+  padding-left: 3.5rem;
+}
+
+.prose .ramka.ramka-kaleta::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--red-600);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cline x1='12' y1='22' x2='12' y2='8'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cline x1='12' y1='22' x2='12' y2='8'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
 /* Odnośniki do źródeł [n] i cel w stopce (pod przyklejonym nagłówkiem strony) */
 .prose a.ref {
   font-size: 0.85em;

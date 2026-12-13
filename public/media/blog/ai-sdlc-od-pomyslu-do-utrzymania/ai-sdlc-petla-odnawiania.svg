@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Pętla od publikacji do produkcji i jej publiczne klocki</title>
+<desc id="d">Siedem etapów: publikacje z arXiv, dopasowanie do kodu, badanie, plan i implementacja, review i bramki, canary, produkcja; z canary strzałka wycofania, gdy metryki przekroczą próg. Pod spodem paski pokazują, które etapy pokrywają publiczne projekty: Maintainerd, researchswarm, CodeMender, AIxCC, Uber AutoClean, Argo Rollouts i Flagger. Czerwone kropki oznaczają miejsca, gdzie decyduje człowiek. Żaden projekt nie robi całej pętli bez człowieka.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#554d48"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c1272d"/></marker></defs>
+<rect width="1180" height="560" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Kod, który sam się odnawia: pętla i jej klocki</text>
+<text x="40" y="56" font-size="12" fill="#554d48">paski: które etapy pokrywa dany projekt; czerwona kropka: tu decyduje człowiek</text>
+<rect x="239.0" y="94" width="102" height="52" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="290.0" y="116" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">publikacje</text>
+<text x="290.0" y="133" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">(arXiv)</text>
+<line x1="343.0" y1="120" x2="371.66666666666663" y2="120" stroke="#554d48" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="375.66666666666663" y="94" width="102" height="52" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="426.66666666666663" y="116" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">dopasowanie</text>
+<text x="426.66666666666663" y="133" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">do kodu</text>
+<line x1="479.66666666666663" y1="120" x2="508.33333333333326" y2="120" stroke="#554d48" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="512.3333333333333" y="94" width="102" height="52" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="563.3333333333333" y="116" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">badanie:</text>
+<text x="563.3333333333333" y="133" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">czy pomoże</text>
+<line x1="616.3333333333333" y1="120" x2="645.0" y2="120" stroke="#554d48" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="649.0" y="94" width="102" height="52" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="700.0" y="116" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">plan i</text>
+<text x="700.0" y="133" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">implementacja</text>
+<line x1="753.0" y1="120" x2="781.6666666666666" y2="120" stroke="#554d48" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="785.6666666666666" y="94" width="102" height="52" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="836.6666666666666" y="116" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">review</text>
+<text x="836.6666666666666" y="133" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">i bramki</text>
+<line x1="889.6666666666666" y1="120" x2="918.3333333333334" y2="120" stroke="#554d48" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="922.3333333333334" y="94" width="102" height="52" rx="8" fill="#f7f4f1" stroke="#c1272d" stroke-width="2.2"/>
+<text x="973.3333333333334" y="125" font-size="12.5" font-weight="700" fill="#c1272d" text-anchor="middle">canary</text>
+<line x1="1026.3333333333335" y1="120" x2="1055.0" y2="120" stroke="#554d48" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="1059.0" y="94" width="102" height="52" rx="8" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="1110.0" y="125" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">produkcja</text>
+<path d="M973.3333333333334,92 C973.3333333333334,58 700.0,58 700.0,90" fill="none" stroke="#c1272d" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<text x="836.6666666666667" y="64" font-size="12" font-weight="600" fill="#c1272d" text-anchor="middle">metryki ponad próg: wycofanie i poprawka</text>
+<text x="40" y="188" font-size="11.5" font-weight="600" fill="#554d48" text-anchor="start">projekt</text>
+<text x="40" y="215" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">Maintainerd</text>
+<rect x="240.0" y="200" width="646.6666666666666" height="20" rx="4" fill="#1f2a44"/>
+<circle cx="700.0" cy="210" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<circle cx="836.6666666666666" cy="210" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<text x="240.0" y="236" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">człowiek zatwierdza plan i PR, merge poza pipeline'em</text>
+<text x="40" y="269" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">researchswarm</text>
+<rect x="240.0" y="254" width="646.6666666666666" height="20" rx="4" fill="#1f2a44"/>
+<circle cx="426.66666666666663" cy="264" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<circle cx="563.3333333333333" cy="264" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<circle cx="700.0" cy="264" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<circle cx="836.6666666666666" cy="264" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<text x="240.0" y="290" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">zgoda użytkownika między etapami</text>
+<text x="40" y="323" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">CodeMender</text>
+<rect x="650.0" y="308" width="236.66666666666663" height="20" rx="4" fill="#1f2a44"/>
+<circle cx="836.6666666666666" cy="318" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<text x="650.0" y="344" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">ludzie przeglądają łatkę przed wysłaniem</text>
+<text x="40" y="377" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">AIxCC</text>
+<rect x="650.0" y="362" width="100.0" height="20" rx="4" fill="#1f2a44"/>
+<text x="650.0" y="398" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">łatki autonomicznie, śr. ok. 45 min</text>
+<text x="40" y="431" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">Uber AutoClean</text>
+<rect x="650.0" y="416" width="236.66666666666663" height="20" rx="4" fill="#1f2a44"/>
+<circle cx="836.6666666666666" cy="426" r="6" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<text x="650.0" y="452" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">o usunięciu flagi decyduje zespół</text>
+<text x="40" y="485" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">Argo Rollouts, Flagger</text>
+<rect x="923.3333333333334" y="470" width="100.0" height="20" rx="4" fill="#1f2a44"/>
+<text x="923.3333333333334" y="506" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">cofają ruch bez człowieka</text>
+<text x="590" y="544" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Żaden z publicznych przykładów nie robi pełnej pętli od publikacji do produkcji bez człowieka.</text>
+</svg>
