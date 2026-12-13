@@ -794,3 +794,63 @@
 .kopiuj-kod:focus-visible {
   background: rgba(255, 255, 255, 0.18);
 }
+
+/* Tabele na pełną szerokość kolumny tekstu. Na telefonie wracają do
+   przewijania w poziomie, żeby nie rozpychały strony. */
+.prose table {
+  display: table;
+  width: 100%;
+}
+
+.prose th,
+.prose td {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Plusy i minusy: kolor kolumny pozwala odróżnić je na pierwszy rzut oka. */
+.prose .tabela-plusy-minusy th:first-child,
+.prose .tabela-plusy-minusy td:first-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.prose .tabela-plusy-minusy th:nth-child(2) {
+  color: #1f6b3f;
+  background: #e3f1e8;
+}
+
+.prose .tabela-plusy-minusy td:nth-child(2) {
+  background: #f3f9f5;
+}
+
+.prose .tabela-plusy-minusy th:nth-child(3) {
+  color: var(--red-600);
+  background: #f7e4e4;
+}
+
+.prose .tabela-plusy-minusy td:nth-child(3) {
+  background: #fcf4f4;
+}
+
+@media (max-width: 640px) {
+  .prose .tabela-plusy-minusy table {
+    font-size: 0.875rem;
+  }
+
+  .prose .tabela-plusy-minusy th,
+  .prose .tabela-plusy-minusy td {
+    padding: 0.5rem;
+  }
+
+  .prose .tabela-plusy-minusy td:first-child {
+    white-space: normal;
+    width: auto;
+  }
+}
