@@ -740,6 +740,16 @@
   }
 }
 
+/* Ramka z ofertą autora na końcu wpisu: odróżniona od ramek merytorycznych.
+   Podwójna klasa: wygrywa z .prose .ramka niezależnie od kolejności w pliku. */
+.prose .ramka.ramka-oferta {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-top: 3px solid var(--red-600);
+  border-left-width: 1px;
+}
+.prose .ramka.ramka-oferta .ramka-tytul { color: var(--ink); }
+
 /* Wspólna stopka wpisu (źródła, notka o powstaniu tekstu) pod czytnikiem poziomów */
 .post-footer {
   margin-top: 3rem;
