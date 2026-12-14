@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Cztery części promptu: cel, rola, kontekst, format wyniku; do tego przykłady i kilka twardych reguł z uzasadnieniem</title>
+<rect width="900" height="410" fill="#faf8f6"/>
+<rect x="40" y="40" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="40" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="68" y="98" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">1</text>
+<text x="104" y="86" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Cel</text>
+<text x="104" y="114" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">co ma powstać i po co</text>
+<rect x="460" y="40" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="460" y="40" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="488" y="98" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">2</text>
+<text x="524" y="86" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Rola</text>
+<text x="524" y="114" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">krótka, funkcjonalna</text>
+<rect x="40" y="160" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="160" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="68" y="218" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">3</text>
+<text x="104" y="206" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Kontekst</text>
+<text x="104" y="234" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">czego model nie wie, i dlaczego</text>
+<rect x="460" y="160" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="460" y="160" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="488" y="218" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">4</text>
+<text x="524" y="206" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Format wyniku</text>
+<text x="524" y="234" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">długość, układ, język</text>
+<rect x="40" y="290" width="820" height="90" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="68" y="325" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Do tego:</text>
+<text x="148" y="325" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">2–3 różne przykłady zamiast listy wyjątków</text>
+<text x="148" y="355" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">kilka twardych reguł, każda z jednym zdaniem uzasadnienia</text>
+</svg>

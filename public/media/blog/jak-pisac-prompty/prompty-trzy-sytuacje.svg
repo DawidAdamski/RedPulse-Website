@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 315" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Trzy sytuacje: zwykłe zapytanie, które poprawiasz na bieżąco; prompt do wielokrotnego użytku, od sugerowanych promptów po skille; agent, który dostaje cel, granice i warunek końca</title>
+<rect width="900" height="315" fill="#faf8f6"/>
+<rect x="40" y="40" width="260" height="210" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="40" width="8" height="210" rx="4" fill="#c9c1ba"/>
+<text x="68" y="82" font-size="19" font-weight="700" fill="#17120f" text-anchor="start">Zwykłe zapytanie</text>
+<text x="68" y="108" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">raz, w dowolnym czacie</text>
+<text x="68" y="150" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Rozmawiasz i poprawiasz</text>
+<text x="68" y="176" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">w kolejnych wiadomościach.</text>
+<text x="68" y="202" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Wystarczy jasne pytanie.</text>
+<rect x="320" y="40" width="260" height="210" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="320" y="40" width="8" height="210" rx="4" fill="#c9c1ba"/>
+<text x="348" y="82" font-size="19" font-weight="700" fill="#17120f" text-anchor="start">Prompt na wiele razy</text>
+<text x="348" y="108" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">sugerowane prompty, skille</text>
+<text x="348" y="150" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Uruchamia go cały zespół,</text>
+<text x="348" y="176" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">a Ciebie przy nim nie ma.</text>
+<text x="348" y="202" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Pisz staranniej.</text>
+<rect x="600" y="40" width="260" height="210" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="600" y="40" width="8" height="210" rx="4" fill="#c1272d"/>
+<text x="628" y="82" font-size="19" font-weight="700" fill="#17120f" text-anchor="start">Agent</text>
+<text x="628" y="108" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">pracuje sam, bez Ciebie</text>
+<text x="628" y="150" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Cel, granice</text>
+<text x="628" y="176" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">i warunek końca.</text>
+<text x="628" y="202" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Nie dopyta.</text>
+<text x="40" y="290" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">Im mniej możesz dopowiedzieć w trakcie, tym więcej musi być w pierwszej instrukcji.</text>
+</svg>

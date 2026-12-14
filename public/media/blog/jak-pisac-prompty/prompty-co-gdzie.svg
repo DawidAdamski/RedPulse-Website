@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 585" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Co trafia do promptu systemowego (stan aplikacji, interfejs, uprawnienia, krótki opis użytkownika, migawka, skrót rozmowy), a co jest pobierane narzędziem na żądanie (pełny profil, historia, dokumenty, kalendarz i skrzynka)</title>
+<rect width="900" height="585" fill="#faf8f6"/>
+<text x="40" y="48" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">W prompcie systemowym</text>
+<text x="40" y="72" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">kształtuje zachowanie, ładowane raz</text>
+<text x="480" y="48" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">Pobierane narzędziem</text>
+<text x="480" y="72" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">daje głębię, ładowane na żądanie</text>
+<rect x="40" y="92" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="92" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="114" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Stan aplikacji</text>
+<text x="64" y="134" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">przy człowieku, w tle, z crona</text>
+<rect x="40" y="154" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="154" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="176" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Interfejs</text>
+<text x="64" y="196" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">głos, czat, API</text>
+<rect x="40" y="216" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="216" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="238" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Uprawnienia</text>
+<text x="64" y="258" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">web tak, płatności nie</text>
+<rect x="40" y="278" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="278" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="300" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Krótki opis użytkownika</text>
+<text x="64" y="320" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">imię, ton, strefa czasowa</text>
+<rect x="40" y="340" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="340" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="362" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Migawka stanu</text>
+<text x="64" y="382" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">3 spotkania dziś, 2 pilne maile</text>
+<rect x="40" y="402" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="402" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="424" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Skrót rozmowy</text>
+<text x="64" y="444" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">temat, sprawy w toku</text>
+<rect x="480" y="92" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="92" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="114" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Pełny profil</text>
+<text x="504" y="134" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">preferencje, historia</text>
+<rect x="480" y="154" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="154" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="176" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Historia rozmów</text>
+<text x="504" y="196" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">wcześniejsze wątki</text>
+<rect x="480" y="216" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="216" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="238" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Wiedza do zadania</text>
+<text x="504" y="258" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">dokumenty, kod, wyniki</text>
+<rect x="480" y="278" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="278" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="300" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Stany urządzeń</text>
+<text x="504" y="320" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">wszystkie czujniki</text>
+<rect x="480" y="340" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="340" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="362" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Kalendarz i skrzynka</text>
+<text x="504" y="382" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">wszystkie wydarzenia i wątki</text>
+<rect x="480" y="402" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="402" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="424" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Ustawienia</text>
+<text x="504" y="444" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">konfiguracja narzędzi</text>
+<rect x="40" y="480" width="820" height="62" rx="10" fill="#fff" stroke="#c1272d" stroke-width="2"/>
+<text x="64" y="507" font-size="14" font-weight="600" fill="#c1272d" text-anchor="start">Pytanie, które rozstrzyga:</text>
+<text x="64" y="530" font-size="15" font-weight="400" fill="#17120f" text-anchor="start">co agent musi wiedzieć przed uruchomieniem narzędzi, żeby skrócić drogę do celu?</text>
+<text x="40" y="568" font-size="12" font-weight="400" fill="#8d837c" text-anchor="start">Na podstawie kursu AI_devs (Adam Gospodarczyk).</text>
+</svg>

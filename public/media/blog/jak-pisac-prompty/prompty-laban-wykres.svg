@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 285" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Wynik GPT-4o: 93 punkty, gdy całe polecenie jest w jednej wiadomości; 59,1, gdy jest rozbite na kilka tur; 76,6, gdy w ostatniej turze podsumowano wszystkie ustalenia</title>
+<rect width="900" height="285" fill="#faf8f6"/>
+<text x="40" y="44" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">GPT-4o: to samo polecenie, trzy sposoby podania</text>
+<text x="40" y="102" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">całość w jednej wiadomości</text>
+<rect x="320" y="74" width="483.6" height="40" fill="#17120f"/>
+<text x="791.6" y="101" font-size="16" font-weight="700" fill="#fff" text-anchor="end">93,0</text>
+<text x="40" y="160" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">rozbite na kilka tur</text>
+<rect x="320" y="132" width="307.3" height="40" fill="#c1272d"/>
+<text x="615.3199999999999" y="159" font-size="16" font-weight="700" fill="#fff" text-anchor="end">59,1</text>
+<text x="40" y="218" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">kilka tur + podsumowanie na końcu</text>
+<rect x="320" y="190" width="398.3" height="40" fill="#c9c1ba"/>
+<text x="706.3199999999999" y="217" font-size="16" font-weight="700" fill="#17120f" text-anchor="end">76,6</text>
+<text x="40" y="262" font-size="12" font-weight="400" fill="#8d837c" text-anchor="start">Wynik w punktach (0–100). Źródło: Laban i in., „LLMs Get Lost In Multi-Turn Conversation”, 2025.</text>
+</svg>
