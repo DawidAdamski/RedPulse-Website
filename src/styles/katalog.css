@@ -1,0 +1,30 @@
+/* Strony /polecam/ i /certyfikaty/ - te same zmienne co blog.css. */
+.katalog-page {
+  padding-top: 120px;
+  padding-bottom: var(--section-padding);
+  background: var(--white);
+  color: var(--black);
+  min-height: 70vh;
+}
+.katalog-header { max-width: var(--container-max); margin: 0 auto 3rem; }
+.katalog-header h1 { margin-bottom: 1rem; }
+.katalog-intro { font-size: clamp(1rem, 2.2vw, 1.15rem); color: var(--gray-600); max-width: 640px; }
+.katalog-pusto { font-family: var(--font-mono); color: var(--graphite); }
+.katalog-grupa { margin-bottom: 3rem; }
+.katalog-grupa h2 { margin-bottom: 1.25rem; }
+.katalog-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 720px) { .katalog-lista { grid-template-columns: 1fr; } }
+.katalog-karta {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  padding: 1.75rem; border: 1px solid var(--gray-200); background: var(--white);
+  scroll-margin-top: 100px; min-width: 0;
+}
+.katalog-karta h3, .katalog-karta h2 { margin: 0; overflow-wrap: anywhere; }
+.katalog-karta:target { border-color: var(--puls-red); }
+.katalog-meta { font-family: var(--font-mono); font-size: 0.85rem; color: var(--graphite); overflow-wrap: anywhere; }
+.katalog-tekst { white-space: pre-line; margin: 0; overflow-wrap: anywhere; }
+.katalog-etykieta {
+  align-self: flex-start; font-family: var(--font-mono); font-size: 0.8rem;
+  color: var(--puls-red); border: 1px solid var(--puls-red); padding: 0.1rem 0.5rem;
+}
+.katalog-karta a { color: var(--puls-red); overflow-wrap: anywhere; }
