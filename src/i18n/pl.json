@@ -83,5 +83,28 @@
     "necessaryDescription": "Cookies konieczne do działania strony. Nie można ich wyłączyć.",
     "analyticsTitle": "Analityczne",
     "analyticsDescription": "Pomagają nam zrozumieć, jak korzystasz ze strony."
+  },
+  "katalog": {
+    "polecam": {
+      "title": "Polecam",
+      "meta": "Narzędzia i usługi, z których korzystam w pracy, z oznaczonymi linkami afiliacyjnymi.",
+      "intro": "Polecam tylko to, czego sam używam. Część linków jest afiliacyjna: jeśli z nich skorzystasz, mogę dostać zniżkę albo prowizję. Takie linki są oznaczone."
+    },
+    "certyfikaty": {
+      "title": "Certyfikaty",
+      "meta": "Egzaminy i szkolenia Dawida Adamskiego, z datami i linkami do weryfikacji.",
+      "intro": "Egzaminy i szkolenia, które zdałem lub ukończyłem. Pokazuję daty, nie status: sprawdź ważność pod linkiem do weryfikacji.",
+      "egzaminy": "Egzaminy",
+      "szkolenia": "Szkolenia i kursy"
+    },
+    "pusto": "Na razie nic tu nie ma.",
+    "afiliacyjny": "Link afiliacyjny (reklama)",
+    "dlaczego": "Dlaczego polecam",
+    "cena": "Cena",
+    "cenaSprawdzono": "sprawdzono",
+    "przejdz": "Przejdź do strony",
+    "wydany": "wydany",
+    "wazny": "ważny do",
+    "weryfikacja": "Weryfikacja"
   }
 }

@@ -711,3 +711,14 @@ Godzina kosztuje {{oferta:diagnoza-cena}}. Napisz na
 Nieznany klucz przerywa build. Test: `bun test src/lib/oferta.test.ts`.
 Ceny na stronie głównej (`src/content/services`, `faq`, `process`, `src/i18n`)
 są na razie osobnymi tekstami w JSON-ach.
+
+## Polecenia i certyfikaty (`/polecam/`, `/certyfikaty/`)
+
+Treść tych dwóch stron pochodzi z NocoDB. Zadanie Windmill zapisuje plik
+`src/data/nocodb.json` i otwiera PR; nie edytuj tego pliku ręcznie. Teksty stron
+(zdanie o linkach afiliacyjnych, nagłówki, etykiety) są w bloku `katalog` w
+`src/i18n/pl.json`. Plik czyta `src/lib/nocodb.ts`: nieznane pole albo link inny
+niż `https:` przerywa build. `<main>` na `/polecam/` ma atrybut `data-wersja`
+(pierwsze 12 znaków SHA-256 z pliku), po którym zadanie sprawdza, że wersja jest
+na żywo. Pusta sekcja ma `noindex` i zdanie „Na razie nic tu nie ma.”.
+Linków do tych stron nie ma jeszcze w nawigacji ani stopce. Test: `bun test src/lib/nocodb.test.ts`.

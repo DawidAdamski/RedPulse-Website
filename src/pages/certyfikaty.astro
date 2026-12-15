@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.vue';
+import Footer from '../components/Footer.vue';
+import { getTranslations } from '../i18n';
+import { DANE, dataPl } from '../lib/nocodb';
+import '../styles/blog.css';
+import '../styles/katalog.css';
+
+const t = getTranslations('pl');
+const k = t.katalog;
+const buildDate = new Date().toISOString();
+const pusto = DANE.certyfikaty.length === 0;
+const grupy = [
+  { id: 'egzaminy', tytul: k.certyfikaty.egzaminy, wpisy: DANE.certyfikaty.filter((c) => c.typ === 'Egzamin') },
+  { id: 'szkolenia', tytul: k.certyfikaty.szkolenia, wpisy: DANE.certyfikaty.filter((c) => c.typ !== 'Egzamin') },
+].filter((g) => g.wpisy.length > 0);
+---
+
+<Layout
+  title={`${k.certyfikaty.title} - RedPulse Innovations`}
+  description={k.certyfikaty.meta}
+  lang="pl"
+  alternates={{ pl: '/certyfikaty' }}
+  noindex={pusto}
+>
+  <Header t={t} currentLocale="pl" basePath="/" client:load />
+  <main id="main-content" class="katalog-page">
+    <div class="container">
+      <header class="katalog-header">
+        <h1>{k.certyfikaty.title}</h1>
+        <p class="katalog-intro">{k.certyfikaty.intro}</p>
+      </header>
+
+      {pusto ? (
+        <p class="katalog-pusto">{k.pusto}</p>
+      ) : (
+        grupy.map((g) => (
+          <section class="katalog-grupa" aria-labelledby={`grupa-${g.id}`}>
+            <h2 id={`grupa-${g.id}`}>{g.tytul}</h2>
+            <div class="katalog-lista">
+              {g.wpisy.map((c) => (
+                <article class="katalog-karta" id={c.klucz}>
+                  <h3>{c.nazwa}</h3>
+                  <p class="katalog-meta">{c.wystawca}{c.kategoria && ` · ${c.kategoria}`}</p>
+                  <p class="katalog-meta">
+                    {k.wydany} {dataPl(c.wydano)}{c.wygasa && `, ${k.wazny} ${dataPl(c.wygasa)}`}
+                  </p>
+                  {c.weryfikacja && (
+                    <a href={c.weryfikacja} rel="noopener" target="_blank">{k.weryfikacja}</a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      )}
+    </div>
+  </main>
+  <Footer t={t} lastUpdated={buildDate} locale="pl" basePath="/" client:load />
+</Layout>
