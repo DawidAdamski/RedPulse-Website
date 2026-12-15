@@ -1,4 +1,257 @@
 {
-  "polecam": [],
-  "certyfikaty": []
+  "polecam": [
+    {
+      "klucz": "mikrus",
+      "nazwa": "Mikrus",
+      "kategoria": "hosting",
+      "opis": "Tani VPS do projektów pobocznych, nauki i domowych automatyzacji. Polska firma (UW-TEAM.ORG), serwery w Polsce albo taniej w Finlandii. Plany od 384 MB do 16 GB RAM, plus darmowy FROG na spróbowanie.",
+      "dlaczego": "Stoi na tym zaplecze mojej firmy: baza z klientami i projektami (NocoDB), automatyzacje (Windmill) i powiadomienia (ntfy). Plan 3.5 (4 GB RAM, 40 GB dysku) za 197 zł/rok. To jakieś 16 zł miesięcznie za maszynę, która realnie pracuje całą dobę.\n\nCo mnie kupiło poza ceną:\n\n• Współdzielone bazy MySQL, PostgreSQL i MongoDB w planach 2.x i 3.x — baza nie zjada RAM-u twojego serwera.\n• „Pamięć na zawołanie” — jednym kliknięciem i za darmo podbijasz RAM, gdy coś się kompiluje.\n• Miejsce na backupy po SSH/SCP/rsync w cenie konta.\n• Współdzielony WireGuard, więc nie stawiasz VPN-a od zera.\n• Gwarancja ceny — przedłużenie kosztuje tyle co zakup, żadnego „taniej na start”.\n• Reinstalacja dwoma kliknięciami i naprawdę żywa społeczność.\n\nChcesz sprawdzić bez zobowiązań? Jest FROG za darmo na zawsze (256 MB) albo serwer 2.1 na 30 dni za 7 zł, który sam się nie odnawia.\n\nDwie rzeczy warto wiedzieć zawczasu: tańsze plany stoją w Finlandii (serwery w Polsce kosztują kilka–kilkadziesiąt złotych więcej rocznie), a najtańszy plan 1.0 nie obsługuje Dockera — jeśli planujesz kontenery, zaczynaj od 2.1.\n\nLink jest afiliacyjny: za polecenia dostaję darmowe miesiące abonamentu. Ty nie płacisz przez to ani złotówki więcej.",
+      "link": "https://mikr.us/?r=dawidadamski",
+      "afiliacyjny": true,
+      "cena": "35–850 zł/rok · serwer 2.1 na 30 dni za 7 zł · FROG za darmo",
+      "cenySprawdzono": "2026-12-15"
+    }
+  ],
+  "certyfikaty": [
+    {
+      "klucz": "kubernetes-and-cloud-native-associate",
+      "nazwa": "Kubernetes and Cloud Native Associate",
+      "wystawca": "The Linux Foundation",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2024-12-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "kubernetes-and-cloud-native-essentials-lfs250",
+      "nazwa": "Kubernetes and Cloud Native Essentials LFS250",
+      "wystawca": "The Linux Foundation",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-05",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "introduction-to-kubernetes-lfs158",
+      "nazwa": "Introduction to Kubernetes (LFS158)",
+      "wystawca": "The Linux Foundation",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-02",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-redhat-ansible-automation-platform-support",
+      "nazwa": "Red Hat Delivery Specialist - Red Hat Ansible Automation Platform Support",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2021-10-04",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-certified-specialist-in-ansible-automation",
+      "nazwa": "Red Hat Certified Specialist in Ansible Automation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2020-12-01",
+      "wygasa": null,
+      "weryfikacja": "https://rhtapps.redhat.com/certifications/badge/verify/SSP6GSK4JJ7TT52KOWLRHCJ2SIAEQU3CUPSQX2KSDXT6RW46LQ34UFHA6EGV4MX6OEQWWNEDUIWXWPUWTPNOZCAXTQD32BJ2PLFPHS3STVWDCMJUD3KGSZYJTPS2YGTCOKOWYMJRGQPNI2LHBGN6LLA2MI======"
+    },
+    {
+      "klucz": "redhat-accredited-professional-delivery-specialist-redhat-gluster-storage",
+      "nazwa": "Red Hat Accredited Professional - Delivery Specialist (Red Hat Gluster Storage)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-06-06",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-accredited-professional-delivery-specialist-virtualization",
+      "nazwa": "Red Hat Accredited Professional - Delivery Specialist (Virtualization)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-03-24",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-specialist-ansible-engine-implementation-part-2",
+      "nazwa": "Red Hat Specialist - Ansible Engine Implementation Part 2",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-03-13",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-specialist-ansible-automation-for-microsoft-windows",
+      "nazwa": "Red Hat Specialist - Ansible Automation for Microsoft Windows",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-03-11",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-accredited-professional-delivery-specialist-redhat-ansible-automation-for-sap-solutions",
+      "nazwa": "Red Hat Accredited Professional - Delivery Specialist (Red Hat Ansible Automation for SAP Solutions)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-automation-isv",
+      "nazwa": "Red Hat Delivery Specialist - Automation (ISV)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-sales-engineer-specialist-automation",
+      "nazwa": "Red Hat Sales Engineer Specialist - Automation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-sales-specialist-it-automation-and-management",
+      "nazwa": "Red Hat Sales Specialist - IT Automation and Management",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-22",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-specialist-introduction-to-it-automation-and-management",
+      "nazwa": "Red Hat Specialist - Introduction to IT Automation and Management",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-22",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-container-platform-deployment-ii",
+      "nazwa": "Red Hat Delivery Specialist - Container Platform Deployment II",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-03",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-container-platform-4-configuration",
+      "nazwa": "Red Hat OpenShift Container Platform 4 Configuration",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-03",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-4-foundations",
+      "nazwa": "Red Hat OpenShift 4 Foundations",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-02",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-container-platform-4-installation",
+      "nazwa": "Red Hat OpenShift Container Platform 4 Installation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-02",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-container-platform-application-deployment",
+      "nazwa": "Red Hat Delivery Specialist - Container Platform Application Deployment",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-11-17",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-container-platform-deployment",
+      "nazwa": "Red Hat Delivery Specialist - Container Platform Deployment",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-11-07",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-container-platform-4-resources-and-tools",
+      "nazwa": "Red Hat OpenShift Container Platform 4 Resources and Tools",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-11-07",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-automation",
+      "nazwa": "Red Hat Delivery Specialist - Automation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-04-01",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-certified-engineer-rhel-7",
+      "nazwa": "Red Hat Certified Engineer - Red Hat Enterprise Linux 7",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2017-11-01",
+      "wygasa": null,
+      "weryfikacja": "https://www.redhat.com/rhtapps/certification/badge/verify/SSP6GSK4JJ7TT52KOWLRHCJ2SIAEQU3CUPSQX2KSDXT6RW46LQ3VFS7LTHTMYXYXRZARNID6YKBDE4U5NQYTCNA62RUWOCM34WWBUYQ%3D/"
+    },
+    {
+      "klucz": "redhat-certified-system-administrator-rhel-7",
+      "nazwa": "Red Hat Certified System Administrator - Red Hat Enterprise Linux 7",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2015-10-01",
+      "wygasa": null,
+      "weryfikacja": "https://www.redhat.com/rhtapps/certification/badge/verify/SSP6GSK4JJ7TT52KOWLRHCJ2SIAEQU3CUPSQX2KSDXT6RW46LQ37ULE25V3KCXMMFRIX6PMBNQZGA4U5NQYTCNA62RUWOCM34WWBUYQ%3D/"
+    }
+  ]
 }
