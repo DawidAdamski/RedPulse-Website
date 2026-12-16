@@ -6,7 +6,7 @@
 .blog-page {
   padding-top: 120px;
   padding-bottom: var(--section-padding);
-  background: var(--white);
+  background: var(--paper);
   color: var(--black);
   min-height: 70vh;
 }

@@ -46,7 +46,7 @@ defineProps<{
 
 <style scoped>
 .process {
-  background: var(--white);
+  background: var(--paper);
 }
 
 .process-header {

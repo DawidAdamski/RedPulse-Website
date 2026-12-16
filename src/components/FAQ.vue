@@ -71,7 +71,7 @@ function toggle(index: number) {
 
 <style scoped>
 .faq {
-  background: var(--white);
+  background: var(--paper);
 }
 
 .faq-header {
