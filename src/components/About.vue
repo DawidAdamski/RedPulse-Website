@@ -50,7 +50,7 @@ defineProps<{
 
 <style scoped>
 .about {
-  background: var(--gray-50);
+  background: var(--sand);
   position: relative;
 }
 
