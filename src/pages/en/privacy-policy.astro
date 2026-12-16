@@ -8,7 +8,7 @@ const t = getTranslations('en');
 const currentLocale = 'en';
 const buildDate = new Date().toISOString();
 // Date the policy text last changed. Update it by hand together with the text, not on every build.
-const LAST_CHANGED = '2026-12-15';
+const LAST_CHANGED = '2026-12-16';
 const lastUpdatedFormatted = new Date(`${LAST_CHANGED}T12:00:00Z`).toLocaleDateString('en-GB', {
   year: 'numeric',
   month: 'long',
@@ -70,8 +70,9 @@ const lastUpdatedFormatted = new Date(`${LAST_CHANGED}T12:00:00Z`).toLocaleDateS
               <strong>Visiting the website</strong>: the website is delivered by Cloudflare
               (section 4). On every visit Cloudflare processes technical connection data, such as
               your IP address, browser, the page you open and the time, to serve the site and protect
-              it from attacks. We do not keep our own server logs, we do not use analytics tools and
-              we do not combine this data with other data.
+              it from attacks. We do not keep our own server logs and we do not combine this data
+              with other data. If you consent in the banner, the site also measures visits with
+              Cloudflare Web Analytics (section 8).
             </li>
           </ul>
         </section>
@@ -94,6 +95,12 @@ const lastUpdatedFormatted = new Date(`${LAST_CHANGED}T12:00:00Z`).toLocaleDateS
               Art. 6(1)(c) GDPR.
             </li>
             <li>Security and operation of the website: Art. 6(1)(f) GDPR.</li>
+            <li>
+              Website visit statistics (Cloudflare Web Analytics), only with your consent:
+              Art. 6(1)(a) GDPR and Art. 399 of the Polish Electronic Communications Law. You can
+              withdraw consent at any time in the cookie settings; this does not affect measurement
+              made before.
+            </li>
             <li>Establishing, pursuing or defending legal claims: Art. 6(1)(f) GDPR.</li>
           </ul>
           <p>
@@ -108,7 +115,8 @@ const lastUpdatedFormatted = new Date(`${LAST_CHANGED}T12:00:00Z`).toLocaleDateS
           <ul>
             <li>
               <strong>Cloudflare, Inc.</strong> (USA): website hosting and delivery, DNS, attack
-              protection, redirects from ref.redpulse.tech. The data processing agreement (Cloudflare
+              protection, redirects from ref.redpulse.tech and, with your consent, visit statistics
+              (Cloudflare Web Analytics). The data processing agreement (Cloudflare
               Data Processing Addendum) is part of the service terms.
             </li>
             <li>
@@ -206,9 +214,16 @@ const lastUpdatedFormatted = new Date(`${LAST_CHANGED}T12:00:00Z`).toLocaleDateS
             set a technical cookie that protects the site from bot traffic.
           </p>
           <p>
-            We do not use analytics or marketing cookies or similar technologies. If that changes, we
-            will first update this policy and ask for your consent in the banner. You can open the
-            cookie settings at any time from the link in the footer.
+            <strong>Visit statistics, only with consent.</strong> If you accept the "Statistics"
+            category in the banner, the site loads the Cloudflare Web Analytics script
+            (<code>static.cloudflareinsights.com</code>). The script sets no cookies, stores nothing
+            in your browser and builds no visitor profile. It sends Cloudflare the page you open, the
+            page you came from, your browser and device type, and page load times. We see only
+            aggregate numbers. Without consent the script is not loaded.
+          </p>
+          <p>
+            We do not use marketing cookies or similar technologies. You can change the cookie
+            settings and your consent to statistics at any time from the link in the footer.
           </p>
         </section>
 

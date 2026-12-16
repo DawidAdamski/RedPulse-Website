@@ -8,7 +8,7 @@ const t = getTranslations('pl');
 const currentLocale = 'pl';
 const buildDate = new Date().toISOString();
 // Data zmiany treści polityki. Zmieniaj ją ręcznie razem z treścią, nie przy każdym buildzie.
-const OSTATNIA_ZMIANA = '2026-12-15';
+const OSTATNIA_ZMIANA = '2026-12-16';
 const lastUpdatedFormatted = new Date(`${OSTATNIA_ZMIANA}T12:00:00Z`).toLocaleDateString('pl-PL', {
   year: 'numeric',
   month: 'long',
@@ -72,8 +72,9 @@ const lastUpdatedFormatted = new Date(`${OSTATNIA_ZMIANA}T12:00:00Z`).toLocaleDa
               <strong>Odwiedziny strony</strong>: stronę dostarcza Cloudflare (pkt 4). Przy każdym
               wejściu Cloudflare przetwarza techniczne dane połączenia, np. adres IP, przeglądarkę,
               adres odwiedzanej podstrony i czas wejścia, żeby wyświetlić stronę i chronić ją przed
-              atakami. Nie prowadzimy własnych logów serwera, nie używamy narzędzi analitycznych
-              i nie łączymy tych danych z innymi.
+              atakami. Nie prowadzimy własnych logów serwera i nie łączymy tych danych z innymi.
+              Jeśli wyrazisz zgodę w banerze, strona mierzy też odwiedziny przez Cloudflare Web
+              Analytics (pkt 8).
             </li>
           </ul>
         </section>
@@ -99,6 +100,12 @@ const lastUpdatedFormatted = new Date(`${OSTATNIA_ZMIANA}T12:00:00Z`).toLocaleDa
               Bezpieczeństwo i działanie strony: art. 6 ust. 1 lit. f RODO.
             </li>
             <li>
+              Statystyka odwiedzin strony (Cloudflare Web Analytics), tylko po Twojej zgodzie:
+              art. 6 ust. 1 lit. a RODO i art. 399 Prawa komunikacji elektronicznej. Zgodę możesz
+              wycofać w każdej chwili w ustawieniach plików cookie, bez wpływu na wcześniejszy
+              pomiar.
+            </li>
+            <li>
               Ustalenie, dochodzenie lub obrona roszczeń: art. 6 ust. 1 lit. f RODO.
             </li>
           </ul>
@@ -114,7 +121,8 @@ const lastUpdatedFormatted = new Date(`${OSTATNIA_ZMIANA}T12:00:00Z`).toLocaleDa
           <ul>
             <li>
               <strong>Cloudflare, Inc.</strong> (USA): hosting i dostarczanie strony, DNS, ochrona
-              przed atakami, przekierowania z adresu ref.redpulse.tech. Umowa powierzenia (Cloudflare
+              przed atakami, przekierowania z adresu ref.redpulse.tech, a po Twojej zgodzie
+              statystyka odwiedzin (Cloudflare Web Analytics). Umowa powierzenia (Cloudflare
               Data Processing Addendum) jest częścią warunków usługi.
             </li>
             <li>
@@ -217,9 +225,17 @@ const lastUpdatedFormatted = new Date(`${OSTATNIA_ZMIANA}T12:00:00Z`).toLocaleDa
             zapisać techniczny plik cookie służący ochronie strony przed ruchem botów.
           </p>
           <p>
-            Nie używamy analitycznych ani marketingowych plików cookie ani podobnych technologii.
-            Jeśli to się zmieni, najpierw zaktualizujemy tę politykę i poprosimy Cię o zgodę
-            w banerze. Ustawienia plików cookie otworzysz w każdej chwili z linku w stopce strony.
+            <strong>Statystyka odwiedzin, tylko po zgodzie.</strong> Jeśli zgodzisz się w banerze
+            na kategorię „Statystyka”, strona wczytuje skrypt Cloudflare Web Analytics
+            (<code>static.cloudflareinsights.com</code>). Skrypt nie zapisuje plików cookie ani
+            danych w pamięci przeglądarki i nie tworzy profilu odwiedzającego. Wysyła do Cloudflare
+            adres odwiedzanej podstrony, stronę, z której przyszedłeś, typ przeglądarki i urządzenia
+            oraz czasy ładowania strony. Widzimy z tego tylko zbiorcze liczby. Bez zgody skrypt się
+            nie wczytuje.
+          </p>
+          <p>
+            Nie używamy marketingowych plików cookie ani podobnych technologii. Ustawienia plików
+            cookie i zgodę na statystykę zmienisz w każdej chwili z linku w stopce strony.
           </p>
         </section>
 

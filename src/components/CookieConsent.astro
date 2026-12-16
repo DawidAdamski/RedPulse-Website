@@ -11,6 +11,21 @@ const { lang = 'pl' } = Astro.props;
 <script>
   import 'vanilla-cookieconsent/dist/cookieconsent.css';
   import * as CookieConsent from 'vanilla-cookieconsent';
+  import { CF_WEB_ANALYTICS_TOKEN } from '../config';
+
+  const BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+
+  // The beacon sets no cookies, but it is still a script reading the device,
+  // so under art. 399 PKE it loads only after consent. It cannot be unloaded,
+  // so withdrawing consent reloads the page without it.
+  function loadAnalytics() {
+    if (!CF_WEB_ANALYTICS_TOKEN || document.querySelector(`script[src="${BEACON_SRC}"]`)) return;
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = BEACON_SRC;
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN }));
+    document.head.appendChild(s);
+  }
 
   const host = document.querySelector('[data-cc-lang]') as HTMLElement | null;
   const lang = (host?.dataset.ccLang as 'pl' | 'en') || 'pl';
@@ -30,39 +45,62 @@ const { lang = 'pl' } = Astro.props;
         flipButtons: false
       }
     },
+    // Bumped when analytics was added, so visitors who clicked "Rozumiem"
+    // before are asked again instead of being silently opted in.
+    revision: 1,
     categories: {
       necessary: {
         enabled: true,
         readOnly: true
+      },
+      analytics: {
+        enabled: false,
+        readOnly: false
       }
+    },
+    onConsent: () => {
+      if (CookieConsent.acceptedCategory('analytics')) loadAnalytics();
+    },
+    onChange: ({ changedCategories }) => {
+      if (!changedCategories.includes('analytics')) return;
+      if (CookieConsent.acceptedCategory('analytics')) loadAnalytics();
+      else window.location.reload();
     },
     language: {
       default: lang,
       translations: {
         pl: {
           consentModal: {
-            title: 'Informacja o plikach cookie',
+            title: 'Pliki cookie i statystyka',
             description:
-              'Używamy wyłącznie niezbędnych plików cookie, potrzebnych do prawidłowego działania strony. Nie korzystamy z analityki ani profilowania. Szczegóły znajdziesz w <a href="/polityka-prywatnosci/">polityce prywatności</a>.',
-            acceptAllBtn: 'Rozumiem',
-            showPreferencesBtn: 'Szczegóły'
+              'Strona używa niezbędnego pliku cookie, który pamięta Twój wybór. Za Twoją zgodą liczę też odwiedziny przez Cloudflare Web Analytics: bez plików cookie, bez profilowania, tylko zbiorcze liczby. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.',
+            acceptAllBtn: 'Zgadzam się',
+            acceptNecessaryBtn: 'Tylko niezbędne',
+            showPreferencesBtn: 'Ustawienia'
           },
           preferencesModal: {
             title: 'Pliki cookie na tej stronie',
-            acceptAllBtn: 'Rozumiem',
-            savePreferencesBtn: 'Zapisz',
+            acceptAllBtn: 'Zgadzam się na wszystko',
+            acceptNecessaryBtn: 'Tylko niezbędne',
+            savePreferencesBtn: 'Zapisz wybór',
             closeIconLabel: 'Zamknij',
             sections: [
               {
-                title: 'Jakich cookies używamy?',
+                title: 'Co jest na tej stronie?',
                 description:
-                  'Korzystamy wyłącznie z niezbędnych plików cookie. Nie używamy narzędzi analitycznych ani marketingowych.'
+                  'Niezbędny plik cookie i, tylko za Twoją zgodą, statystyka odwiedzin. Nie używam narzędzi marketingowych.'
               },
               {
                 title: 'Niezbędne',
                 description:
                   'Cookies konieczne do działania strony i zapamiętania Twojego wyboru w tym banerze. Nie można ich wyłączyć i nie wymagają Twojej zgody.',
                 linkedCategory: 'necessary'
+              },
+              {
+                title: 'Statystyka',
+                description:
+                  'Cloudflare Web Analytics liczy odwiedziny podstron i źródła ruchu. Nie zapisuje plików cookie ani danych w przeglądarce i nie tworzy profilu. Widzę tylko zbiorcze liczby.',
+                linkedCategory: 'analytics'
               },
               {
                 title: 'Więcej informacji',
@@ -74,28 +112,36 @@ const { lang = 'pl' } = Astro.props;
         },
         en: {
           consentModal: {
-            title: 'Cookie information',
+            title: 'Cookies and statistics',
             description:
-              'We only use strictly necessary cookies required for the site to work. We do not use analytics or profiling. Details in our <a href="/en/privacy-policy/">privacy policy</a>.',
-            acceptAllBtn: 'Got it',
-            showPreferencesBtn: 'Details'
+              'The site uses one necessary cookie that remembers your choice. With your consent I also count visits with Cloudflare Web Analytics: no cookies, no profiling, only aggregate numbers. Details in the <a href="/en/privacy-policy/">privacy policy</a>.',
+            acceptAllBtn: 'Accept',
+            acceptNecessaryBtn: 'Necessary only',
+            showPreferencesBtn: 'Settings'
           },
           preferencesModal: {
             title: 'Cookies on this site',
-            acceptAllBtn: 'Got it',
-            savePreferencesBtn: 'Save',
+            acceptAllBtn: 'Accept all',
+            acceptNecessaryBtn: 'Necessary only',
+            savePreferencesBtn: 'Save choice',
             closeIconLabel: 'Close',
             sections: [
               {
-                title: 'What cookies do we use?',
+                title: 'What runs on this site?',
                 description:
-                  'We only use strictly necessary cookies. We do not use analytics or marketing tools.'
+                  'One necessary cookie and, only with your consent, visit statistics. I do not use marketing tools.'
               },
               {
                 title: 'Necessary',
                 description:
                   'Cookies required for the site to work and to remember your choice in this banner. They cannot be disabled and do not require your consent.',
                 linkedCategory: 'necessary'
+              },
+              {
+                title: 'Statistics',
+                description:
+                  'Cloudflare Web Analytics counts page views and traffic sources. It sets no cookies, stores nothing in your browser and builds no profile. I see only aggregate numbers.',
+                linkedCategory: 'analytics'
               },
               {
                 title: 'More information',

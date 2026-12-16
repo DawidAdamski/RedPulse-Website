@@ -28,7 +28,8 @@ test('panel ładuje skrypty wyłącznie z naszej domeny', () => {
 
 test('strona nie dopuszcza skryptów z obcych domen', () => {
   const strona = headers.match(/^\/\*\n(?: {2}.+\n)*? {2}Content-Security-Policy: (.+)$/m)![1];
-  expect(dyrektywa(strona, 'script-src')).toBe("'self' 'unsafe-inline'");
+  // Jedyny obcy skrypt to beacon Cloudflare Web Analytics, ładowany po zgodzie (CookieConsent.astro).
+  expect(dyrektywa(strona, 'script-src')).toBe("'self' 'unsafe-inline' https://static.cloudflareinsights.com");
   expect(strona).not.toContain('calendly');
   expect(cspNginx(nginx.slice(0, nginx.indexOf('# Cache static assets')))).toBe(strona);
 });
