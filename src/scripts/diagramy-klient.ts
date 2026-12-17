@@ -1,6 +1,6 @@
 /**
  * Uruchamia ruch diagramów we wpisie: ukrywa części diagramów, które są jeszcze
- * pod ekranem, i odtwarza je raz, gdy diagram wejdzie na ekran.
+ * pod ekranem, i odtwarza je raz, gdy górna krawędź diagramu minie 65% ekranu.
  *
  * Stan siedzi w atrybucie data-ruch-stan na .diagram-plotno:
  *   brak     – jeszcze nieobejrzany przez skrypt,
@@ -9,11 +9,18 @@
  * Każdy błąd kończy się stanem „gotowe”, więc diagram nigdy nie zostaje pusty.
  */
 
-const PROG = 0.35;
+// Start, gdy górna krawędź diagramu minie 65% wysokości ekranu. Margines zamiast
+// progu ułamka: diagram wyższy niż ekran nigdy nie byłby widoczny w 35%.
+const START = '0px 0px -35% 0px';
+// Silnik doczytujemy ekran wcześniej, żeby diagram nie stał pusty w czasie ładowania.
+const ZAPAS = '0px 0px 100% 0px';
+
+let silnik: Promise<typeof import('./diagramy-silnik')> | null = null;
+const wczytajSilnik = () => (silnik ??= import('./diagramy-silnik'));
 
 async function zagraj(plotno: HTMLElement): Promise<void> {
   try {
-    const { odtworz, planDiagramu } = await import('./diagramy-silnik');
+    const { odtworz, planDiagramu } = await wczytajSilnik();
     await odtworz(plotno, planDiagramu(plotno));
   } catch {
     // Brak sieci albo błąd animacji: pokaż gotowy diagram.
@@ -35,7 +42,17 @@ export function uruchomDiagramy(): void {
         void zagraj(plotno);
       }
     },
-    { threshold: PROG }
+    { rootMargin: START, threshold: 0 }
+  );
+
+  const zwiadowca = new IntersectionObserver(
+    (wpisy) => {
+      if (!wpisy.some((w) => w.isIntersecting)) return;
+      zwiadowca.disconnect();
+      // Błąd ładowania obsłuży zagraj(); tu tylko nie zostawiamy odrzuconej obietnicy bez obsługi.
+      wczytajSilnik().catch(() => {});
+    },
+    { rootMargin: ZAPAS, threshold: 0 }
   );
 
   // Treść wpisu montuje Vue (client:visible), więc węzły mogą się pojawić
@@ -49,6 +66,7 @@ export function uruchomDiagramy(): void {
       }
       plotno.dataset.ruchStan = 'czeka';
       obserwator.observe(plotno);
+      zwiadowca.observe(plotno);
     }
   };
 

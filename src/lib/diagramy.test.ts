@@ -1,4 +1,7 @@
 import { describe, expect, test } from 'bun:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseFragment, serialize } from 'parse5';
 import { bezSvg, wstawDiagramy } from './diagramy';
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>Stary tytuł</title><rect width="10" height="10"/></svg>';
@@ -78,6 +81,14 @@ describe('wstawDiagramy', () => {
   });
 
   test.each([
+    '<svg/onload=alert(1)><rect/></svg>',
+    '<svg><a href="javascript:alert(1)"><text>x</text></a></svg>',
+    '<svg><g title=">" onclick="alert(1)"><rect/></g></svg>',
+    '<svg><set attributeName="onmouseover" to="alert(1)"/></svg>',
+    '<svg><animate attributeName="href" to="javascript:alert(1)"/></svg>',
+    '<svg><use href="https://zly.example/x.svg#a"/></svg>',
+    '<svg><rect style="fill:red"/></svg>',
+    '<svg><image href="x.png"/></svg>',
     '<svg><script>alert(1)</script></svg>',
     '<svg><style>body{display:none}</style></svg>',
     '<svg><foreignObject></foreignObject></svg>',
@@ -88,12 +99,29 @@ describe('wstawDiagramy', () => {
 
   test('oznacza diagram z ruchem atrybutem data-ruch-jest', () => {
     const svg = '<svg><g data-krok="1" data-ruch="wsun"><rect/></g></svg>';
-    expect(wstawDiagramy(IMG, plik(svg).czytaj)).toContain('data-ruch-jest');
+    expect(wstawDiagramy(IMG, plik(svg).czytaj)).toContain('data-ruch-jest=""');
     expect(wstawDiagramy(IMG, plik(SVG).czytaj)).not.toContain('data-ruch-jest');
   });
 
   test('zostawia HTML bez obrazków bez zmian', () => {
     expect(wstawDiagramy('<p>Tekst</p>', plik(SVG).czytaj)).toBe('<p>Tekst</p>');
+  });
+});
+
+// Vue przy hydratacji porównuje HTML z serwera z tym, co zwraca innerHTML.
+// Wynik musi przejść parsowanie i serializację HTML bez zmian, inaczej Vue
+// podmienia całą treść poziomu i diagramy zaczynają od nowa.
+describe('wstawDiagramy: zgodność z parserem HTML', () => {
+  const KATALOG = join(import.meta.dir, '../../public/media/blog');
+  const pliki = readdirSync(KATALOG, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .flatMap((d) => readdirSync(join(KATALOG, d.name)).filter((f) => f.endsWith('.svg')).map((f) => `${d.name}/${f}`));
+  const czytaj = (sciezka: string) => readFileSync(join(KATALOG, sciezka.replace('/media/blog/', '')), 'utf8');
+
+  test.each(pliki)('%s przechodzi parsowanie i serializację bez zmian', (plik) => {
+    const wynik = wstawDiagramy(`<figure><img src="/media/blog/${plik}" alt="Opis &amp; więcej"></figure>`, czytaj);
+    expect(wynik).not.toContain('<img');
+    expect(serialize(parseFragment(wynik))).toBe(wynik);
   });
 });
 
