@@ -686,6 +686,63 @@ Podgląd linku na LinkedInie i Facebooku nie uruchamia JavaScriptu i nie renderu
 osadzonego SVG, więc `heroImage` i obrazek OG muszą pozostać rastrem. Generuje je
 `npm run og` ze stron `/og/<lang>`.
 
+## Diagramy z ruchem
+
+Diagram SVG we wpisie wstawiasz jak zwykły obrazek:
+
+```html
+<figure>
+<img src="/media/blog/<slug>/<nazwa>.svg" alt="Co pokazuje diagram, jednym zdaniem" loading="lazy">
+<figcaption>Rys. 1. Podpis.</figcaption>
+</figure>
+```
+
+Przy buildzie `src/lib/diagramy.ts` podmienia `<img>` na treść pliku. Bez JS
+diagram wygląda tak samo jak obrazek, a `alt` staje się jego opisem dla
+czytników ekranu (`<title>` z pliku jest pomijany). W przeglądarce
+`src/scripts/diagramy-klient.ts` składa diagram raz, gdy wejdzie na ekran.
+Przy „ogranicz ruch”, przy diagramie widocznym od wejścia na stronę i przy
+każdym błędzie od razu widać pełny obraz.
+
+**Ścieżka:** `public/media/blog/<slug>/<nazwa>.svg`, tylko małe litery, cyfry
+i myślniki. Plik z innej ścieżki (także domyślne `/public/media` z CMS) zostaje
+zwykłym obrazkiem bez ruchu.
+
+**Zakazane w pliku:** `<script>`, `<style>`, `<foreignObject>` i atrybuty
+zdarzeń (`onload=` itp.). Taki plik zostaje obrazkiem. Pilnuje tego test
+`src/lib/diagramy-pliki.test.ts`.
+
+### Szablon ruchu
+
+Części diagramu owijasz w grupy:
+
+```svg
+<g data-krok="1" data-ruch="wsun"><rect …/><text …>Objaw</text></g>
+<g data-krok="2" data-ruch="rysuj"><line … stroke="#8d837c"/></g>
+<g data-krok="3" data-ruch="zapal"><rect … fill="#c1272d"/><text …>Przyczyna</text></g>
+```
+
+- `data-krok`: kolejność, liczba całkowita od 1. Grupy z tym samym numerem
+  ruszają razem. Luki w numeracji nie przeszkadzają.
+- `data-ruch`:
+  - `wsun`: pojawia się i wsuwa o 12 px od dołu (karty, podpisy, słupki),
+  - `rysuj`: linie i obrysy rysują się od początku do końca. Tylko dla grup
+    z elementami, które mają `stroke`. Groty strzałek (`marker-end`) pojawiają
+    się razem z grupą, nie na końcu linii. Linia przerywana (`stroke-dasharray`)
+    w trakcie rysowania jest ciągła, więc dla niej wybierz `wsun`.
+  - `zapal`: pojawia się z lekkim powiększeniem. Dla jedynego czerwonego
+    elementu (brand book §11).
+- Jedna karta, strzałka albo etykieta to jedna grupa. Kolejność idzie za sensem,
+  wzorzec `objaw → [przyczyna] → fix`. Czerwony element dostaje `zapal`
+  i zwykle ostatni krok.
+- Wykres słupkowy: każdy słupek z podpisem to osobny krok `wsun`.
+- Całość trwa najwyżej 1,8 s. Przy wielu krokach odstępy same się skracają.
+- Diagram bez `data-krok` po prostu stoi. To nie błąd.
+
+Oznaczając istniejący plik, tylko owijasz elementy w `<g>`, bez zmiany ich
+atrybutów. Kontrola: `git diff --word-diff` pokazuje wyłącznie dodane `<g …>`
+i `</g>`.
+
 ## Dane oferty w treści wpisu
 
 Ceny i kontakt nie są wpisywane do artykułów na sztywno. W markdownie poziomu
