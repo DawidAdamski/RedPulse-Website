@@ -686,6 +686,27 @@ Podgląd linku na LinkedInie i Facebooku nie uruchamia JavaScriptu i nie renderu
 osadzonego SVG, więc `heroImage` i obrazek OG muszą pozostać rastrem. Generuje je
 `npm run og` ze stron `/og/<lang>`.
 
+## Liczby z ruchem
+
+Liczby w sekcji „O mnie” (`stats` w `src/content/about/{pl,en}.json`) odliczają
+się od zera, gdy cała liczba pojawi się na ekranie
+(`src/scripts/ruch-glownej.ts`, reguły w `src/lib/licznik.ts`). Czytnik ekranu
+zawsze dostaje wartość końcową. Bez JS i przy „ogranicz ruch” liczba stoi.
+
+Liczy się zapis: jeden znak przed liczbą (opcjonalnie), liczba bez separatora
+tysięcy, ułamek po przecinku z 1–2 cyframi, potem tekst bez cyfr.
+
+| Zapis | Co się dzieje |
+|---|---|
+| `2000+`, `~1,5 mln`, `40%` | odlicza się od zera |
+| `24h`, `48 godzin`, `15 min`, `3 dni`, `2 weeks` | stoi: czas rosnący od zera czytałby się jak „coraz wolniej” (brand book §12) |
+| `2 000+`, `2,000+` | stoi: separator tysięcy jest niejednoznaczny, pisz `2000+` |
+| `24/7`, `ponad 10` | stoi |
+
+Kroki w sekcji „Jak wygląda współpraca” wchodzą po kolei, a czerwony puls przebiega
+przez nie i gaśnie. Po animacji wyglądają tak jak bez niej, więc treść kroków
+nie ma tu żadnych wymagań.
+
 ## Diagramy z ruchem
 
 Diagram SVG we wpisie wstawiasz jak zwykły obrazek:
