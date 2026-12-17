@@ -15,7 +15,9 @@ export interface Rozbior {
 // „2 000”) są niejednoznaczne, więc zostają nieruchome.
 const WZORZEC = /^([^\p{L}\d\s]?)(\d+(?:,\d{1,2})?)(?![,\s]?\d)(\D*)$/u;
 // Czas rosnący od zera czytałby się jak „coraz wolniej” (brand book §12).
-const JEDNOSTKA_CZASU = /^(h|godz|min|s|d|dni|tyg|mies|hours?|days?)\.?$/i;
+// Formy z przedrostkiem łapią odmianę: „godzin”, „minutes”, „tydzień”, „miesiące”.
+const JEDNOSTKA_CZASU =
+  /^(h|hrs?|hours?|godz\p{L}*|min\p{L}*|s|sek\p{L}*|sec\p{L}*|d|dni|dzie\p{L}*|days?|tyg\p{L}*|tydz\p{L}*|weeks?|mies\p{L}*|months?)\.?$/iu;
 
 export function rozbierz(tekst: string): Rozbior | null {
   const m = tekst.match(WZORZEC);

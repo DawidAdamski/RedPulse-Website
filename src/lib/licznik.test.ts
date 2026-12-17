@@ -21,7 +21,7 @@ describe('czyLiczyc', () => {
   });
 
   // Brand book §12: 24 h to czas reakcji; rosnący od zera czas zaciera ten sens.
-  test.each(['24h', '15 min', '3 dni', '48 hours', '2 Days', '1 godz.', 'abc'])('nie liczy: %p', (tekst) => {
+  test.each(['24h', '15 min', '3 dni', '48 hours', '2 Days', '1 godz.', 'abc', '48 godzin', '2 godziny', '30 minutes', '2 weeks', '5 sekund', '12 hrs', '1 tydzień', '3 miesiące', '6 months'])('nie liczy: %p', (tekst) => {
     expect(czyLiczyc(tekst)).toBe(false);
   });
 });

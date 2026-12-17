@@ -147,6 +147,23 @@ defineProps<{
   text-align: end;
 }
 
+@media print {
+  /* Na papierze zawsze wartość końcowa, także gdy licznik jeszcze czeka na „0+”. */
+  .stat-liczba {
+    display: none;
+  }
+
+  .stat-value .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
 .stat-label {
   font-family: var(--font-mono);
   font-size: 0.8125rem;

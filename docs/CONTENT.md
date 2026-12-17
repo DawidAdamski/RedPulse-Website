@@ -699,7 +699,7 @@ tysięcy, ułamek po przecinku z 1–2 cyframi, potem tekst bez cyfr.
 | Zapis | Co się dzieje |
 |---|---|
 | `2000+`, `~1,5 mln`, `40%` | odlicza się od zera |
-| `24h`, `15 min`, `3 dni`, `48 hours` | stoi: czas rosnący od zera czytałby się jak „coraz wolniej” (brand book §12) |
+| `24h`, `48 godzin`, `15 min`, `3 dni`, `2 weeks` | stoi: czas rosnący od zera czytałby się jak „coraz wolniej” (brand book §12) |
 | `2 000+`, `2,000+` | stoi: separator tysięcy jest niejednoznaczny, pisz `2000+` |
 | `24/7`, `ponad 10` | stoi |
 
