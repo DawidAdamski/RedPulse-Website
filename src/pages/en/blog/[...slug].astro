@@ -50,7 +50,7 @@ const currentLocale = 'en';
 const buildDate = new Date().toISOString();
 
 const site = Astro.site ?? new URL('https://redpulse.tech');
-const canonicalPath = `/en/blog/${post.id}`;
+const canonicalPath = `/en/blog/${post.id}/`;
 const canonicalURL = new URL(canonicalPath, site).href;
 
 const publishedISO = post.data.pubDate.toISOString();
@@ -86,7 +86,7 @@ const blogPostingSchema = {
   lang="en"
   ogType="article"
   canonical={canonicalPath}
-  alternates={{ pl: '/blog', en: '/en/blog' }}
+  alternates={{ pl: '/blog/', en: '/en/blog/' }}
   publishedTime={publishedISO}
   modifiedTime={modifiedISO}
   feed="/en/blog/rss.xml"
