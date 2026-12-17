@@ -345,6 +345,25 @@
   height: auto;
 }
 
+/* Ruch diagramu (src/scripts/diagramy-klient.ts): części czekają ukryte,
+   aż diagram wejdzie na ekran. Bez JS i przy „ogranicz ruch” stan się nie
+   pojawia, więc nic nie jest ukryte. */
+.diagram-plotno [data-krok] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.diagram-plotno[data-ruch-stan='czeka'] [data-krok] {
+  opacity: 0;
+}
+
+@media print {
+  .diagram-plotno [data-krok] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .prose figcaption {
   margin-top: 0.6rem;
   font-size: 0.9rem;

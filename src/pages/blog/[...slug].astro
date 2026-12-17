@@ -230,6 +230,11 @@ const blogPostingSchema = {
     new MutationObserver(skanuj).observe(document.body, { childList: true, subtree: true });
   </script>
   <script>
+    // Ruch diagramów SVG: części składają się raz, gdy diagram wejdzie na ekran.
+    import { uruchomDiagramy } from '../../scripts/diagramy-klient';
+    uruchomDiagramy();
+  </script>
+  <script>
     // Przycisk „Kopiuj” przy blokach kodu. Treść wpisu montuje Vue (client:visible),
     // więc bloki pojawiają się po starcie skryptu: obserwator zamiast jednorazowego skanu.
     const dodajKopiuj = (pre: HTMLElement) => {
