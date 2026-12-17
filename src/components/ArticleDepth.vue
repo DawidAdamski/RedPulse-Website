@@ -30,6 +30,8 @@ interface Level {
 
 const stripTags = (html: string): string =>
   html
+    // Podpisy z diagramów i wykresów SVG to nie tekst do czytania.
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&[a-z0-9#]+;/gi, ' ')
     .replace(/\s+/g, ' ')
