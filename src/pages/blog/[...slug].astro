@@ -10,6 +10,9 @@ import { getTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { wstawWykresy } from '../../lib/charts';
+import { wstawDiagramy, bezSvg } from '../../lib/diagramy';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { podmienArchiwum, type MapaArchiwum } from '../../lib/archiwum';
 import archiwumLinkow from '../../data/archiwum-linkow.json';
 import { wstawOferte } from '../../lib/oferta';
@@ -26,12 +29,20 @@ const { post } = Astro.props;
 
 const processor = await createMarkdownProcessor();
 const mapaArchiwum = archiwumLinkow as MapaArchiwum;
+// Diagramy SVG z public/ trafiają wprost do HTML-u (src/lib/diagramy.ts).
+const czytajPlik = (sciezka: string): string | null => {
+  const plik = join(process.cwd(), 'public', sciezka);
+  return existsSync(plik) ? readFileSync(plik, 'utf8') : null;
+};
 const levels = await Promise.all(
   post.data.levels.map(async (lvl) => ({
     name: lvl.name,
     audience: lvl.audience,
     html: podmienArchiwum(
-      wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
+      wstawDiagramy(
+        wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
+        czytajPlik
+      ),
       mapaArchiwum
     ),
   }))
@@ -42,7 +53,7 @@ const footerHtml = post.data.footer
 
 // Plain text for text-to-speech: strip code blocks, then tags/entities.
 const stripForSpeech = (html: string) =>
-  html
+  bezSvg(html)
     .replace(/<pre[\s\S]*?<\/pre>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z0-9#]+;/gi, ' ')
@@ -217,6 +228,11 @@ const blogPostingSchema = {
 
     skanuj();
     new MutationObserver(skanuj).observe(document.body, { childList: true, subtree: true });
+  </script>
+  <script>
+    // Ruch diagramów SVG: części składają się raz, gdy diagram wejdzie na ekran.
+    import { uruchomDiagramy } from '../../scripts/diagramy-klient';
+    uruchomDiagramy();
   </script>
   <script>
     // Przycisk „Kopiuj” przy blokach kodu. Treść wpisu montuje Vue (client:visible),
