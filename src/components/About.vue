@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SectionIcon from './SectionIcon.vue';
+import { czyLiczyc } from '../lib/licznik';
 
 defineProps<{
   about: {
@@ -28,7 +29,14 @@ defineProps<{
 
           <div class="about-stats">
             <div v-for="s in about.stats" :key="s.label" class="stat">
-              <span class="stat-value">{{ s.value }}</span>
+              <!-- Czytnik ekranu dostaje wartość końcową; widoczna liczba może się
+                   odliczać (src/scripts/ruch-glownej.ts, docs/CONTENT.md). -->
+              <span class="stat-value">
+                <span class="sr-only">{{ s.value }}</span>
+                <span class="stat-liczba" aria-hidden="true" :data-licz="czyLiczyc(s.value) ? s.value : undefined">{{
+                  s.value
+                }}</span>
+              </span>
               <span class="stat-label">{{ s.label }}</span>
             </div>
           </div>
@@ -130,6 +138,13 @@ defineProps<{
   letter-spacing: -0.03em;
   color: var(--puls-red);
   line-height: 1;
+}
+
+.stat-liczba {
+  /* Stała szerokość i cyfry tej samej szerokości: odliczanie nie przesuwa układu. */
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 
 .stat-label {

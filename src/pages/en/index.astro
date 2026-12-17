@@ -79,4 +79,9 @@ const faqSchema = {
   </main>
   <Footer t={t} lastUpdated={buildDate} locale={currentLocale} client:load />
   <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script>
+    // Licznik w „O mnie” i puls przez kroki procesu, raz przy wejściu sekcji na ekran.
+    import { uruchomRuchGlownej } from '../../scripts/ruch-glownej';
+    uruchomRuchGlownej();
+  </script>
 </Layout>
