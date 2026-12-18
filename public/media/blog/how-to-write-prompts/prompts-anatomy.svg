@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Four parts of a prompt: goal, role, context, output format; plus examples and a few hard rules with reasons</title>
+<rect width="900" height="410" fill="#faf8f6"/>
+<g data-krok="1" data-ruch="wsun"><rect x="40" y="40" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="40" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="68" y="98" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">1</text>
+<text x="104" y="86" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Goal</text>
+<text x="104" y="114" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">what to produce and what for</text></g>
+<g data-krok="2" data-ruch="wsun"><rect x="460" y="40" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="460" y="40" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="488" y="98" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">2</text>
+<text x="524" y="86" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Role</text>
+<text x="524" y="114" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">short, functional</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="40" y="160" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="160" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="68" y="218" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">3</text>
+<text x="104" y="206" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Context</text>
+<text x="104" y="234" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">what the model doesn't know, and why</text></g>
+<g data-krok="4" data-ruch="wsun"><rect x="460" y="160" width="400" height="100" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="460" y="160" width="8" height="100" rx="4" fill="#c1272d"/>
+<text x="488" y="218" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">4</text>
+<text x="524" y="206" font-size="18" font-weight="600" fill="#17120f" text-anchor="start">Output format</text>
+<text x="524" y="234" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">length, layout, language</text></g>
+<g data-krok="5" data-ruch="wsun"><rect x="40" y="290" width="820" height="90" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="68" y="325" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Plus:</text>
+<text x="148" y="325" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">2–3 different examples instead of a list of exceptions</text>
+<text x="148" y="355" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">a few hard rules, each with a one-sentence reason</text></g>
+</svg>

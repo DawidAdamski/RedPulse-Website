@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 585" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>What goes into the system prompt (application state, interface, permissions, short user description, snapshot, conversation digest) and what is fetched by a tool on demand (full profile, history, documents, calendar and mailbox)</title>
+<rect width="900" height="585" fill="#faf8f6"/>
+<g data-krok="1" data-ruch="wsun"><text x="40" y="48" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">In the system prompt</text>
+<text x="40" y="72" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">shapes behaviour, loaded once</text></g>
+<g data-krok="1" data-ruch="wsun"><text x="480" y="48" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">Fetched by a tool</text>
+<text x="480" y="72" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">gives depth, loaded on demand</text></g>
+<g data-krok="2" data-ruch="wsun"><rect x="40" y="92" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="92" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="114" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Application state</text>
+<text x="64" y="134" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">with a person, in the background, from cron</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="40" y="154" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="154" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="176" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Interface</text>
+<text x="64" y="196" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">voice, chat, API</text></g>
+<g data-krok="4" data-ruch="wsun"><rect x="40" y="216" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="216" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="238" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Permissions</text>
+<text x="64" y="258" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">web yes, payments no</text></g>
+<g data-krok="5" data-ruch="wsun"><rect x="40" y="278" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="278" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="300" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Short user description</text>
+<text x="64" y="320" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">name, tone, time zone</text></g>
+<g data-krok="6" data-ruch="wsun"><rect x="40" y="340" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="340" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="362" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">State snapshot</text>
+<text x="64" y="382" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">3 meetings today, 2 urgent emails</text></g>
+<g data-krok="7" data-ruch="wsun"><rect x="40" y="402" width="400" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="402" width="8" height="52" rx="4" fill="#17120f"/>
+<text x="64" y="424" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Conversation digest</text>
+<text x="64" y="444" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">topic, matters in progress</text></g>
+<g data-krok="2" data-ruch="wsun"><rect x="480" y="92" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="92" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="114" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Full profile</text>
+<text x="504" y="134" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">preferences, history</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="480" y="154" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="154" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="176" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Conversation history</text>
+<text x="504" y="196" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">earlier threads</text></g>
+<g data-krok="4" data-ruch="wsun"><rect x="480" y="216" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="216" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="238" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Knowledge for the task</text>
+<text x="504" y="258" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">documents, code, results</text></g>
+<g data-krok="5" data-ruch="wsun"><rect x="480" y="278" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="278" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="300" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Device states</text>
+<text x="504" y="320" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">all sensors</text></g>
+<g data-krok="6" data-ruch="wsun"><rect x="480" y="340" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="340" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="362" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Calendar and mailbox</text>
+<text x="504" y="382" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">all events and threads</text></g>
+<g data-krok="7" data-ruch="wsun"><rect x="480" y="402" width="380" height="52" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="402" width="8" height="52" rx="4" fill="#c9c1ba"/>
+<text x="504" y="424" font-size="15" font-weight="600" fill="#17120f" text-anchor="start">Settings</text>
+<text x="504" y="444" font-size="13" font-weight="400" fill="#554d48" text-anchor="start">tool configuration</text></g>
+<g data-krok="8" data-ruch="zapal"><rect x="40" y="480" width="820" height="62" rx="10" fill="#fff" stroke="#c1272d" stroke-width="2"/>
+<text x="64" y="507" font-size="14" font-weight="600" fill="#c1272d" text-anchor="start">The question that settles it:</text>
+<text x="64" y="530" font-size="15" font-weight="400" fill="#17120f" text-anchor="start">what must the agent know before running any tools, to shorten the path to the goal?</text></g>
+<g data-krok="9" data-ruch="wsun"><text x="40" y="568" font-size="12" font-weight="400" fill="#8d837c" text-anchor="start">Based on the AI_devs course (Adam Gospodarczyk).</text></g>
+</svg>
