@@ -25,7 +25,7 @@ const formatDate = (date: Date) =>
   alternates={{ pl: '/blog/', en: '/en/blog/' }}
   feed="/blog/rss.xml"
 >
-  <Header t={t} currentLocale={currentLocale} basePath="/" client:load />
+  <Header t={t} currentLocale={currentLocale} basePath="/" altPath="/en/blog/" client:load />
   <main id="main-content" class="blog-page">
     <div class="container">
       <header class="blog-header">

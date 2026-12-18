@@ -707,6 +707,21 @@ Kroki w sekcji „Jak wygląda współpraca” wchodzą po kolei, a czerwony pul
 przez nie i gaśnie. Po animacji wyglądają tak jak bez niej, więc treść kroków
 nie ma tu żadnych wymagań.
 
+## Tłumaczenie wpisu na angielski
+
+Wpis angielski to osobny plik w `src/content/blog/en/` z angielską nazwą.
+We frontmatterze ma `translationOf` z nazwą pliku polskiego oryginału bez `.md`:
+
+```yaml
+translationOf: jak-pisac-prompty
+```
+
+Z tego pola build robi hreflang w obu wpisach i przełącznik języka, który
+prowadzi do drugiej wersji. Szkic nie trafia do hreflang. Wpis bez pary wskazuje
+tylko sam siebie. Diagramy SVG z tekstem mają angielskie kopie w
+`public/media/blog/<angielski-slug>/`, ilustracje bez tekstu są wspólne.
+Zmieniasz fakt albo źródło w jednej wersji, zmień je też w drugiej.
+
 ## Diagramy z ruchem
 
 Diagram SVG we wpisie wstawiasz jak zwykły obrazek:

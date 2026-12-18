@@ -42,8 +42,8 @@ const base = props.basePath ?? '';
 const anchor = (hash: string) => `${base}${hash}`;
 const logoHref = base || '#';
 
-const blogPath = computed(() => props.locale === 'en' ? '/en/blog' : '/blog');
-const wikiPath = computed(() => props.locale === 'en' ? '/en/wiki' : '/wiki');
+const blogPath = computed(() => props.locale === 'en' ? '/en/blog/' : '/blog/');
+const wikiPath = computed(() => props.locale === 'en' ? '/en/wiki/' : '/wiki/');
 
 const footerNavLabel = computed(() => props.locale === 'en' ? 'Footer' : 'Stopka');
 </script>
