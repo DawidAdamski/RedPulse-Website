@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+  <title>Chart from AgentDojo: attack success rate on GPT-4o is 57.69% without protection and 6.84% with a tool filter</title>
+  <rect width="800" height="320" fill="#faf8f6"/>
+<g data-krok="1" data-ruch="wsun">  <text x="40" y="44" font-size="18" font-weight="600" fill="#17120f">Attack success rate on GPT-4o (AgentDojo)</text></g>
+<g data-krok="2" data-ruch="zapal">  <text x="40" y="96" font-size="15" fill="#554d48">Without protection</text>
+  <rect x="40" y="108" width="346" height="40" rx="4" fill="#c1272d"/>
+  <text x="398" y="135" font-size="18" font-weight="600" fill="#17120f">57.69%</text></g>
+<g data-krok="3" data-ruch="wsun">  <text x="40" y="190" font-size="15" fill="#554d48">With a tool filter (the agent gets only those the task needs)</text>
+  <rect x="40" y="202" width="41" height="40" rx="4" fill="#8d837c"/>
+  <text x="93" y="229" font-size="18" font-weight="600" fill="#17120f">6.84%</text></g>
+<g data-krok="1" data-ruch="rysuj">  <line x1="40" y1="260" x2="640" y2="260" stroke="#c9c1ba"/>
+  <text x="40" y="282" font-size="12" fill="#8d837c">0%</text>
+  <text x="640" y="282" text-anchor="end" font-size="12" fill="#8d837c">100%</text></g>
+<g data-krok="4" data-ruch="wsun">  <text x="40" y="308" font-size="12" fill="#8d837c">Source: Debenedetti et al., AgentDojo, 2024</text></g>
+</svg>

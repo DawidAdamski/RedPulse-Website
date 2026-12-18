@@ -199,6 +199,7 @@ collections:
       - { name: heroImage, label: Hero image, widget: image, required: false }
       - { name: tags, label: Tags, widget: list, required: false }
       - { name: draft, label: Draft, widget: boolean, default: false }
+      - { name: translationOf, label: Translation of, widget: string, required: false, hint: "File name of the Polish original, without .md" }
       - name: levels
         label: "Depth levels (1–5)"
         label_singular: "Level"

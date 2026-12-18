@@ -19,14 +19,16 @@ const props = defineProps<{
   };
   currentLocale: string;
   basePath?: string;
+  /** Ta sama strona w drugim języku; bez tego przełącznik prowadzi na stronę główną. */
+  altPath?: string;
 }>();
 
 const base = props.basePath ?? '';
 const anchor = (hash: string) => `${base}${hash}`;
 const logoHref = base || '#';
 
-const blogPath = computed(() => props.currentLocale === 'en' ? '/en/blog' : '/blog');
-const wikiPath = computed(() => props.currentLocale === 'en' ? '/en/wiki' : '/wiki');
+const blogPath = computed(() => props.currentLocale === 'en' ? '/en/blog/' : '/blog/');
+const wikiPath = computed(() => props.currentLocale === 'en' ? '/en/wiki/' : '/wiki/');
 
 const menuOpen = ref(false);
 const menuButton = ref<HTMLButtonElement | null>(null);
@@ -71,7 +73,7 @@ watch(menuOpen, (open, _wasOpen, onCleanup) => {
 }, { flush: 'sync' });
 
 const otherLocale = (locale: string) => locale === 'pl' ? 'en' : 'pl';
-const localePath = (locale: string) => locale === 'pl' ? '/' : '/en/';
+const localePath = (locale: string) => props.altPath ?? (locale === 'pl' ? '/' : '/en/');
 
 const navLabel = computed(() => props.currentLocale === 'en' ? 'Main navigation' : 'Główna nawigacja');
 </script>

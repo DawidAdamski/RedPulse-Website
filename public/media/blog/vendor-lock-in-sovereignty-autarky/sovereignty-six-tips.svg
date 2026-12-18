@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Six pieces of advice: full export, contracts, pull the plug, a pinned model, open models from trusted sources, dependence by choice</title>
+<rect width="900" height="370" fill="#faf8f6"/>
+<g data-krok="1" data-ruch="wsun"><rect x="40" y="40" width="260" height="125" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<rect x="40" y="40" width="8" height="125" rx="4" fill="#c1272d"/>
+<text x="68" y="90" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">1</text>
+<text x="102" y="88" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Full export</text>
+<text x="68" y="128" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">and a test restore</text></g>
+<g data-krok="2" data-ruch="wsun"><rect x="320" y="40" width="260" height="125" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<rect x="320" y="40" width="8" height="125" rx="4" fill="#c1272d"/>
+<text x="348" y="90" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">2</text>
+<text x="382" y="88" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Contracts</text>
+<text x="348" y="128" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">reviewed for leaving</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="600" y="40" width="260" height="125" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<rect x="600" y="40" width="8" height="125" rx="4" fill="#c1272d"/>
+<text x="628" y="90" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">3</text>
+<text x="662" y="88" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Pull the plug</text>
+<text x="628" y="128" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">as a test</text></g>
+<g data-krok="4" data-ruch="wsun"><rect x="40" y="190" width="260" height="125" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<rect x="40" y="190" width="8" height="125" rx="4" fill="#c1272d"/>
+<text x="68" y="240" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">4</text>
+<text x="102" y="238" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">A pinned model</text>
+<text x="68" y="278" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">and your own tests</text></g>
+<g data-krok="5" data-ruch="wsun"><rect x="320" y="190" width="260" height="125" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<rect x="320" y="190" width="8" height="125" rx="4" fill="#c1272d"/>
+<text x="348" y="240" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">5</text>
+<text x="382" y="238" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Open models</text>
+<text x="348" y="278" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">from trusted sources</text></g>
+<g data-krok="6" data-ruch="wsun"><rect x="600" y="190" width="260" height="125" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<rect x="600" y="190" width="8" height="125" rx="4" fill="#c1272d"/>
+<text x="628" y="240" font-size="30" font-weight="700" fill="#c1272d" text-anchor="start">6</text>
+<text x="662" y="238" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Chosen dependence</text>
+<text x="628" y="278" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">instead of autarky</text></g>
+<g data-krok="7" data-ruch="wsun"><text x="450" y="350" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">from the cheapest to the hardest</text></g>
+</svg>

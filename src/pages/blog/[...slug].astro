@@ -16,16 +16,23 @@ import { join } from 'node:path';
 import { podmienArchiwum, type MapaArchiwum } from '../../lib/archiwum';
 import archiwumLinkow from '../../data/archiwum-linkow.json';
 import { wstawOferte } from '../../lib/oferta';
+import { paryDlaPl } from '../../lib/tlumaczenia';
 import '../../styles/blog.css';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blogPl', ({ data }) =>
     import.meta.env.PROD ? !data.draft : true
   );
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const wpisyEn = await getCollection('blogEn', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, alternates: paryDlaPl(post.id, wpisyEn) },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, alternates } = Astro.props;
 
 const processor = await createMarkdownProcessor();
 const mapaArchiwum = archiwumLinkow as MapaArchiwum;
@@ -104,15 +111,15 @@ const blogPostingSchema = {
   lang="pl"
   ogType="article"
   canonical={canonicalPath}
-  alternates={{ pl: '/blog/', en: '/en/blog/' }}
+  alternates={alternates}
   publishedTime={publishedISO}
   modifiedTime={modifiedISO}
   feed="/blog/rss.xml"
 >
-  <Header t={t} currentLocale={currentLocale} basePath="/" client:load />
+  <Header t={t} currentLocale={currentLocale} basePath="/" altPath={alternates.en ?? '/en/blog/'} client:load />
   <main id="main-content" class="blog-page">
     <article class="blog-post container">
-      <a class="back-to-blog" href="/blog">&larr; {t.blog.backToBlog}</a>
+      <a class="back-to-blog" href="/blog/">&larr; {t.blog.backToBlog}</a>
       <h1>{post.data.title}</h1>
       <div class="post-meta">
         <span>
@@ -235,30 +242,7 @@ const blogPostingSchema = {
     uruchomDiagramy();
   </script>
   <script>
-    // Przycisk „Kopiuj” przy blokach kodu. Treść wpisu montuje Vue (client:visible),
-    // więc bloki pojawiają się po starcie skryptu: obserwator zamiast jednorazowego skanu.
-    const dodajKopiuj = (pre: HTMLElement) => {
-      if (pre.dataset.kopiuj) return;
-      pre.dataset.kopiuj = '1';
-      const przycisk = document.createElement('button');
-      przycisk.type = 'button';
-      przycisk.className = 'kopiuj-kod';
-      przycisk.textContent = 'Kopiuj';
-      przycisk.addEventListener('click', async () => {
-        const kod = pre.querySelector('code')?.textContent ?? '';
-        try {
-          await navigator.clipboard.writeText(kod);
-          przycisk.textContent = 'Skopiowano';
-        } catch {
-          przycisk.textContent = 'Nie udało się';
-        }
-        setTimeout(() => (przycisk.textContent = 'Kopiuj'), 2000);
-      });
-      pre.appendChild(przycisk);
-    };
-    const skanujKod = () =>
-      document.querySelectorAll<HTMLElement>('.prose pre.astro-code').forEach(dodajKopiuj);
-    skanujKod();
-    new MutationObserver(skanujKod).observe(document.body, { childList: true, subtree: true });
+    import { uruchomKopiowanie } from '../../scripts/kopiuj-kod';
+    uruchomKopiowanie({ kopiuj: 'Kopiuj', skopiowano: 'Skopiowano', blad: 'Nie udało się' });
   </script>
 </Layout>

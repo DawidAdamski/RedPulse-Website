@@ -54,7 +54,7 @@ const hreflangLinks = alternates
   ? [
       { hreflang: 'pl', path: alternates.pl },
       { hreflang: 'en', path: alternates.en },
-      { hreflang: 'x-default', path: alternates.xDefault ?? alternates.pl ?? '/' },
+      { hreflang: 'x-default', path: alternates.xDefault ?? alternates.pl ?? alternates.en ?? '/' },
     ]
       .filter((entry): entry is { hreflang: string; path: string } => entry.path !== undefined)
       .map((entry) => ({ hreflang: entry.hreflang, href: new URL(entry.path, site).href }))
