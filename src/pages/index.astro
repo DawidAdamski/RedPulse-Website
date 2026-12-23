@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/json-ld';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.vue';
 import Hero from '../components/Hero.vue';
@@ -29,7 +30,7 @@ const latestPosts = (
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3)
   .map((post) => ({
-    href: `/blog/${post.id}`,
+    href: `/blog/${post.id}/`,
     title: post.data.title,
     description: post.data.description,
     pubDate: post.data.pubDate,
@@ -71,11 +72,16 @@ const faqSchema = {
       subtitle={t.blog.latestSubtitle}
       viewAll={t.blog.viewAll}
       readMore={t.blog.readMore}
-      blogPath="/blog"
+      blogPath="/blog/"
       posts={latestPosts}
     />
     <Contact contact={contact} social={t.social} />
   </main>
   <Footer t={t} lastUpdated={buildDate} locale={currentLocale} client:load />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script>
+    // Licznik w „O mnie” i puls przez kroki procesu, raz przy wejściu sekcji na ekran.
+    import { uruchomRuchGlownej } from '../scripts/ruch-glownej';
+    uruchomRuchGlownej();
+  </script>
 </Layout>

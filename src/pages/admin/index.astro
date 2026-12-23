@@ -1,0 +1,32 @@
+---
+// Sveltia CMS, built from the @sveltia/cms npm package together with the site.
+// The npm build contacts no CDN: every module, font, translation and syntax
+// definition is bundled into /_astro and served from our own origin, so the
+// policy below needs no third-party script or font host. Update the CMS like
+// any other dependency (`bun add --exact --dev @sveltia/cms@X.Y.Z`).
+//
+// The config stays in public/admin/config.yml. The <meta> policy repeats the
+// one public/_headers and nginx.conf send for /admin;
+// scripts/naglowki.test.ts checks that all of them are identical.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com https://github.com https://www.githubstatus.com; frame-src 'self' blob:; manifest-src 'self' blob:; base-uri 'self'; object-src 'none'"
+    />
+    <title>RedPulse CMS</title>
+  </head>
+  <body>
+    <script>
+      import CMS from '@sveltia/cms';
+
+      CMS.init();
+    </script>
+  </body>
+</html>

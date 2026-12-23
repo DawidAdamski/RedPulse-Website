@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Comparison: redirection first truncates the file to zero and leaves a window with an empty file; the safe pattern is a temporary file, fsync, rename and fsync of the directory</title>
+<rect width="900" height="370" fill="#faf8f6"/>
+<text x="40" y="40" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">echo text &gt; file</text>
+<text x="480" y="40" font-size="18" font-weight="700" fill="#17120f" text-anchor="start">The rename pattern</text>
+<g data-krok="1" data-ruch="zapal"><rect x="40" y="60" width="400" height="66" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="60" width="8" height="66" rx="4" fill="#c1272d"/>
+<text x="64" y="88" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">openat(O_TRUNC)</text>
+<text x="64" y="110" font-size="14" font-weight="600" fill="#c1272d" text-anchor="start">the file now has 0 bytes</text></g>
+<g data-krok="2" data-ruch="wsun"><rect x="40" y="140" width="400" height="66" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="140" width="8" height="66" rx="4" fill="#17120f"/>
+<text x="64" y="168" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">write()</text>
+<text x="64" y="190" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">data in the page cache</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="40" y="220" width="400" height="66" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="220" width="8" height="66" rx="4" fill="#17120f"/>
+<text x="64" y="248" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">close()</text>
+<text x="64" y="270" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">still no guarantee</text></g>
+<g data-krok="3" data-ruch="wsun"><text x="40" y="330" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">In this window a reader sees</text>
+<text x="40" y="350" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">an empty or incomplete file.</text></g>
+<g data-krok="4" data-ruch="wsun"><rect x="480" y="60" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="60" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="86" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">1. write() to file.tmp</text>
+<text x="504" y="106" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">same directory</text></g>
+<g data-krok="5" data-ruch="wsun"><rect x="480" y="132" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="132" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="158" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">2. fsync(file.tmp)</text>
+<text x="504" y="178" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">data and metadata on disk</text></g>
+<g data-krok="6" data-ruch="wsun"><rect x="480" y="204" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="204" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="230" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">3. rename(tmp → file)</text>
+<text x="504" y="250" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">atomic replacement</text></g>
+<g data-krok="7" data-ruch="wsun"><rect x="480" y="276" width="380" height="60" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="480" y="276" width="8" height="60" rx="4" fill="#17120f"/>
+<text x="504" y="302" font-size="16" font-weight="600" fill="#17120f" text-anchor="start">4. fsync(directory)</text>
+<text x="504" y="322" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">directory entry on disk</text></g>
+</svg>

@@ -22,9 +22,8 @@
     // auto-trailing-slash is what maps /blog onto that file. This is the
     // default, spelled out so a later change is a deliberate one.
     "html_handling": "auto-trailing-slash",
-    // Serve dist/404.html for unknown paths. The build does not emit one yet
-    // (there is no src/pages/404.astro), so until it does this behaves as a
-    // plain 404 — which differs from nginx, where `try_files ... /index.html`
+    // Serve dist/404.html (built from src/pages/404.astro) for unknown paths.
+    // This differs from nginx, where `try_files ... /index.html`
     // hands the homepage back with a 200 for every typo'd URL.
     "not_found_handling": "404-page"
   }

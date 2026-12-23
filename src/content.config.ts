@@ -1,10 +1,10 @@
 // Content collections for the bilingual (PL/EN) blog.
 //
-// PL and EN are two INDEPENDENT, non-paired collections: an English post is
-// NOT required to have a Polish counterpart (or vice versa). Each language has
-// its own folder under src/content/blog/ and its own set of entries. They share
-// one identical schema (blogSchema) purely for consistency — there is no linkage
-// between an entry in blogPl and an entry in blogEn.
+// PL and EN are two independent collections: an English post is NOT required to
+// have a Polish counterpart (or vice versa). Each language has its own folder
+// under src/content/blog/ and its own set of entries. A translated English post
+// names its Polish original in `translationOf`; that pairing drives hreflang and
+// the language switcher (src/lib/tlumaczenia.ts).
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { docsLoader } from '@astrojs/starlight/loaders';
@@ -57,7 +57,10 @@ const blogPl = defineCollection({
 
 const blogEn = defineCollection({
   loader: glob({ base: './src/content/blog/en', pattern: '**/*.md' }),
-  schema: blogSchema,
+  schema: blogSchema.extend({
+    // Nazwa pliku polskiego oryginału, bez .md.
+    translationOf: z.string().optional(),
+  }),
 });
 
 // Site sections — one file per language (pl.json / en.json) in each folder, so

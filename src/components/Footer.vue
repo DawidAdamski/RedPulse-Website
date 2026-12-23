@@ -42,8 +42,8 @@ const base = props.basePath ?? '';
 const anchor = (hash: string) => `${base}${hash}`;
 const logoHref = base || '#';
 
-const blogPath = computed(() => props.locale === 'en' ? '/en/blog' : '/blog');
-const wikiPath = computed(() => props.locale === 'en' ? '/en/wiki' : '/wiki');
+const blogPath = computed(() => props.locale === 'en' ? '/en/blog/' : '/blog/');
+const wikiPath = computed(() => props.locale === 'en' ? '/en/wiki/' : '/wiki/');
 
 const footerNavLabel = computed(() => props.locale === 'en' ? 'Footer' : 'Stopka');
 </script>
@@ -74,6 +74,11 @@ const footerNavLabel = computed(() => props.locale === 'en' ? 'Footer' : 'Stopka
           <a :href="anchor('#contact')">{{ t.nav.contact }}</a>
           <a :href="blogPath">{{ t.nav.blog }}</a>
           <a :href="wikiPath">{{ t.nav.wiki }}</a>
+          <!-- Strony z NocoDB są tylko po polsku -->
+          <template v-if="locale !== 'en'">
+            <a href="/polecam/">Polecam</a>
+            <a href="/certyfikaty/">Certyfikaty</a>
+          </template>
           <a :href="t.footer.privacyPolicyUrl">{{ t.footer.privacyPolicy }}</a>
           <a href="#" data-cc-open-preferences>{{ t.footer.cookieSettings }}</a>
         </nav>
@@ -177,7 +182,7 @@ const footerNavLabel = computed(() => props.locale === 'en' ? 'Footer' : 'Stopka
 
 .footer-nav {
   display: flex;
-  /* Nine links plus the brand column and the social icons overflow the row at
+  /* Eleven links (nine in English) plus the brand column and the social icons overflow the row at
      1200px; without these the flex items shrink and each label breaks mid-way
      ("O" / "nas"). */
   flex-wrap: wrap;

@@ -22,10 +22,10 @@ const formatDate = (date: Date) =>
   title="Blog - RedPulse Innovations"
   description={t.blog.subtitle}
   lang="en"
-  alternates={{ pl: '/blog', en: '/en/blog' }}
+  alternates={{ pl: '/blog/', en: '/en/blog/' }}
   feed="/en/blog/rss.xml"
 >
-  <Header t={t} currentLocale={currentLocale} basePath="/en/" client:load />
+  <Header t={t} currentLocale={currentLocale} basePath="/en/" altPath="/blog/" client:load />
   <main id="main-content" class="blog-page">
     <div class="container">
       <header class="blog-header">
@@ -38,7 +38,7 @@ const formatDate = (date: Date) =>
       ) : (
         <div class="blog-list">
           {posts.map((post) => (
-            <a class="blog-card" href={`/en/blog/${post.id}`}>
+            <a class="blog-card" href={`/en/blog/${post.id}/`}>
               <time datetime={post.data.pubDate.toISOString()}>
                 {formatDate(post.data.pubDate)}
               </time>

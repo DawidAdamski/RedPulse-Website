@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+  <title>The lethal trifecta: private data, untrusted content and sending to the outside. Where all three overlap, a data leak is possible</title>
+  <rect width="800" height="520" fill="#faf8f6"/>
+  <g fill-opacity="0.16" stroke-width="2">
+<g data-krok="1" data-ruch="rysuj">    <circle cx="310" cy="205" r="150" fill="#c1272d" stroke="#c1272d"/></g>
+<g data-krok="2" data-ruch="rysuj">    <circle cx="490" cy="205" r="150" fill="#554d48" stroke="#554d48"/></g>
+<g data-krok="3" data-ruch="rysuj">    <circle cx="400" cy="345" r="150" fill="#8d837c" stroke="#8d837c"/></g>
+  </g>
+<g data-krok="1" data-ruch="wsun">  <text x="245" y="150" text-anchor="middle" font-size="18" font-weight="600" fill="#17120f">Private data</text>
+  <text x="245" y="174" text-anchor="middle" font-size="14" fill="#554d48">email, files, CRM</text></g>
+<g data-krok="2" data-ruch="wsun">  <text x="548" y="150" text-anchor="middle" font-size="18" font-weight="600" fill="#17120f">Untrusted content</text>
+  <text x="548" y="174" text-anchor="middle" font-size="14" fill="#554d48">emails, pages, documents</text></g>
+<g data-krok="3" data-ruch="wsun">  <text x="400" y="430" text-anchor="middle" font-size="18" font-weight="600" fill="#17120f">Sending to the outside</text>
+  <text x="400" y="454" text-anchor="middle" font-size="14" fill="#554d48">email, HTTP request, link</text></g>
+<g data-krok="4" data-ruch="zapal">  <rect x="335" y="232" width="130" height="56" rx="8" fill="#c1272d"/>
+  <text x="400" y="256" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">data leak</text>
+  <text x="400" y="276" text-anchor="middle" font-size="12" fill="#f2ece7">without a break-in</text></g>
+<g data-krok="5" data-ruch="wsun">  <text x="400" y="505" text-anchor="middle" font-size="12" fill="#8d837c">Based on: Simon Willison, “The lethal trifecta”, 2025</text></g>
+</svg>
