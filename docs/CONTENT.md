@@ -748,6 +748,10 @@ zwykłym obrazkiem bez ruchu.
 zdarzeń (`onload=` itp.). Taki plik zostaje obrazkiem. Pilnuje tego test
 `src/lib/diagramy-pliki.test.ts`.
 
+**Wyjątek:** diagram z własną animacją i `<style>` (eksport z Archify) dopisujesz
+do listy w `src/lib/diagramy-samodzielne.ts`. Zostaje obrazkiem, a skrypty,
+zdarzenia i adresy zewnętrzne nadal są w nim zakazane.
+
 ### Szablon ruchu
 
 Części diagramu owijasz w grupy:
