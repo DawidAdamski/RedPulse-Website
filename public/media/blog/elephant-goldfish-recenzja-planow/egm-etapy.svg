@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 445" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Pięć etapów recenzji EGM: zoom out z TRIZ, test zrozumienia bez kontekstu, krytyka projektu i struktury, ponowny zoom out, gotowość do implementacji</title>
+<rect width="900" height="445" fill="#faf8f6"/>
+<rect x="40" y="40" width="620" height="64" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="40" width="8" height="64" rx="4" fill="#17120f"/>
+<text x="68" y="82" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">1</text>
+<text x="104" y="68" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Zoom out</text>
+<text x="104" y="90" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">prostota i TRIZ</text>
+<rect x="690" y="54" width="170" height="36" rx="6" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<text x="775" y="77" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">raport + decyzja</text>
+<rect x="40" y="118" width="620" height="64" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="118" width="8" height="64" rx="4" fill="#c1272d"/>
+<text x="68" y="160" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">2</text>
+<text x="104" y="146" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Zrozumienie</text>
+<text x="104" y="168" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">sam dokument, bez materiałów</text>
+<rect x="690" y="132" width="170" height="36" rx="6" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<text x="775" y="155" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">raport + decyzja</text>
+<rect x="40" y="196" width="620" height="64" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="196" width="8" height="64" rx="4" fill="#17120f"/>
+<text x="68" y="238" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">3</text>
+<text x="104" y="224" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Krytyka</text>
+<text x="104" y="246" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">projekt, struktura, styl</text>
+<rect x="690" y="210" width="170" height="36" rx="6" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<text x="775" y="233" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">raport + decyzja</text>
+<rect x="40" y="274" width="620" height="64" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="274" width="8" height="64" rx="4" fill="#17120f"/>
+<text x="68" y="316" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">4</text>
+<text x="104" y="302" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Zoom out</text>
+<text x="104" y="324" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">czy poprawki nie rozdęły planu</text>
+<rect x="690" y="288" width="170" height="36" rx="6" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<text x="775" y="311" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">raport + decyzja</text>
+<rect x="40" y="352" width="620" height="64" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="352" width="8" height="64" rx="4" fill="#17120f"/>
+<text x="68" y="394" font-size="26" font-weight="700" fill="#c1272d" text-anchor="start">5</text>
+<text x="104" y="380" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Gotowość</text>
+<text x="104" y="402" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">szczegóły i zgodność z kodem</text>
+<rect x="690" y="366" width="170" height="36" rx="6" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+<text x="775" y="389" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">raport + decyzja</text>
+</svg>
