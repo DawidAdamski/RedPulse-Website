@@ -81,6 +81,8 @@ function przygotujSvg(tresc: string, nazwa: string, alt: string): { html: string
   const elementy = fragment.childNodes.filter((w) => w.nodeName !== '#comment' && !(w.nodeName === '#text' && !w.value.trim()));
   const svg = elementy[0];
   if (elementy.length !== 1 || !svg || !jestElementem(svg) || svg.tagName !== 'svg') return null;
+  // Opis dostępności z pliku zastępujemy altem (niżej), więc nie może blokować osadzenia.
+  svg.attrs = svg.attrs.filter((a) => a.name !== 'role' && !a.name.startsWith('aria-'));
   if (!oczysc(svg, nazwa)) return null;
 
   svg.attrs.unshift({ name: 'role', value: 'img' }, { name: 'aria-label', value: alt });
