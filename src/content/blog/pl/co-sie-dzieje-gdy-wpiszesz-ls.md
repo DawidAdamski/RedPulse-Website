@@ -468,7 +468,7 @@ levels:
       Brakuje co najmniej jednej reguły: domena pluginu musi móc połączyć się z gniazdem kubeleta w domenie `container_runtime_t`. Red Hat pokazuje, jak dodać taką regułę jako lokalny moduł polityki. Najprostszy jest jeden plik w składni CIL (Common Intermediate Language, prosty język zapisu reguł SELinux), z prefiksem `local_` w nazwie, żeby własne moduły było łatwo odróżnić <a class="ref" href="#zrodlo-89">[89]</a>:
 
       ```
-      # local_k3s_device_plugin.cil
+      ; local_k3s_device_plugin.cil
       (allow container_device_plugin_t container_runtime_t (unix_stream_socket (connectto)))
       ```
 

@@ -748,9 +748,17 @@ zwykłym obrazkiem bez ruchu.
 zdarzeń (`onload=` itp.). Taki plik zostaje obrazkiem. Pilnuje tego test
 `src/lib/diagramy-pliki.test.ts`.
 
-**Wyjątek:** diagram z własną animacją i `<style>` (eksport z Archify) dopisujesz
-do listy w `src/lib/diagramy-samodzielne.ts`. Zostaje obrazkiem, a skrypty,
-zdarzenia i adresy zewnętrzne nadal są w nim zakazane.
+**Wyjątek:** eksport z Archify ma własne `<style>` i czcionki, więc zostaje
+obrazkiem. Build i testy poznają go po atrybucie `data-quality-profile`. Skrypty,
+zdarzenia i adresy zewnętrzne nadal są w nim zakazane. Sam eksport stoi, ruch
+dopisujesz poleceniem (można powtarzać):
+
+```bash
+bun run ozyw public/media/blog/<slug>/*.svg
+```
+
+Czerwony punkt idzie wtedy po strzałkach w kolejności kroków, w pętli. Przy
+„ogranicz ruch” diagram stoi.
 
 ### Szablon ruchu
 
