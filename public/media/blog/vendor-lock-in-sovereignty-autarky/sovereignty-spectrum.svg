@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>The spectrum of dependence: dependence with no way out, a way out as the goal for a company, autarky</title>
+<rect width="900" height="270" fill="#faf8f6"/>
+<g data-krok="1" data-ruch="rysuj"><line x1="60" y1="150" x2="840" y2="150" stroke="#c9c1ba" stroke-width="3"/></g>
+<g data-krok="2" data-ruch="wsun"><circle cx="150" cy="150" r="12" fill="#554d48"/>
+<text x="150" y="105" font-size="19" font-weight="600" fill="#17120f" text-anchor="middle">No way out</text>
+<text x="150" y="195" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">cheap to start,</text>
+<text x="150" y="217" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">expensive to leave</text></g>
+<g data-krok="4" data-ruch="zapal"><circle cx="450" cy="150" r="18" fill="#c1272d"/>
+<text x="450" y="105" font-size="19" font-weight="600" fill="#c1272d" text-anchor="middle">A way out</text>
+<text x="450" y="195" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">you know who you depend on</text>
+<text x="450" y="217" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">and what leaving costs</text></g>
+<g data-krok="3" data-ruch="wsun"><circle cx="750" cy="150" r="12" fill="#554d48"/>
+<text x="750" y="105" font-size="19" font-weight="600" fill="#17120f" text-anchor="middle">Autarky</text>
+<text x="750" y="195" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">everything your own,</text>
+<text x="750" y="217" font-size="15" font-weight="400" fill="#554d48" text-anchor="middle">slowest and most expensive</text></g>
+<g data-krok="5" data-ruch="wsun"><text x="450" y="60" font-size="13" font-weight="400" fill="#8d837c" text-anchor="middle">The goal for a company</text>
+<path d="M450 66 L450 80" stroke="#8d837c" stroke-width="1.5"/></g>
+</svg>

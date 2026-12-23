@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.vue';
+import Footer from '../components/Footer.vue';
+import { getTranslations } from '../i18n';
+import { DANE, dataPl, relLinku } from '../lib/nocodb';
+import '../styles/blog.css';
+import '../styles/katalog.css';
+
+const t = getTranslations('pl');
+const k = t.katalog;
+const buildDate = new Date().toISOString();
+const pusto = DANE.polecam.length === 0;
+---
+
+<Layout
+  title={`${k.polecam.title} - RedPulse Innovations`}
+  description={k.polecam.meta}
+  lang="pl"
+  alternates={{ pl: '/polecam/' }}
+  noindex={pusto}
+>
+  <Header t={t} currentLocale="pl" basePath="/" client:load />
+  <main id="main-content" class="katalog-page" data-wersja={DANE.wersja}>
+    <div class="container">
+      <header class="katalog-header">
+        <h1>{k.polecam.title}</h1>
+        <p class="katalog-intro">{k.polecam.intro}</p>
+      </header>
+
+      {pusto ? (
+        <p class="katalog-pusto">{k.pusto}</p>
+      ) : (
+        <div class="katalog-lista">
+          {DANE.polecam.map((p) => (
+            <article class="katalog-karta" id={p.klucz}>
+              <h2>{p.nazwa}</h2>
+              <p class="katalog-meta">{p.kategoria}</p>
+              <p class="katalog-tekst">{p.opis}</p>
+              <p class="katalog-tekst"><strong>{k.dlaczego}:</strong> {p.dlaczego}</p>
+              {p.cena && (
+                <p class="katalog-meta">
+                  {k.cena}: {p.cena}
+                  {p.cenySprawdzono && ` (${k.cenaSprawdzono} ${dataPl(p.cenySprawdzono)})`}
+                </p>
+              )}
+              {p.afiliacyjny && <span class="katalog-etykieta">{k.afiliacyjny}</span>}
+              <a href={p.link} rel={relLinku(p)} target="_blank">{k.przejdz}: {p.nazwa}</a>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </main>
+  <Footer t={t} lastUpdated={buildDate} locale="pl" basePath="/" client:load />
+</Layout>

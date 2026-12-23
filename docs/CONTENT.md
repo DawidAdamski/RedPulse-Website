@@ -686,6 +686,103 @@ Podgląd linku na LinkedInie i Facebooku nie uruchamia JavaScriptu i nie renderu
 osadzonego SVG, więc `heroImage` i obrazek OG muszą pozostać rastrem. Generuje je
 `npm run og` ze stron `/og/<lang>`.
 
+## Liczby z ruchem
+
+Liczby w sekcji „O mnie” (`stats` w `src/content/about/{pl,en}.json`) odliczają
+się od zera, gdy cała liczba pojawi się na ekranie
+(`src/scripts/ruch-glownej.ts`, reguły w `src/lib/licznik.ts`). Czytnik ekranu
+zawsze dostaje wartość końcową. Bez JS i przy „ogranicz ruch” liczba stoi.
+
+Liczy się zapis: jeden znak przed liczbą (opcjonalnie), liczba bez separatora
+tysięcy, ułamek po przecinku z 1–2 cyframi, potem tekst bez cyfr.
+
+| Zapis | Co się dzieje |
+|---|---|
+| `2000+`, `~1,5 mln`, `40%` | odlicza się od zera |
+| `24h`, `48 godzin`, `15 min`, `3 dni`, `2 weeks` | stoi: czas rosnący od zera czytałby się jak „coraz wolniej” (brand book §12) |
+| `2 000+`, `2,000+` | stoi: separator tysięcy jest niejednoznaczny, pisz `2000+` |
+| `24/7`, `ponad 10` | stoi |
+
+Kroki w sekcji „Jak wygląda współpraca” wchodzą po kolei, a czerwony puls przebiega
+przez nie i gaśnie. Po animacji wyglądają tak jak bez niej, więc treść kroków
+nie ma tu żadnych wymagań.
+
+## Tłumaczenie wpisu na angielski
+
+Wpis angielski to osobny plik w `src/content/blog/en/` z angielską nazwą.
+We frontmatterze ma `translationOf` z nazwą pliku polskiego oryginału bez `.md`:
+
+```yaml
+translationOf: jak-pisac-prompty
+```
+
+Z tego pola build robi hreflang w obu wpisach i przełącznik języka, który
+prowadzi do drugiej wersji. Szkic nie trafia do hreflang. Wpis bez pary wskazuje
+tylko sam siebie. Diagramy SVG z tekstem mają angielskie kopie w
+`public/media/blog/<angielski-slug>/`, ilustracje bez tekstu są wspólne.
+Zmieniasz fakt albo źródło w jednej wersji, zmień je też w drugiej.
+
+## Diagramy z ruchem
+
+Diagram SVG we wpisie wstawiasz jak zwykły obrazek:
+
+```html
+<figure>
+<img src="/media/blog/<slug>/<nazwa>.svg" alt="Co pokazuje diagram, jednym zdaniem" loading="lazy">
+<figcaption>Rys. 1. Podpis.</figcaption>
+</figure>
+```
+
+Przy buildzie `src/lib/diagramy.ts` podmienia `<img>` na treść pliku. Bez JS
+diagram wygląda tak samo jak obrazek, a `alt` staje się jego opisem dla
+czytników ekranu (`<title>` z pliku jest pomijany). W przeglądarce
+`src/scripts/diagramy-klient.ts` składa diagram raz, gdy wejdzie na ekran.
+Przy „ogranicz ruch”, przy diagramie widocznym od wejścia na stronę i przy
+każdym błędzie od razu widać pełny obraz.
+
+**Ścieżka:** `public/media/blog/<slug>/<nazwa>.svg`, tylko małe litery, cyfry
+i myślniki. Plik z innej ścieżki (także domyślne `/public/media` z CMS) zostaje
+zwykłym obrazkiem bez ruchu.
+
+**Zakazane w pliku:** `<script>`, `<style>`, `<foreignObject>` i atrybuty
+zdarzeń (`onload=` itp.). Taki plik zostaje obrazkiem. Pilnuje tego test
+`src/lib/diagramy-pliki.test.ts`.
+
+**Wyjątek:** diagram z własną animacją i `<style>` (eksport z Archify) dopisujesz
+do listy w `src/lib/diagramy-samodzielne.ts`. Zostaje obrazkiem, a skrypty,
+zdarzenia i adresy zewnętrzne nadal są w nim zakazane.
+
+### Szablon ruchu
+
+Części diagramu owijasz w grupy:
+
+```svg
+<g data-krok="1" data-ruch="wsun"><rect …/><text …>Objaw</text></g>
+<g data-krok="2" data-ruch="rysuj"><line … stroke="#8d837c"/></g>
+<g data-krok="3" data-ruch="zapal"><rect … fill="#c1272d"/><text …>Przyczyna</text></g>
+```
+
+- `data-krok`: kolejność, liczba całkowita od 1. Grupy z tym samym numerem
+  ruszają razem. Luki w numeracji nie przeszkadzają.
+- `data-ruch`:
+  - `wsun`: pojawia się i wsuwa o 12 px od dołu (karty, podpisy, słupki),
+  - `rysuj`: linie i obrysy rysują się od początku do końca. Tylko dla grup
+    z elementami, które mają `stroke`. Groty strzałek (`marker-end`) pojawiają
+    się razem z grupą, nie na końcu linii. Linia przerywana (`stroke-dasharray`)
+    w trakcie rysowania jest ciągła, więc dla niej wybierz `wsun`.
+  - `zapal`: pojawia się z lekkim powiększeniem. Dla jedynego czerwonego
+    elementu (brand book §11).
+- Jedna karta, strzałka albo etykieta to jedna grupa. Kolejność idzie za sensem,
+  wzorzec `objaw → [przyczyna] → fix`. Czerwony element dostaje `zapal`
+  i zwykle ostatni krok.
+- Wykres słupkowy: każdy słupek z podpisem to osobny krok `wsun`.
+- Całość trwa najwyżej 1,8 s. Przy wielu krokach odstępy same się skracają.
+- Diagram bez `data-krok` po prostu stoi. To nie błąd.
+
+Oznaczając istniejący plik, tylko owijasz elementy w `<g>`, bez zmiany ich
+atrybutów. Kontrola: `git diff --word-diff` pokazuje wyłącznie dodane `<g …>`
+i `</g>`.
+
 ## Dane oferty w treści wpisu
 
 Ceny i kontakt nie są wpisywane do artykułów na sztywno. W markdownie poziomu
@@ -711,3 +808,14 @@ Godzina kosztuje {{oferta:diagnoza-cena}}. Napisz na
 Nieznany klucz przerywa build. Test: `bun test src/lib/oferta.test.ts`.
 Ceny na stronie głównej (`src/content/services`, `faq`, `process`, `src/i18n`)
 są na razie osobnymi tekstami w JSON-ach.
+
+## Polecenia i certyfikaty (`/polecam/`, `/certyfikaty/`)
+
+Treść tych dwóch stron pochodzi z NocoDB. Zadanie Windmill zapisuje plik
+`src/data/nocodb.json` i otwiera PR; nie edytuj tego pliku ręcznie. Teksty stron
+(zdanie o linkach afiliacyjnych, nagłówki, etykiety) są w bloku `katalog` w
+`src/i18n/pl.json`. Plik czyta `src/lib/nocodb.ts`: nieznane pole albo link inny
+niż `https:` przerywa build. `<main>` na `/polecam/` ma atrybut `data-wersja`
+(pierwsze 12 znaków SHA-256 z pliku), po którym zadanie sprawdza, że wersja jest
+na żywo. Pusta sekcja ma `noindex` i zdanie „Na razie nic tu nie ma.”.
+Linków do tych stron nie ma jeszcze w nawigacji ani stopce. Test: `bun test src/lib/nocodb.test.ts`.

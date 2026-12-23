@@ -1277,4 +1277,23 @@ opened. The complete license is preserved in
 
         <!-- Legend -->
 
-      </svg>
+      <g id="ruch-warstwa"><path class="ruch-slad" d="M 370.83333333333337 160 L 571.1666666666667 160" style="--k: 0"/><circle class="ruch-punkt" r="5" style="--k: 0; offset-path: path('M 370.83333333333337 160 L 571.1666666666667 160')"/><path class="ruch-slad" d="M 571.1666666666667 188 L 370.83333333333337 188" style="--k: 1"/><circle class="ruch-punkt" r="5" style="--k: 1; offset-path: path('M 571.1666666666667 188 L 370.83333333333337 188')"/><path class="ruch-slad" d="M 370.83333333333337 218 L 571.1666666666667 218" style="--k: 2"/><circle class="ruch-punkt" r="5" style="--k: 2; offset-path: path('M 370.83333333333337 218 L 571.1666666666667 218')"/><path class="ruch-slad" d="M 571.1666666666667 246 L 370.83333333333337 246" style="--k: 3"/><circle class="ruch-punkt" r="5" style="--k: 3; offset-path: path('M 571.1666666666667 246 L 370.83333333333337 246')"/><path class="ruch-slad" d="M 156.5 295 L 356.83333333333337 295" style="--k: 4"/><circle class="ruch-punkt" r="5" style="--k: 4; offset-path: path('M 156.5 295 L 356.83333333333337 295')"/><path class="ruch-slad" d="M 370.83333333333337 325 L 785.5 325" style="--k: 5"/><circle class="ruch-punkt" r="5" style="--k: 5; offset-path: path('M 370.83333333333337 325 L 785.5 325')"/><path class="ruch-slad" d="M 785.5 355 L 370.83333333333337 355" style="--k: 6"/><circle class="ruch-punkt" r="5" style="--k: 6; offset-path: path('M 785.5 355 L 370.83333333333337 355')"/><path class="ruch-slad" d="M 370.83333333333337 425 L 571.1666666666667 425" style="--k: 7"/><circle class="ruch-punkt" r="5" style="--k: 7; offset-path: path('M 370.83333333333337 425 L 571.1666666666667 425')"/><path class="ruch-slad" d="M 571.1666666666667 470 L 370.83333333333337 470" style="--k: 8"/><circle class="ruch-punkt" r="5" style="--k: 8; offset-path: path('M 571.1666666666667 470 L 370.83333333333337 470')"/><path class="ruch-slad" d="M 356.83333333333337 498 L 156.5 498" style="--k: 9"/><circle class="ruch-punkt" r="5" style="--k: 9; offset-path: path('M 356.83333333333337 498 L 156.5 498')"/><path class="ruch-slad" d="M 156.5 526 L 356.83333333333337 526" style="--k: 10"/><circle class="ruch-punkt" r="5" style="--k: 10; offset-path: path('M 156.5 526 L 356.83333333333337 526')"/><path class="ruch-slad" d="M 370.83333333333337 585 L 571.1666666666667 585" style="--k: 11"/><circle class="ruch-punkt" r="5" style="--k: 11; offset-path: path('M 370.83333333333337 585 L 571.1666666666667 585')"/><path class="ruch-slad" d="M 571.1666666666667 613 L 370.83333333333337 613" style="--k: 12"/><circle class="ruch-punkt" r="5" style="--k: 12; offset-path: path('M 571.1666666666667 613 L 370.83333333333337 613')"/><path class="ruch-slad" d="M 370.83333333333337 641 L 785.5 641" style="--k: 12"/><circle class="ruch-punkt" r="5" style="--k: 12; offset-path: path('M 370.83333333333337 641 L 785.5 641')"/><path class="ruch-slad" d="M 785.5 669 L 370.83333333333337 669" style="--k: 12"/><circle class="ruch-punkt" r="5" style="--k: 12; offset-path: path('M 785.5 669 L 370.83333333333337 669')"/><path class="ruch-slad" d="M 356.83333333333337 697 L 156.5 697" style="--k: 12"/><circle class="ruch-punkt" r="5" style="--k: 12; offset-path: path('M 356.83333333333337 697 L 156.5 697')"/></g><style id="ruch-archify">
+.ruch-punkt, .ruch-slad { opacity: 0; }
+.ruch-punkt { fill: #c1272d; offset-rotate: 0deg; }
+.ruch-slad { fill: none; stroke: #c1272d; stroke-width: 2.4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ruch-punkt { animation: ruch-punkt 13.2s linear calc(var(--k) * 0.9s) infinite; }
+  .ruch-slad { animation: ruch-slad 13.2s linear calc(var(--k) * 0.9s) infinite; }
+}
+@keyframes ruch-punkt {
+  0% { offset-distance: 0%; opacity: 0; }
+  0.682% { opacity: 1; }
+  6.136% { offset-distance: 100%; opacity: 1; }
+  6.818%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes ruch-slad {
+  0% { opacity: 0; }
+  1.364%, 6.136% { opacity: 0.75; }
+  8.864%, 100% { opacity: 0; }
+}
+</style></svg>

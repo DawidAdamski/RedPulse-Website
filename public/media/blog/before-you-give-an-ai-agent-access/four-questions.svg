@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+  <title>Four questions before giving an agent access: what can go wrong, how do I undo it, who will see it and how do I stop it, does the agent need that many permissions</title>
+  <rect width="800" height="420" fill="#faf8f6"/>
+<g data-krok="1" data-ruch="wsun">  <rect x="40" y="40" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="40" y="40" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="70" y="88" font-size="30" font-weight="700" fill="#c1272d">1</text>
+  <text x="104" y="86" font-size="17" font-weight="600" fill="#17120f">What can go wrong?</text>
+  <text x="70" y="130" font-size="14" fill="#554d48">The largest possible damage</text>
+  <text x="70" y="152" font-size="14" fill="#554d48">(blast radius), written down before code.</text></g>
+<g data-krok="2" data-ruch="wsun">  <rect x="410" y="40" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="410" y="40" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="440" y="88" font-size="30" font-weight="700" fill="#c1272d">2</text>
+  <text x="474" y="86" font-size="17" font-weight="600" fill="#17120f">How do I undo it?</text>
+  <text x="440" y="130" font-size="14" fill="#554d48">A copy before every action that deletes.</text>
+  <text x="440" y="152" font-size="14" fill="#554d48">A dry run to start with.</text></g>
+<g data-krok="3" data-ruch="wsun">  <rect x="40" y="230" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="40" y="230" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="70" y="278" font-size="30" font-weight="700" fill="#c1272d">3</text>
+  <text x="104" y="276" font-size="17" font-weight="600" fill="#17120f">Who sees it, how do I stop it?</text>
+  <text x="70" y="320" font-size="14" fill="#554d48">A log of every call</text>
+  <text x="70" y="342" font-size="14" fill="#554d48">and one off switch.</text></g>
+<g data-krok="4" data-ruch="wsun">  <rect x="410" y="230" width="350" height="150" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/>
+  <rect x="410" y="230" width="8" height="150" rx="4" fill="#c1272d"/>
+  <text x="440" y="278" font-size="30" font-weight="700" fill="#c1272d">4</text>
+  <text x="474" y="276" font-size="17" font-weight="600" fill="#17120f">Does it need that much access?</text>
+  <text x="440" y="320" font-size="14" fill="#554d48">Only the tools it needs.</text>
+  <text x="440" y="342" font-size="14" fill="#554d48">Secrets in a vault, not in the prompt.</text></g>
+</svg>

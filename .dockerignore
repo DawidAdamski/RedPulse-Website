@@ -4,3 +4,9 @@ dist
 .github
 .vscode
 *.md
+.env
+.env.*
+.dev.vars
+.wrangler
+*.pem
+*.key

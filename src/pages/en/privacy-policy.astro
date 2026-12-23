@@ -7,24 +7,28 @@ import { getTranslations } from '../../i18n';
 const t = getTranslations('en');
 const currentLocale = 'en';
 const buildDate = new Date().toISOString();
-const lastUpdatedFormatted = new Date(buildDate).toLocaleDateString('en-GB', {
+// Date the policy text last changed. Update it by hand together with the text, not on every build.
+const LAST_CHANGED = '2026-12-23';
+const lastUpdatedFormatted = new Date(`${LAST_CHANGED}T12:00:00Z`).toLocaleDateString('en-GB', {
   year: 'numeric',
   month: 'long',
-  day: 'numeric'
+  day: 'numeric',
+  timeZone: 'Europe/Warsaw'
 });
 ---
 
 <Layout
   title="Privacy policy | RedPulse Innovations"
-  description="RedPulse Innovations privacy policy — how we process personal data in line with GDPR."
+  description="How RedPulse Innovations processes personal data: contact, Calendly, Cloudflare, Google Workspace, affiliate links, cookies and your rights under the GDPR."
   lang="en"
+  alternates={{ pl: '/polityka-prywatnosci/', en: '/en/privacy-policy/' }}
 >
   <Header t={t} currentLocale={currentLocale} basePath="/en/" client:load />
   <main id="main-content" class="legal-page">
     <div class="container">
       <header class="legal-header">
         <h1>Privacy policy</h1>
-        <p class="legal-meta">Last updated: {lastUpdatedFormatted}</p>
+        <p class="legal-meta">Last updated: <time datetime={LAST_CHANGED}>{lastUpdatedFormatted}</time></p>
       </header>
 
       <article class="legal-content">
@@ -32,156 +36,219 @@ const lastUpdatedFormatted = new Date(buildDate).toLocaleDateString('en-GB', {
           <h2>1. Data controller</h2>
           <p>
             The controller of your personal data is
-            <strong>RedPulse Innovations Dawid Adamski</strong>, based at
-            al. Ratuszowa 14 lok. 2, 88-100 Inowrocław, Kuyavian-Pomeranian Voivodeship, Poland,
-            Tax ID (NIP): <strong>5562805527</strong>,
-            Business registry (REGON): <strong>526676500</strong>
-            (hereinafter: "Controller" or "RedPulse Innovations").
+            <strong>RedPulse Innovations Dawid Adamski</strong>,
+            al. Ratuszowa 14 lok. 2, 88-100 Inowrocław, Poland,
+            NIP (tax ID): <strong>5562805527</strong>, REGON: <strong>526676500</strong>
+            ("Controller" or "RedPulse Innovations").
           </p>
           <p>
-            For any matters related to personal data processing you can reach us at
+            For anything related to your personal data, write to
             <a href="mailto:kontakt@redpulse.tech">kontakt@redpulse.tech</a>.
           </p>
         </section>
 
         <section>
-          <h2>2. Scope of collected data</h2>
-          <p>We only collect data necessary to deliver our services:</p>
+          <h2>2. What data we process and where it comes from</h2>
           <ul>
             <li>
-              <strong>Contact data</strong> — when you email
-              <a href="mailto:kontakt@redpulse.tech">kontakt@redpulse.tech</a> or
-              book a consultation through Calendly: first name, last name, email,
-              optionally company name and message content.
+              <strong>Contacting us</strong>: when you write to
+              <a href="mailto:kontakt@redpulse.tech">kontakt@redpulse.tech</a>, message us on LinkedIn
+              or book a call in Calendly. We then process your name, email address, company name,
+              the content of your message and the meeting time.
             </li>
             <li>
-              <strong>Server log technical data</strong> — standard nginx access
-              logs (IP address, User-Agent, requested URL, date and time, response
-              code). Logs are not written to a file — they go to the Docker
-              container's stdout and are kept only within the container's
-              lifecycle. They are discarded on the next deployment or container
-              restart. They are not exported, not analyzed with any analytics
-              tools, and not combined with other data. We use them only for
-              ad-hoc security and stability diagnostics.
+              <strong>Clients</strong>: details of contact persons at the client and the data needed
+              for the contract and invoices.
+            </li>
+            <li>
+              <strong>Data from other sources</strong>: we may have your business contact details
+              (name, job title, company, business email or phone) from public professional profiles,
+              company websites or a recommendation. In that case we tell you so at the latest when we
+              first contact you, or within one month of obtaining the data if we do not contact you.
+            </li>
+            <li>
+              <strong>Visiting the website</strong>: the website is delivered by Cloudflare
+              (section 4). On every visit Cloudflare processes technical connection data, such as
+              your IP address, browser, the page you open and the time, to serve the site and protect
+              it from attacks. We do not keep our own server logs and we do not combine this data
+              with other data. If you consent in the banner, the site also measures visits with
+              Cloudflare Web Analytics (section 8).
             </li>
           </ul>
         </section>
 
         <section>
-          <h2>3. Purposes and legal basis for processing</h2>
+          <h2>3. Purposes and legal bases</h2>
           <ul>
             <li>
-              <strong>Answering inquiries / running consultations</strong> —
-              Article 6(1)(b) GDPR (performance of a contract or pre-contractual steps).
+              Replying to your message, talking with you and preparing an offer: Art. 6(1)(b) GDPR
+              (steps taken at your request before entering into a contract).
+            </li>
+            <li>Performing a contract with a client: Art. 6(1)(b) GDPR.</li>
+            <li>
+              Contacting clients' contact persons and people whose data we have from other sources
+              about our services: Art. 6(1)(f) GDPR (the Controller's legitimate interest in growing
+              the business and business contact).
             </li>
             <li>
-              <strong>Direct marketing of our own services</strong> —
-              Article 6(1)(f) GDPR (legitimate interest of the Controller).
+              Legal obligations, including accounting, tax and e-invoicing in the Polish KSeF system:
+              Art. 6(1)(c) GDPR.
             </li>
+            <li>Security and operation of the website: Art. 6(1)(f) GDPR.</li>
             <li>
-              <strong>Compliance with legal obligations</strong> (accounting, tax) —
-              Article 6(1)(c) GDPR.
+              Website visit statistics (Cloudflare Web Analytics), only with your consent:
+              Art. 6(1)(a) GDPR and Art. 399 of the Polish Electronic Communications Law. You can
+              withdraw consent at any time in the cookie settings; this does not affect measurement
+              made before.
             </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>4. Recipients of data</h2>
-          <p>Your data may be shared with trusted processors:</p>
-          <ul>
-            <li>
-              <strong>Calendly, Inc.</strong> — scheduling service
-              (server in the USA, transfer based on Standard Contractual Clauses).
-            </li>
-            <li>
-              <strong>mikr.us</strong> — service operated by
-              UW-TEAM.ORG Jakub Mrugalski (Polish tax ID 6821639338, Słomniki,
-              Poland); hosting of the website and email inbox. Servers are
-              physically located in Finland (Helsinki), i.e. within the
-              European Economic Area.
-            </li>
-            <li>
-              <strong>LinkedIn Ireland Unlimited Company</strong> — if you contact
-              us via LinkedIn.
-            </li>
+            <li>Establishing, pursuing or defending legal claims: Art. 6(1)(f) GDPR.</li>
           </ul>
           <p>
-            With each processor we have a Data Processing Agreement (DPA) in place
-            as required by Article 28 GDPR.
+            Providing data is voluntary, but without contact details we cannot reply, and without
+            invoicing details we cannot sign a contract.
           </p>
         </section>
 
         <section>
-          <h2>5. Retention period</h2>
+          <h2>4. Who receives the data</h2>
+          <p>The following process data on our behalf (processors):</p>
           <ul>
-            <li>Inquiry data that did not lead to an engagement — up to 12 months.</li>
-            <li>Client data — for the duration of the contract and 6 years afterwards (tax obligations).</li>
+            <li>
+              <strong>Cloudflare, Inc.</strong> (USA): website hosting and delivery, DNS, attack
+              protection, redirects from ref.redpulse.tech and, with your consent, visit statistics
+              (Cloudflare Web Analytics). The data processing agreement (Cloudflare
+              Data Processing Addendum) is part of the service terms.
+            </li>
+            <li>
+              <strong>Google</strong> (Google Workspace): company email. The data processing
+              agreement (Cloud Data Processing Addendum) is part of the service terms.
+            </li>
+            <li>
+              <strong>Calendly, LLC</strong> (USA): scheduling meetings. The data processing
+              agreement (Data Processing Addendum) is part of the service terms.
+            </li>
+            <li>
+              <strong>UW-TEAM.ORG Jakub Mrugalski</strong> (mikr.us service, NIP 6821639338,
+              Słomniki, Poland): a server in Poland running our contact and client database and
+              business automations. We have signed a data processing agreement.
+            </li>
+            <li>
+              <strong>Our accounting office</strong>: data from invoices and contracts.
+            </li>
           </ul>
+          <p>
+            Public authorities may also receive data where the law requires it (e.g. the tax office
+            and the Polish National e-Invoicing System, KSeF).
+          </p>
+          <p>
+            If you message us on LinkedIn, your data is also processed by
+            <strong>LinkedIn Ireland Unlimited Company</strong> as a separate controller, under its
+            own privacy policy.
+          </p>
         </section>
 
         <section>
-          <h2>6. Your rights</h2>
-          <p>Regarding our processing of your data you have the right to:</p>
+          <h2>5. Affiliate links and links to other websites</h2>
+          <p>
+            The <a href="/polecam/">Polecam</a> page (in Polish) and the ref.redpulse.tech address
+            contain affiliate links. If you use them, we may receive a discount or a commission from
+            the partner. Such links are marked as advertising.
+          </p>
+          <p>
+            We do not track clicks on these links and we do not pass your data to partners. The link
+            takes you to the partner's website with our referral code. From then on the partner
+            processes your data under its own privacy policy. If a partner shows us that a referral
+            was used, we use that only to settle the reward.
+          </p>
+          <p>
+            The same applies to other external websites we link to, such as Calendly, LinkedIn and
+            GitHub.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. How long we keep data</h2>
           <ul>
-            <li>access your data and obtain a copy,</li>
-            <li>rectify inaccurate data,</li>
-            <li>erase your data ("right to be forgotten"),</li>
+            <li>Messages and enquiries that do not lead to a contract: up to 12 months from the last contact.</li>
+            <li>
+              Client data: for the duration of the contract; accounting records for the period
+              required by tax law (5 years from the end of the year in which the tax payment deadline
+              passed).
+            </li>
+            <li>Data from other sources: up to 12 months from the last contact or until you object.</li>
+            <li>Data needed for legal claims: until the limitation period expires.</li>
+          </ul>
+          <p>Deleted data disappears from backups as they are rotated.</p>
+        </section>
+
+        <section>
+          <h2>7. Your rights</h2>
+          <p>You have the right to:</p>
+          <ul>
+            <li>access your data and get a copy of it,</li>
+            <li>rectify your data,</li>
+            <li>erase your data,</li>
             <li>restrict processing,</li>
-            <li>data portability,</li>
-            <li>object to processing,</li>
-            <li>withdraw consent at any time (without affecting the lawfulness of processing before withdrawal),</li>
-            <li>lodge a complaint with the Polish Data Protection Authority (uodo.gov.pl).</li>
+            <li>data portability for data you gave us in connection with a contract,</li>
+            <li>
+              object to processing based on legitimate interest, including being contacted about
+              our services,
+            </li>
+            <li>
+              lodge a complaint with the President of the Personal Data Protection Office in Poland
+              (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>).
+            </li>
           </ul>
           <p>
-            To exercise these rights, email us at
+            To exercise your rights, write to
             <a href="mailto:kontakt@redpulse.tech">kontakt@redpulse.tech</a>.
+            We reply within one month.
           </p>
         </section>
 
         <section>
-          <h2>7. Cookies</h2>
+          <h2>8. Cookies</h2>
           <p>
-            This site uses only <strong>strictly necessary cookies</strong> required
-            for the site to work (e.g., remembering your cookie choice). They do
-            not require consent and are not used for profiling.
+            The website sets only one cookie of its own: <code>cc_cookie</code>, which remembers that
+            you closed the cookie banner. It is strictly necessary and needs no consent. Cloudflare may
+            set a technical cookie that protects the site from bot traffic.
           </p>
           <p>
-            <strong>We currently do not use</strong> any analytics or marketing
-            cookies. If we introduce them in the future, we will update this
-            policy and ask for your consent through the cookie banner — you will
-            be able to withdraw it at any time from the cookie settings available
-            in the footer.
-          </p>
-        </section>
-
-        <section>
-          <h2>8. Data transfers outside the EEA</h2>
-          <p>
-            Most of your data is processed in Poland (by RedPulse Innovations)
-            and in Finland (mikr.us hosting servers) — both locations are within
-            the European Economic Area, so full GDPR guarantees apply.
+            <strong>Visit statistics, only with consent.</strong> If you accept the "Statistics"
+            category in the banner, the site loads the Cloudflare Web Analytics script
+            (<code>static.cloudflareinsights.com</code>). The script sets no cookies, stores nothing
+            in your browser and builds no visitor profile. It sends Cloudflare the page you open, the
+            page you came from, your browser and device type, and page load times. We see only
+            aggregate numbers. Without consent the script is not loaded.
           </p>
           <p>
-            The exception is <strong>Calendly, Inc.</strong>, based in the USA.
-            For that transfer outside the EEA we rely on Standard Contractual
-            Clauses approved by the European Commission.
+            We do not use marketing cookies or similar technologies. You can change the cookie
+            settings and your consent to statistics at any time from the link in the footer.
           </p>
         </section>
 
         <section>
-          <h2>9. Automated decision-making</h2>
+          <h2>9. Transfers outside the European Economic Area</h2>
           <p>
-            We do not make automated decisions or profile you in ways that significantly
-            affect your legal situation.
+            Cloudflare, Google and Calendly may process data in the USA. The transfers rely on the
+            European Commission's adequacy decision (EU-U.S. Data Privacy Framework), under which
+            these providers are certified, and, should it cease to apply, on the standard contractual
+            clauses in the data processing agreements. The mikr.us server is in Poland, within the
+            EEA.
           </p>
         </section>
 
         <section>
-          <h2>10. Changes to this policy</h2>
+          <h2>10. Automated decisions</h2>
+          <p>We do not make automated decisions about you and we do not profile you.</p>
+        </section>
+
+        <section>
+          <h2>11. Changes to this policy</h2>
           <p>
-            This policy may be updated. The current version with the last update date
-            is always available at
-            <a href="/en/privacy-policy">redpulse.tech/en/privacy-policy</a>.
+            When we change the policy, we also change the "last updated" date at the top of the page.
+            The current version is always at
+            <a href="/en/privacy-policy/">redpulse.tech/en/privacy-policy</a>.
           </p>
         </section>
       </article>

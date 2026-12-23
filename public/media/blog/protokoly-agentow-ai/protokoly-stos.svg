@@ -1400,4 +1400,23 @@ opened. The complete license is preserved in
             <text x="746" y="1252" class="t-muted" font-size="10" font-weight="500">External</text>
           </g>
         </g>
-      </svg>
+      <g id="ruch-warstwa"><path class="ruch-slad" d="M 172 227 L 273.2 227" style="--k: 0"/><circle class="ruch-punkt" r="5" style="--k: 0; offset-path: path('M 172 227 L 273.2 227')"/><path class="ruch-slad" d="M 156 264 L 156 368 Q 156 376 164 376 L 273.2 376" style="--k: 1"/><circle class="ruch-punkt" r="5" style="--k: 1; offset-path: path('M 156 264 L 156 368 Q 156 376 164 376 L 273.2 376')"/><path class="ruch-slad" d="M 401.2 225.95 L 528 225.95" style="--k: 2"/><circle class="ruch-punkt" r="5" style="--k: 2; offset-path: path('M 401.2 225.95 L 528 225.95')"/><path class="ruch-slad" d="M 401.2 376 L 536 376 Q 544 376 544 368 L 544 270" style="--k: 3"/><circle class="ruch-punkt" r="5" style="--k: 3; offset-path: path('M 401.2 376 L 536 376 Q 544 376 544 368 L 544 270')"/><path class="ruch-slad" d="M 672 220 L 717.9 220 Q 725.9 220 725.9 212 L 725.9 86 Q 725.9 78 733.9 78 L 779.8 78" style="--k: 4"/><circle class="ruch-punkt" r="5" style="--k: 4; offset-path: path('M 672 220 L 717.9 220 Q 725.9 220 725.9 212 L 725.9 86 Q 725.9 78 733.9 78 L 779.8 78')"/><path class="ruch-slad" d="M 672 236.1 L 779.8 236.1" style="--k: 5"/><circle class="ruch-punkt" r="5" style="--k: 5; offset-path: path('M 672 236.1 L 779.8 236.1')"/><path class="ruch-slad" d="M 656 270 L 656 368 Q 656 376 664 376 L 778.3 376" style="--k: 6"/><circle class="ruch-punkt" r="5" style="--k: 6; offset-path: path('M 656 270 L 656 368 Q 656 376 664 376 L 778.3 376')"/><path class="ruch-slad" d="M 642 270 L 642 524 Q 642 532 650 532 L 779.8 532" style="--k: 7"/><circle class="ruch-punkt" r="5" style="--k: 7; offset-path: path('M 642 270 L 642 524 Q 642 532 650 532 L 779.8 532')"/><path class="ruch-slad" d="M 628 270 L 628 680 Q 628 688 636 688 L 779.8 688" style="--k: 8"/><circle class="ruch-punkt" r="5" style="--k: 8; offset-path: path('M 628 270 L 628 680 Q 628 688 636 688 L 779.8 688')"/><path class="ruch-slad" d="M 600 270 L 600 850 Q 600 858 608 858 L 774.8 858" style="--k: 9"/><circle class="ruch-punkt" r="5" style="--k: 9; offset-path: path('M 600 270 L 600 850 Q 600 858 608 858 L 774.8 858')"/><path class="ruch-slad" d="M 586 270 L 586 1006 Q 586 1014 594 1014 L 779.8 1014" style="--k: 10"/><circle class="ruch-punkt" r="5" style="--k: 10; offset-path: path('M 586 270 L 586 1006 Q 586 1014 594 1014 L 779.8 1014')"/><path class="ruch-slad" d="M 568 270 L 568 1140" style="--k: 11"/><circle class="ruch-punkt" r="5" style="--k: 11; offset-path: path('M 568 270 L 568 1140')"/><path class="ruch-slad" d="M 600 198 L 600 150" style="--k: 12"/><circle class="ruch-punkt" r="5" style="--k: 12; offset-path: path('M 600 198 L 600 150')"/></g><style id="ruch-archify">
+.ruch-punkt, .ruch-slad { opacity: 0; }
+.ruch-punkt { fill: #c1272d; offset-rotate: 0deg; }
+.ruch-slad { fill: none; stroke: #c1272d; stroke-width: 2.4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ruch-punkt { animation: ruch-punkt 13.2s linear calc(var(--k) * 0.9s) infinite; }
+  .ruch-slad { animation: ruch-slad 13.2s linear calc(var(--k) * 0.9s) infinite; }
+}
+@keyframes ruch-punkt {
+  0% { offset-distance: 0%; opacity: 0; }
+  0.682% { opacity: 1; }
+  6.136% { offset-distance: 100%; opacity: 1; }
+  6.818%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes ruch-slad {
+  0% { opacity: 0; }
+  1.364%, 6.136% { opacity: 0.75; }
+  8.864%, 100% { opacity: 0; }
+}
+</style></svg>

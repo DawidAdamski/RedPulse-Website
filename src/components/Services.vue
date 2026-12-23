@@ -48,7 +48,7 @@ defineProps<{
 
 <style scoped>
 .services {
-  background: var(--white);
+  background: var(--paper);
   position: relative;
 }
 

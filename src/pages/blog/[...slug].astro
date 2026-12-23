@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/json-ld';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.vue';
 import Footer from '../../components/Footer.vue';
@@ -9,31 +10,57 @@ import { getTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { wstawWykresy } from '../../lib/charts';
+import { wstawDiagramy, bezSvg } from '../../lib/diagramy';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { podmienArchiwum, type MapaArchiwum } from '../../lib/archiwum';
+import archiwumLinkow from '../../data/archiwum-linkow.json';
 import { wstawOferte } from '../../lib/oferta';
+import { paryDlaPl } from '../../lib/tlumaczenia';
 import '../../styles/blog.css';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blogPl', ({ data }) =>
     import.meta.env.PROD ? !data.draft : true
   );
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const wpisyEn = await getCollection('blogEn', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, alternates: paryDlaPl(post.id, wpisyEn) },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, alternates } = Astro.props;
 
 const processor = await createMarkdownProcessor();
+const mapaArchiwum = archiwumLinkow as MapaArchiwum;
+// Diagramy SVG z public/ trafiają wprost do HTML-u (src/lib/diagramy.ts).
+const czytajPlik = (sciezka: string): string | null => {
+  const plik = join(process.cwd(), 'public', sciezka);
+  return existsSync(plik) ? readFileSync(plik, 'utf8') : null;
+};
 const levels = await Promise.all(
   post.data.levels.map(async (lvl) => ({
     name: lvl.name,
     audience: lvl.audience,
-    html: wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
+    html: podmienArchiwum(
+      wstawDiagramy(
+        wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
+        czytajPlik
+      ),
+      mapaArchiwum
+    ),
   }))
 );
-const footerHtml = post.data.footer ? (await processor.render(wstawOferte(post.data.footer))).code : '';
+const footerHtml = post.data.footer
+  ? podmienArchiwum((await processor.render(wstawOferte(post.data.footer))).code, mapaArchiwum)
+  : '';
 
 // Plain text for text-to-speech: strip code blocks, then tags/entities.
 const stripForSpeech = (html: string) =>
-  html
+  bezSvg(html)
     .replace(/<pre[\s\S]*?<\/pre>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z0-9#]+;/gi, ' ')
@@ -48,7 +75,7 @@ const currentLocale = 'pl';
 const buildDate = new Date().toISOString();
 
 const site = Astro.site ?? new URL('https://redpulse.tech');
-const canonicalPath = `/blog/${post.id}`;
+const canonicalPath = `/blog/${post.id}/`;
 const canonicalURL = new URL(canonicalPath, site).href;
 
 const publishedISO = post.data.pubDate.toISOString();
@@ -84,15 +111,15 @@ const blogPostingSchema = {
   lang="pl"
   ogType="article"
   canonical={canonicalPath}
-  alternates={{ pl: '/blog', en: '/en/blog' }}
+  alternates={alternates}
   publishedTime={publishedISO}
   modifiedTime={modifiedISO}
   feed="/blog/rss.xml"
 >
-  <Header t={t} currentLocale={currentLocale} basePath="/" client:load />
+  <Header t={t} currentLocale={currentLocale} basePath="/" altPath={alternates.en ?? '/en/blog/'} client:load />
   <main id="main-content" class="blog-page">
     <article class="blog-post container">
-      <a class="back-to-blog" href="/blog">&larr; {t.blog.backToBlog}</a>
+      <a class="back-to-blog" href="/blog/">&larr; {t.blog.backToBlog}</a>
       <h1>{post.data.title}</h1>
       <div class="post-meta">
         <span>
@@ -117,13 +144,16 @@ const blogPostingSchema = {
         <img class="post-hero" src={post.data.heroImage} alt={post.data.title} />
       )}
       <ListenButton text={speechText} lang="pl-PL" labels={t.blog.listen} client:load />
+      {/* Granice treści wpisu dla scripts/sprawdz-zewnetrzne.ts (menu i stopka strony poza nimi) */}
+      <span data-tresc-wpisu hidden></span>
       <ArticleDepth levels={levels} labels={t.blog.depth} client:visible />
       {footerHtml && <div class="prose post-footer" set:html={footerHtml} />}
+      <span data-koniec-tresci hidden></span>
       <ShareButtons url={canonicalURL} title={post.data.title} labels={t.blog.share} />
     </article>
   </main>
   <Footer t={t} lastUpdated={buildDate} locale={currentLocale} basePath="/" client:load />
-  <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(blogPostingSchema)} />
   <script>
     // Warstwa interaktywna wykresu TCO. Serwer oddaje gotowy SVG, więc bez JS
     // czytelnik i tak widzi poprawny wykres z domyślnymi założeniami. Ten skrypt
@@ -207,30 +237,12 @@ const blogPostingSchema = {
     new MutationObserver(skanuj).observe(document.body, { childList: true, subtree: true });
   </script>
   <script>
-    // Przycisk „Kopiuj” przy blokach kodu. Treść wpisu montuje Vue (client:visible),
-    // więc bloki pojawiają się po starcie skryptu: obserwator zamiast jednorazowego skanu.
-    const dodajKopiuj = (pre: HTMLElement) => {
-      if (pre.dataset.kopiuj) return;
-      pre.dataset.kopiuj = '1';
-      const przycisk = document.createElement('button');
-      przycisk.type = 'button';
-      przycisk.className = 'kopiuj-kod';
-      przycisk.textContent = 'Kopiuj';
-      przycisk.addEventListener('click', async () => {
-        const kod = pre.querySelector('code')?.textContent ?? '';
-        try {
-          await navigator.clipboard.writeText(kod);
-          przycisk.textContent = 'Skopiowano';
-        } catch {
-          przycisk.textContent = 'Nie udało się';
-        }
-        setTimeout(() => (przycisk.textContent = 'Kopiuj'), 2000);
-      });
-      pre.appendChild(przycisk);
-    };
-    const skanujKod = () =>
-      document.querySelectorAll<HTMLElement>('.prose pre.astro-code').forEach(dodajKopiuj);
-    skanujKod();
-    new MutationObserver(skanujKod).observe(document.body, { childList: true, subtree: true });
+    // Ruch diagramów SVG: części składają się raz, gdy diagram wejdzie na ekran.
+    import { uruchomDiagramy } from '../../scripts/diagramy-klient';
+    uruchomDiagramy();
+  </script>
+  <script>
+    import { uruchomKopiowanie } from '../../scripts/kopiuj-kod';
+    uruchomKopiowanie({ kopiuj: 'Kopiuj', skopiowano: 'Skopiowano', blad: 'Nie udało się' });
   </script>
 </Layout>

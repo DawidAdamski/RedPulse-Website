@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
+import { zapiszPrzekierowania } from './src/lib/przekierowania.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -48,6 +49,7 @@ export default defineConfig({
       credits: false,
     }),
     vue(),
+    zapiszPrzekierowania(),
     sitemap({ filter: (page) => !page.includes('/admin') }),
   ],
   i18n: {

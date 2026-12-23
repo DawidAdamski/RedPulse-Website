@@ -22,6 +22,7 @@ defineProps<{
 
       <ol class="process-steps">
         <li v-for="(step, index) in process.steps" :key="step.title" class="step">
+          <span class="step-puls" aria-hidden="true"></span>
           <div class="step-marker">
             <span class="step-number">{{ index + 1 }}</span>
             <SectionIcon :name="step.icon" :size="24" />
@@ -46,7 +47,7 @@ defineProps<{
 
 <style scoped>
 .process {
-  background: var(--white);
+  background: var(--paper);
 }
 
 .process-header {
@@ -70,10 +71,38 @@ defineProps<{
 }
 
 .step {
+  position: relative;
   padding: 2rem;
   border: 1px solid var(--gray-200);
   background: var(--white);
-  transition: all var(--transition-base);
+  /* Tylko to, co zmienia hover: przejście na opacity mrugnęłoby kartą
+     po zakończeniu animacji wejścia. */
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+/* Czerwony puls przebiega przez kroki i gaśnie (src/scripts/ruch-glownej.ts).
+   Domyślnie niewidoczny: bez JS i po animacji karta wygląda jak zawsze. */
+.step-puls {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: var(--puls-red);
+  opacity: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.process-steps[data-ruch-stan='czeka'] .step {
+  opacity: 0;
+}
+
+@media print {
+  .process-steps .step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .step:hover {
@@ -135,6 +164,15 @@ defineProps<{
 @media (max-width: 900px) {
   .process-steps {
     grid-template-columns: 1fr;
+  }
+
+  /* Karty w kolumnie: puls biegnie z góry na dół wzdłuż lewej krawędzi. */
+  .step-puls {
+    right: auto;
+    bottom: -1px;
+    width: 2px;
+    height: auto;
+    transform-origin: center top;
   }
 }
 </style>

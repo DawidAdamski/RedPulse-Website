@@ -1,0 +1,607 @@
+{
+  "polecam": [
+    {
+      "klucz": "mikrus",
+      "nazwa": "Mikrus",
+      "kategoria": "hosting",
+      "opis": "Tani VPS do projektów pobocznych, nauki i domowych automatyzacji. Polska firma (UW-TEAM.ORG), serwery w Polsce albo taniej w Finlandii. Plany od 384 MB do 16 GB RAM, plus darmowy FROG na spróbowanie.",
+      "dlaczego": "Stoi na tym zaplecze mojej firmy: baza z klientami i projektami (NocoDB), automatyzacje (Windmill) i powiadomienia (ntfy). Plan 3.5 (4 GB RAM, 40 GB dysku) za 197 zł/rok. To jakieś 16 zł miesięcznie za maszynę, która realnie pracuje całą dobę.\n\nCo mnie kupiło poza ceną:\n\n• Współdzielone bazy MySQL, PostgreSQL i MongoDB w planach 2.x i 3.x — baza nie zjada RAM-u twojego serwera.\n• „Pamięć na zawołanie” — jednym kliknięciem i za darmo podbijasz RAM, gdy coś się kompiluje.\n• Miejsce na backupy po SSH/SCP/rsync w cenie konta.\n• Współdzielony WireGuard, więc nie stawiasz VPN-a od zera.\n• Gwarancja ceny — przedłużenie kosztuje tyle co zakup, żadnego „taniej na start”.\n• Reinstalacja dwoma kliknięciami i naprawdę żywa społeczność.\n\nChcesz sprawdzić bez zobowiązań? Jest FROG za darmo na zawsze (256 MB) albo serwer 2.1 na 30 dni za 7 zł, który sam się nie odnawia.\n\nDwie rzeczy warto wiedzieć zawczasu: tańsze plany stoją w Finlandii (serwery w Polsce kosztują kilka–kilkadziesiąt złotych więcej rocznie), a najtańszy plan 1.0 nie obsługuje Dockera — jeśli planujesz kontenery, zaczynaj od 2.1.\n\nLink jest afiliacyjny: za polecenia dostaję darmowe miesiące abonamentu. Ty nie płacisz przez to ani złotówki więcej.",
+      "link": "https://mikr.us/?r=dawidadamski",
+      "afiliacyjny": true,
+      "cena": "35–850 zł/rok · serwer 2.1 na 30 dni za 7 zł · FROG za darmo",
+      "cenySprawdzono": "2026-12-15"
+    }
+  ],
+  "certyfikaty": [
+    {
+      "klucz": "sekurak-academy-2025-hacking-web-apps",
+      "nazwa": "Sekurak.Academy 2025 Training: Why is Hacking Web Applications So Easy?",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2025-03-18",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "wazuh-expert-advanced-module",
+      "nazwa": "Wazuh Expert. Advanced Module",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2025-03-11",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "get-to-know-ai",
+      "nazwa": "Get to Know AI",
+      "wystawca": "Sekurak",
+      "kategoria": "AI/ML",
+      "typ": "Kurs ukończenia",
+      "wydano": "2025-02-27",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "kubernetes-and-cloud-native-associate",
+      "nazwa": "Kubernetes and Cloud Native Associate",
+      "wystawca": "The Linux Foundation",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2024-12-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-academy-2024-semestr-2",
+      "nazwa": "Sekurak Academy 2024 Semestr 2",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-20",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "kubernetes-and-cloud-native-essentials-lfs250",
+      "nazwa": "Kubernetes and Cloud Native Essentials LFS250",
+      "wystawca": "The Linux Foundation",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-05",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-wstep-do-plikow-binarnych-i-hexedytorow",
+      "nazwa": "Wstęp do plików binarnych i hexedytorów",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-05",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-narzedziownik-osint-v-2-0",
+      "nazwa": "Narzedziownik OSINT v 2.0",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-04",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-cyberstarter-intro",
+      "nazwa": "Sekurak Cyberstarter INTRO (EN)",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-04",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "introduction-to-kubernetes-lfs158",
+      "nazwa": "Introduction to Kubernetes (LFS158)",
+      "wystawca": "The Linux Foundation",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-12-02",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-how-apt-groups-work",
+      "nazwa": "How apt groups work",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-11-20",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-i-had-an-incident-post-intrusion-analysis-in-windows",
+      "nazwa": "I had an incident! Post-intrusion analysis in Windows",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-11-20",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-operating-on-bits-and-bytes-facts-tricks-practices",
+      "nazwa": "Operating on bits and bytes - facts, tricks, practices",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-11-20",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-introduction-to-linux-security-part-2",
+      "nazwa": "Introduction to Linux security - Part 2",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-10-28",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-wazuh-expert",
+      "nazwa": "Sekurak - Wazuh Expert",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-10-28",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-a-modern-firewall-the-center-of-network-security",
+      "nazwa": "A modern firewall - the center of network security",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-10-16",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-oprogramowanie-jako-produkt-niebezpieczny",
+      "nazwa": "Compensation for a burning TV, an exploding bottle and... outdated software? About software as a dangerous product",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-10-16",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-image-protection-rules-gdpr-and-the-copyright-law",
+      "nazwa": "Image protection rules – GDPR and the copyright law.",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-10-16",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-mobile-apps-security-ios",
+      "nazwa": "Mobile apps security (iOS)",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-10-16",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-re-asm-introduction-to-reverse-engineering-and-assembly",
+      "nazwa": "RE  ASM: Introduction to reverse engineering and assembly",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-10-07",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-architecture-and-operation-of-internet-information-services",
+      "nazwa": "Architecture and operation of Internet Information Services",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-09-24",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-mobile-apps-security-android",
+      "nazwa": "Mobile apps security (Android)",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-09-24",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-preparation-for-a-dispute-in-an-it-project",
+      "nazwa": "Preparation for a dispute in an IT project",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-09-24",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-a-hacker-s-view-of-files",
+      "nazwa": "A hacker's view of files",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-08-27",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-hacking-smart-contracts-part-2",
+      "nazwa": "Hacking Smart Contracts - Part 2",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-08-27",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-introduction-to-active-directory-security-part-iii",
+      "nazwa": "Introduction to Active Directory security (Part III)",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-08-27",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-tpm-in-security-secrets",
+      "nazwa": "TPM (in)security secrets",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-08-27",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-hacking-vs-ai-2024-edition",
+      "nazwa": "Hacking VS. AI - 2024 Edition",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-07-22",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-most-common-causes-of-conflicts-in-it-contract-implementations",
+      "nazwa": "Most common causes of conflicts in IT contract implementations",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-07-22",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-osint-toolkit",
+      "nazwa": "OSINT Toolkit",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-07-22",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-academy-2024-semestr-1",
+      "nazwa": "Diploma for completaion of Sekurak.Academy 2024, Semester January - June 2024",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-07-06",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-hacking-smart-contracts-part-1",
+      "nazwa": "Hacking Smart Contracts - Part 1",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-07-06",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-web-browser-security-model",
+      "nazwa": "Web browser security model",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-07-06",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-ai-toolkit-a-practical-overview-of-ai-tools-useful-in-work-private-life-part-ii",
+      "nazwa": "AI Toolkit. A practical overview of AI tools useful in work/private life - Part II",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-06-12",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-osint-live-from-bits-of-information-to-locating-a-scam-nest",
+      "nazwa": "OSINT Live. From bits of information to locating a scam nest",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-05-29",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-reservation-of-the-polish-personal-id-number",
+      "nazwa": "Reservation of the Polish personal ID number",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-05-29",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-yubikeys-from-the-inside-i-e-yk-fido-2fa-without-secrets",
+      "nazwa": "YubiKeys from the inside i.e. YK  FIDO  2FA without secrets",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-05-29",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "sekurak-social-engineering-in-practice",
+      "nazwa": "Social Engineering in practice",
+      "wystawca": "Sekurak",
+      "kategoria": "Bezpieczeństwo",
+      "typ": "Kurs ukończenia",
+      "wydano": "2024-05-07",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-redhat-ansible-automation-platform-support",
+      "nazwa": "Red Hat Delivery Specialist - Red Hat Ansible Automation Platform Support",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2021-10-04",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-certified-specialist-in-ansible-automation",
+      "nazwa": "Red Hat Certified Specialist in Ansible Automation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2020-12-01",
+      "wygasa": null,
+      "weryfikacja": "https://rhtapps.redhat.com/certifications/badge/verify/SSP6GSK4JJ7TT52KOWLRHCJ2SIAEQU3CUPSQX2KSDXT6RW46LQ34UFHA6EGV4MX6OEQWWNEDUIWXWPUWTPNOZCAXTQD32BJ2PLFPHS3STVWDCMJUD3KGSZYJTPS2YGTCOKOWYMJRGQPNI2LHBGN6LLA2MI======"
+    },
+    {
+      "klucz": "redhat-accredited-professional-delivery-specialist-redhat-gluster-storage",
+      "nazwa": "Red Hat Accredited Professional - Delivery Specialist (Red Hat Gluster Storage)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-06-06",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-accredited-professional-delivery-specialist-virtualization",
+      "nazwa": "Red Hat Accredited Professional - Delivery Specialist (Virtualization)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-03-24",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-specialist-ansible-engine-implementation-part-2",
+      "nazwa": "Red Hat Specialist - Ansible Engine Implementation Part 2",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-03-13",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-specialist-ansible-automation-for-microsoft-windows",
+      "nazwa": "Red Hat Specialist - Ansible Automation for Microsoft Windows",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-03-11",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-accredited-professional-delivery-specialist-redhat-ansible-automation-for-sap-solutions",
+      "nazwa": "Red Hat Accredited Professional - Delivery Specialist (Red Hat Ansible Automation for SAP Solutions)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-automation-isv",
+      "nazwa": "Red Hat Delivery Specialist - Automation (ISV)",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-sales-engineer-specialist-automation",
+      "nazwa": "Red Hat Sales Engineer Specialist - Automation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-23",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-sales-specialist-it-automation-and-management",
+      "nazwa": "Red Hat Sales Specialist - IT Automation and Management",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-22",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-specialist-introduction-to-it-automation-and-management",
+      "nazwa": "Red Hat Specialist - Introduction to IT Automation and Management",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2020-01-22",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-container-platform-deployment-ii",
+      "nazwa": "Red Hat Delivery Specialist - Container Platform Deployment II",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-03",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-container-platform-4-configuration",
+      "nazwa": "Red Hat OpenShift Container Platform 4 Configuration",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-03",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-4-foundations",
+      "nazwa": "Red Hat OpenShift 4 Foundations",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-02",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-container-platform-4-installation",
+      "nazwa": "Red Hat OpenShift Container Platform 4 Installation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-12-02",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-container-platform-application-deployment",
+      "nazwa": "Red Hat Delivery Specialist - Container Platform Application Deployment",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-11-17",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-container-platform-deployment",
+      "nazwa": "Red Hat Delivery Specialist - Container Platform Deployment",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-11-07",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-openshift-container-platform-4-resources-and-tools",
+      "nazwa": "Red Hat OpenShift Container Platform 4 Resources and Tools",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-11-07",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-delivery-specialist-automation",
+      "nazwa": "Red Hat Delivery Specialist - Automation",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Kurs ukończenia",
+      "wydano": "2019-04-01",
+      "wygasa": null,
+      "weryfikacja": null
+    },
+    {
+      "klucz": "redhat-certified-engineer-rhel-7",
+      "nazwa": "Red Hat Certified Engineer - Red Hat Enterprise Linux 7",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2017-11-01",
+      "wygasa": null,
+      "weryfikacja": "https://www.redhat.com/rhtapps/certification/badge/verify/SSP6GSK4JJ7TT52KOWLRHCJ2SIAEQU3CUPSQX2KSDXT6RW46LQ3VFS7LTHTMYXYXRZARNID6YKBDE4U5NQYTCNA62RUWOCM34WWBUYQ%3D/"
+    },
+    {
+      "klucz": "redhat-certified-system-administrator-rhel-7",
+      "nazwa": "Red Hat Certified System Administrator - Red Hat Enterprise Linux 7",
+      "wystawca": "Red Hat",
+      "kategoria": "DevOps",
+      "typ": "Egzamin",
+      "wydano": "2015-10-01",
+      "wygasa": null,
+      "weryfikacja": "https://www.redhat.com/rhtapps/certification/badge/verify/SSP6GSK4JJ7TT52KOWLRHCJ2SIAEQU3CUPSQX2KSDXT6RW46LQ37ULE25V3KCXMMFRIX6PMBNQZGA4U5NQYTCNA62RUWOCM34WWBUYQ%3D/"
+    }
+  ]
+}

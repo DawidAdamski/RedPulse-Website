@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import Logo from './Logo.vue';
 import { CALENDLY_URL } from '../config';
 
@@ -19,16 +19,19 @@ const props = defineProps<{
   };
   currentLocale: string;
   basePath?: string;
+  /** Ta sama strona w drugim języku; bez tego przełącznik prowadzi na stronę główną. */
+  altPath?: string;
 }>();
 
 const base = props.basePath ?? '';
 const anchor = (hash: string) => `${base}${hash}`;
 const logoHref = base || '#';
 
-const blogPath = computed(() => props.currentLocale === 'en' ? '/en/blog' : '/blog');
-const wikiPath = computed(() => props.currentLocale === 'en' ? '/en/wiki' : '/wiki');
+const blogPath = computed(() => props.currentLocale === 'en' ? '/en/blog/' : '/blog/');
+const wikiPath = computed(() => props.currentLocale === 'en' ? '/en/wiki/' : '/wiki/');
 
 const menuOpen = ref(false);
+const menuButton = ref<HTMLButtonElement | null>(null);
 
 const toggleMenu = () => {
   menuOpen.value = !menuOpen.value;
@@ -38,8 +41,39 @@ const closeMenu = () => {
   menuOpen.value = false;
 };
 
+// While the menu is open the page underneath can be neither scrolled nor
+// focused. The header stays active, because its hamburger closes the menu, and
+// so does the cookie banner, which sits above the menu. `sync` lifts the lock
+// before the browser follows a tapped #anchor.
+watch(menuOpen, (open, _wasOpen, onCleanup) => {
+  if (!open) return;
+
+  const root = document.documentElement;
+  const covered = document.querySelectorAll<HTMLElement>('main, footer, .skip-link');
+  const mobile = window.matchMedia('(max-width: 768px)');
+
+  const onKeydown = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape') return;
+    closeMenu();
+    menuButton.value?.focus();
+  };
+
+  root.classList.add('mobile-menu-open');
+  covered.forEach((el) => { el.inert = true; });
+  document.addEventListener('keydown', onKeydown);
+  // Rotating or widening past the breakpoint hides the menu, so close it too.
+  mobile.addEventListener('change', closeMenu);
+
+  onCleanup(() => {
+    root.classList.remove('mobile-menu-open');
+    covered.forEach((el) => { el.inert = false; });
+    document.removeEventListener('keydown', onKeydown);
+    mobile.removeEventListener('change', closeMenu);
+  });
+}, { flush: 'sync' });
+
 const otherLocale = (locale: string) => locale === 'pl' ? 'en' : 'pl';
-const localePath = (locale: string) => locale === 'pl' ? '/' : '/en/';
+const localePath = (locale: string) => props.altPath ?? (locale === 'pl' ? '/' : '/en/');
 
 const navLabel = computed(() => props.currentLocale === 'en' ? 'Main navigation' : 'Główna nawigacja');
 </script>
@@ -75,6 +109,7 @@ const navLabel = computed(() => props.currentLocale === 'en' ? 'Main navigation'
       </div>
       
       <button
+        ref="menuButton"
         class="mobile-menu-btn"
         :class="{ active: menuOpen }"
         aria-label="Menu"
@@ -254,6 +289,17 @@ const navLabel = computed(() => props.currentLocale === 'en' ? 'Main navigation'
 }
 
 @media (max-width: 768px) {
+  /* Scroll lock. It sits on <body>, whose overflow already applies to the
+     viewport; the gutter keeps the header from shifting where scrollbars
+     take up space. */
+  .mobile-menu-open {
+    scrollbar-gutter: stable;
+  }
+
+  .mobile-menu-open body {
+    overflow: hidden;
+  }
+
   .mobile-menu {
     display: block;
     position: fixed;
@@ -263,6 +309,8 @@ const navLabel = computed(() => props.currentLocale === 'en' ? 'Main navigation'
     bottom: 0;
     background: var(--paper);
     padding: 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateX(100%);
     transition: transform 0.3s ease;
     z-index: 999;
