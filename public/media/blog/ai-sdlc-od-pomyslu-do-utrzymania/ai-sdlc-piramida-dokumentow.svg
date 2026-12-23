@@ -4,7 +4,7 @@
 <rect width="1180" height="470" fill="#fff"/>
 <text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Ile dokumentów potrzebuje projekt</text>
 <text x="40" y="56" font-size="12" fill="#554d48">każdy wyższy poziom zawiera niższe; szerokość to liczba projektów, które go potrzebują</text>
-<polygon points="230,80 370,80 440,200 160,200" fill="#f7f4f1" stroke="#c1272d" stroke-width="2.5"/>
+<g data-krok="3" data-ruch="zapal"><polygon points="230,80 370,80 440,200 160,200" fill="#f7f4f1" stroke="#c1272d" stroke-width="2.5"/>
 <text x="300" y="134.0" font-size="16" font-weight="700" fill="#c1272d" text-anchor="middle">Maksimum</text>
 <text x="300" y="154.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">wiele usług, regulacje,</text>
 <text x="300" y="170.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">ryzyko krytyczne</text>
@@ -14,8 +14,8 @@
 <text x="620" y="137" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">model zagrożeń</text>
 <text x="620" y="154" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">wymagania regulacyjne i integracje</text>
 <text x="620" y="171" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">każdy scenariusz powiązany z testem</text>
-<text x="620" y="188" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">SBOM przy każdym wydaniu</text>
-<polygon points="160,208 440,208 510,328 90,328" fill="#ebe4dc" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="620" y="188" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">SBOM przy każdym wydaniu</text></g>
+<g data-krok="2" data-ruch="wsun"><polygon points="160,208 440,208 510,328 90,328" fill="#ebe4dc" stroke="#1f2a44" stroke-width="1.5"/>
 <text x="300" y="262.0" font-size="16" font-weight="700" fill="#1f2a44" text-anchor="middle">Optimum</text>
 <text x="300" y="282.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">produkt na lata</text>
 <text x="300" y="298.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">albo praca zespołu</text>
@@ -25,8 +25,8 @@
 <text x="620" y="265" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">słownik dziedziny i scenariusze zachowania</text>
 <text x="620" y="282" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">wymagania niefunkcjonalne</text>
 <text x="620" y="299" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">ADR i opis stosu technologii</text>
-<text x="620" y="316" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">środowisko testowe jednym poleceniem</text>
-<polygon points="90,336 510,336 580,456 20,456" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="620" y="316" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">środowisko testowe jednym poleceniem</text></g>
+<g data-krok="1" data-ruch="wsun"><polygon points="90,336 510,336 580,456 20,456" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.5"/>
 <text x="300" y="390.0" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Minimum</text>
 <text x="300" y="410.0" font-size="12" font-weight="400" fill="#e8e3de" text-anchor="middle">każdy projekt,</text>
 <text x="300" y="426.0" font-size="12" font-weight="400" fill="#e8e3de" text-anchor="middle">także narzędzie wewnętrzne</text>
@@ -35,5 +35,5 @@
 <text x="620" y="376" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">problem i cel z kryterium sukcesu</text>
 <text x="620" y="393" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">plan zadania z kryteriami akceptacji</text>
 <text x="620" y="410" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">kontrakt dla agenta z definicją ukończenia</text>
-<text x="620" y="427" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">bramki: testy, skan sekretów i zależności</text>
+<text x="620" y="427" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">bramki: testy, skan sekretów i zależności</text></g>
 </svg>
