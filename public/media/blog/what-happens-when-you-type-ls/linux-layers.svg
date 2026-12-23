@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 445" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Five layers from the keyboard to the disk: terminal and pty, shell, program or builtin, system calls, kernel with VFS, file system, page cache and block layer</title>
+<rect width="900" height="445" fill="#faf8f6"/>
+<g data-krok="1" data-ruch="wsun"><rect x="40" y="30" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="30" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="57" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Terminal and pty</text>
+<text x="68" y="79" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">emulator ↔ master ↔ slave, the line goes to the shell</text></g>
+<g data-krok="2" data-ruch="wsun"><text x="450" y="103" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="40" y="106" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="106" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="133" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">The bash shell</text>
+<text x="68" y="155" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">finds the command, sets up &gt; before it starts</text></g>
+<g data-krok="4" data-ruch="wsun"><text x="450" y="179" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text></g>
+<g data-krok="5" data-ruch="wsun"><rect x="40" y="182" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="182" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="209" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Program or builtin</text>
+<text x="68" y="231" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">ls: fork + execve  ·  echo: bash calls write() itself</text></g>
+<g data-krok="6" data-ruch="wsun"><text x="450" y="255" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text></g>
+<g data-krok="7" data-ruch="wsun"><rect x="40" y="258" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="258" width="8" height="62" rx="4" fill="#17120f"/>
+<text x="68" y="285" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">System calls</text>
+<text x="68" y="307" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">openat, getdents64, statx, write, close</text></g>
+<g data-krok="8" data-ruch="wsun"><text x="450" y="331" font-size="14" font-weight="700" fill="#8d837c" text-anchor="middle">↓</text></g>
+<g data-krok="9" data-ruch="zapal"><rect x="40" y="334" width="820" height="62" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="334" width="8" height="62" rx="4" fill="#c1272d"/>
+<text x="68" y="361" font-size="17" font-weight="600" fill="#17120f" text-anchor="start">Kernel</text>
+<text x="68" y="383" font-size="14" font-weight="400" fill="#554d48" text-anchor="start">VFS → ext4 / Btrfs → page cache → blk-mq → disk</text></g>
+<text x="40" y="425" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">The kernel checks permissions (DAC, then SELinux) on the system call floor, at openat.</text>
+</svg>
