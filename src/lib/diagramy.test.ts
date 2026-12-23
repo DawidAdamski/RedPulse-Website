@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseFragment, serialize } from 'parse5';
 import { bezSvg, wstawDiagramy } from './diagramy';
+import { SAMODZIELNE } from './diagramy-samodzielne';
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>Stary tytuł</title><rect width="10" height="10"/></svg>';
 
@@ -118,7 +119,12 @@ describe('wstawDiagramy: zgodność z parserem HTML', () => {
     .flatMap((d) => readdirSync(join(KATALOG, d.name)).filter((f) => f.endsWith('.svg')).map((f) => `${d.name}/${f}`));
   const czytaj = (sciezka: string) => readFileSync(join(KATALOG, sciezka.replace('/media/blog/', '')), 'utf8');
 
-  test.each(pliki)('%s przechodzi parsowanie i serializację bez zmian', (plik) => {
+  test.each(pliki.filter((p) => SAMODZIELNE.has(p)))('%s zostaje obrazkiem', (plik) => {
+    const img = `<img src="/media/blog/${plik}" alt="Opis">`;
+    expect(wstawDiagramy(img, czytaj)).toBe(img);
+  });
+
+  test.each(pliki.filter((p) => !SAMODZIELNE.has(p)))('%s przechodzi parsowanie i serializację bez zmian', (plik) => {
     const wynik = wstawDiagramy(`<figure><img src="/media/blog/${plik}" alt="Opis &amp; więcej"></figure>`, czytaj);
     expect(wynik).not.toContain('<img');
     expect(serialize(parseFragment(wynik))).toBe(wynik);
