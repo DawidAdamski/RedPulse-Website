@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" width="1180" height="470" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Pyramid of documents: minimum, optimum, maximum</title>
+<desc id="d">Three tiers of documents. Minimum for every project: the problem and goal, a task plan with acceptance criteria, a contract for the agent, automatic gates. Optimum for a product meant to live for years: PRD, domain glossary, scenarios, non-functional requirements, ADRs, technology stack, test environment. Maximum for many services, regulation and critical risk: contracts between services, a threat model, regulatory requirements and integrations, scenarios linked to tests, SBOM.</desc>
+<rect width="1180" height="470" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">How many documents a project needs</text>
+<text x="40" y="56" font-size="12" fill="#554d48">each higher tier includes the lower ones; the width is the number of projects that need it</text>
+<g data-krok="3" data-ruch="zapal"><polygon points="230,80 370,80 440,200 160,200" fill="#f7f4f1" stroke="#c1272d" stroke-width="2.5"/>
+<text x="300" y="134.0" font-size="16" font-weight="700" fill="#c1272d" text-anchor="middle">Maximum</text>
+<text x="300" y="154.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">many services, regulation,</text>
+<text x="300" y="170.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">critical risk</text>
+<line x1="448" y1="140.0" x2="606" y2="140.0" stroke="#e2dbd4" stroke-width="1.5"/>
+<text x="620" y="98" font-size="12" font-weight="600" fill="#c1272d" text-anchor="start">added:</text>
+<text x="620" y="120" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">contracts between services</text>
+<text x="620" y="137" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">threat model</text>
+<text x="620" y="154" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">regulatory requirements and integrations</text>
+<text x="620" y="171" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">every scenario linked to a test</text>
+<text x="620" y="188" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">SBOM with every release</text></g>
+<g data-krok="2" data-ruch="wsun"><polygon points="160,208 440,208 510,328 90,328" fill="#ebe4dc" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="300" y="262.0" font-size="16" font-weight="700" fill="#1f2a44" text-anchor="middle">Optimum</text>
+<text x="300" y="282.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">a product for years</text>
+<text x="300" y="298.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">or team work</text>
+<line x1="518" y1="268.0" x2="606" y2="268.0" stroke="#e2dbd4" stroke-width="1.5"/>
+<text x="620" y="226" font-size="12" font-weight="600" fill="#554d48" text-anchor="start">added:</text>
+<text x="620" y="248" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">PRD with the scope of the first version</text>
+<text x="620" y="265" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">domain glossary and behaviour scenarios</text>
+<text x="620" y="282" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">non-functional requirements</text>
+<text x="620" y="299" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">ADRs and a description of the stack</text>
+<text x="620" y="316" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">test environment with one command</text></g>
+<g data-krok="1" data-ruch="wsun"><polygon points="90,336 510,336 580,456 20,456" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="300" y="390.0" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Minimum</text>
+<text x="300" y="410.0" font-size="12" font-weight="400" fill="#e8e3de" text-anchor="middle">every project,</text>
+<text x="300" y="426.0" font-size="12" font-weight="400" fill="#e8e3de" text-anchor="middle">including an internal tool</text>
+<line x1="588" y1="396.0" x2="606" y2="396.0" stroke="#e2dbd4" stroke-width="1.5"/>
+<text x="620" y="354" font-size="12" font-weight="600" fill="#554d48" text-anchor="start">always:</text>
+<text x="620" y="376" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">problem and goal with a success criterion</text>
+<text x="620" y="393" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">task plan with acceptance criteria</text>
+<text x="620" y="410" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">contract for the agent with a definition of done</text>
+<text x="620" y="427" font-size="13" font-weight="400" fill="#17120f" text-anchor="start">gates: tests, secret and dependency scans</text></g>
+</svg>

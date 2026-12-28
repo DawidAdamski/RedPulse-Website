@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 345" width="1180" height="345" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The cost of the loop: FrontierHarness Eval and numbers from practice</title>
+<desc id="d">Two charts. On the left FrontierHarness Eval v1.1, 27,280 runs: 52.7% of the spending went on failed runs, 11.8% on timeouts, 35.5% on successful ones; the same model cost up to 5 times more depending on the harness. On the right numbers from episode 202 of Patoarchitekci: DevOps in normal work on Opus-class models about USD 200 to 300 per person, developers during a migration of old .NET about USD 500 to 600 per person. The billing period was not given.</desc>
+<rect width="1180" height="345" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">The cost of the loop in numbers</text>
+<text x="40" y="56" font-size="12" fill="#554d48">two sources, each chart on its own scale</text>
+<text x="40" y="100" font-size="13.5" font-weight="600" fill="#17120f" text-anchor="start">FrontierHarness Eval v1.1: where the spending went</text>
+<text x="40" y="120" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">22 harnesses, 5 open-weight models, 27,280 runs</text>
+<g data-krok="1" data-ruch="wsun"><rect x="40.0" y="150" width="272.0" height="46" rx="4" fill="#c1272d"/>
+<text x="176.02" y="218" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">52.7%</text>
+<text x="176.02" y="236" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">failed</text></g>
+<g data-krok="2" data-ruch="wsun"><rect x="314.0" y="150" width="59.4" height="46" rx="4" fill="#9a918b"/>
+<text x="343.72" y="218" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">11.8%</text>
+<text x="343.72" y="236" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">timeouts</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="375.4" y="150" width="184.6" height="46" rx="4" fill="#1f2a44"/>
+<text x="467.70000000000005" y="218" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">35.5%</text>
+<text x="467.70000000000005" y="236" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">successful</text></g>
+<g data-krok="4" data-ruch="wsun"><rect x="40" y="262" width="520" height="58" rx="6" fill="#f7f4f1" stroke="#e2dbd4"/>
+<text x="56" y="286" font-size="13" font-weight="600" fill="#17120f" text-anchor="start">The same model cost up to 5× more</text>
+<text x="56" y="306" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">depending on the harness it ran in.</text></g>
+<text x="640" y="100" font-size="13.5" font-weight="600" fill="#17120f" text-anchor="start">Tokens per person in practice (episode 202)</text>
+<text x="640" y="120" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">Opus-class models, paid per token, period not given</text>
+<line x1="790.0" y1="144" x2="790.0" y2="270" stroke="#554d48" stroke-width="1.2"/>
+<text x="790.0" y="288" font-size="11" font-weight="400" fill="#554d48" text-anchor="middle">USD 0</text>
+<line x1="881.4" y1="144" x2="881.4" y2="270" stroke="#e2dbd4" stroke-width="1"/>
+<text x="881.4285714285714" y="288" font-size="11" font-weight="400" fill="#554d48" text-anchor="middle">USD 200</text>
+<line x1="972.9" y1="144" x2="972.9" y2="270" stroke="#e2dbd4" stroke-width="1"/>
+<text x="972.8571428571429" y="288" font-size="11" font-weight="400" fill="#554d48" text-anchor="middle">USD 400</text>
+<line x1="1064.3" y1="144" x2="1064.3" y2="270" stroke="#e2dbd4" stroke-width="1"/>
+<text x="1064.2857142857142" y="288" font-size="11" font-weight="400" fill="#554d48" text-anchor="middle">USD 600</text>
+<g data-krok="5" data-ruch="wsun"><text x="776" y="178" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="end">DevOps,</text>
+<text x="776" y="194" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="end">normal work</text>
+<rect x="881.4" y="166" width="45.7" height="30" rx="4" fill="#1f2a44"/>
+<text x="935.1428571428571" y="186" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">200–300</text></g>
+<g data-krok="6" data-ruch="wsun"><text x="776" y="234" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="end">developers,</text>
+<text x="776" y="250" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="end">.NET migration</text>
+<rect x="1018.6" y="222" width="45.7" height="30" rx="4" fill="#c1272d"/>
+<text x="1072.2857142857142" y="242" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">500–600</text></g>
+</svg>
