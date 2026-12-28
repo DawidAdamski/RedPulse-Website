@@ -209,7 +209,7 @@ footer: |
   19. <span id="zrodlo-19"></span>EGM, [Claude Code](https://github.com/google/elephant-goldfish-model/blob/main/docs/claude.md): adaptery recenzentów, `model: inherit`, `omitClaudeMd`.
   20. <span id="zrodlo-20"></span>Zheng i in., [„Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena”](https://arxiv.org/abs/2306.05685), NeurIPS 2023.
   21. <span id="zrodlo-21"></span>Janusz Marcinkowski (Atos), [„The real AI debate: Intelligence vs power”](https://www.atos.ai/en/news-insights/blog/real-ai-debate-intelligence-vs-power), blog Atos, 30.07.2026: role Doer, Critic, Judge, pięć trybów autonomii, contact center.
-  22. <span id="zrodlo-22"></span>Janusz Marcinkowski, „Safe Autonomous AI for Contact Centers: architektura Doer–Critic–Judge z zarządzaniem autonomią PROMETHEE II”, artykuł roboczy, 2026 [X: link do opisu silnika SAFE].
+  22. <span id="zrodlo-22"></span>Janusz Marcinkowski, „Safe Autonomous AI for Contact Centers: architektura Doer–Critic–Judge z zarządzaniem autonomią PROMETHEE II”, artykuł roboczy, 2026.
   23. <span id="zrodlo-23"></span>andrew.ooo, [„Elephant-Goldfish Model Review: Google's Spec Review Plugin”](https://andrew.ooo/posts/elephant-goldfish-model-review-google-agent-design-review/), 15.11.2026.
   24. <span id="zrodlo-24"></span>Kevin Riedl (Wavect), [„Elephant-Goldfish Model: Google's Design Review”](https://wavect.io/blog/elephant-goldfish-model-design-review/), 2.11.2026, aktualizacja 4.12.2026.
   25. <span id="zrodlo-25"></span>Huang i in., [„Large Language Models Cannot Self-Correct Reasoning Yet”](https://arxiv.org/abs/2310.01798), ICLR 2024.

@@ -15,6 +15,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { podmienArchiwum, type MapaArchiwum } from '../../../lib/archiwum';
 import archiwumLinkow from '../../../data/archiwum-linkow.json';
+import { wstawOferte } from '../../../lib/oferta';
 import { paryDlaEn } from '../../../lib/tlumaczenia';
 import '../../../styles/blog.css';
 
@@ -47,7 +48,7 @@ const levels = await Promise.all(
     audience: lvl.audience,
     html: podmienArchiwum(
       wstawDiagramy(
-        wstawWykresy((await processor.render(lvl.body)).code, post.data.charts),
+        wstawWykresy((await processor.render(wstawOferte(lvl.body))).code, post.data.charts),
         czytajPlik
       ),
       mapaArchiwum
@@ -56,7 +57,7 @@ const levels = await Promise.all(
 );
 
 const footerHtml = post.data.footer
-  ? podmienArchiwum((await processor.render(post.data.footer)).code, mapaArchiwum)
+  ? podmienArchiwum((await processor.render(wstawOferte(post.data.footer))).code, mapaArchiwum)
   : '';
 
 // Plain text for text-to-speech: strip code blocks, then tags/entities.
