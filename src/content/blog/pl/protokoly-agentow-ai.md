@@ -37,7 +37,7 @@ levels:
 
       ### Na co stawiać dziś
 
-      | Standard | Do czego | Status (9.12.2026) |
+      | Standard | Do czego | Status (28.12.2026) |
       |---|---|---|
       | MCP | narzędzia i dane dla agenta | stabilny, wersja 2026-07-28 <a class="ref" href="#zrodlo-11">[11]</a> |
       | stdio w MCP | serwer lokalny uruchamiany jako proces | stabilny, w specyfikacji od początku <a class="ref" href="#zrodlo-12">[12]</a> |
@@ -50,7 +50,7 @@ levels:
       | Agentic Commerce Protocol | zakupy przez agenta | beta <a class="ref" href="#zrodlo-18">[18]</a> |
       | Rejestr MCP | katalog serwerów MCP | preview od 9.2025 <a class="ref" href="#zrodlo-19">[19]</a> |
       | Konwencje OpenTelemetry GenAI | pomiar pracy agenta | w rozwoju, bez wersji stabilnej <a class="ref" href="#zrodlo-20">[20]</a> |
-      | WAG | własna tożsamość agenta | indywidualny szkic IETF, wersja 02 z 2.11.2026 <a class="ref" href="#zrodlo-21">[21]</a> |
+      | WAG | własna tożsamość agenta | szkic IETF przyjęty przez grupę roboczą WIMSE 22.12.2026, wersja 02 <a class="ref" href="#zrodlo-21">[21]</a> |
       | llms.txt | opis strony dla modeli | propozycja bez opiekuna <a class="ref" href="#zrodlo-22">[22]</a> |
       | HTTP+SSE w MCP | stary transport zdalny | wycofywany <a class="ref" href="#zrodlo-11">[11]</a> |
 
@@ -102,7 +102,7 @@ levels:
       <figcaption>Jedno wywołanie narzędzia w wersji 2026-07-28. Model wskazuje narzędzie i argumenty, rozmowę z serwerem prowadzi klient.</figcaption>
       </figure>
 
-      Do MCP dochodzą oficjalne rozszerzenia <a class="ref" href="#zrodlo-29">[29]</a>. MCP Apps to pierwsze oficjalne rozszerzenie, według ogłoszenia gotowe do produkcji od stycznia 2026 <a class="ref" href="#zrodlo-13">[13]</a>. Narzędzie deklaruje w swoim opisie zasób `ui://` z gotowym interfejsem w HTML, więc klient zna szablon, zanim narzędzie w ogóle zostanie wywołane. Po wywołaniu klient pokazuje ten interfejs w oknie rozmowy, w ramce iframe odciętej od reszty aplikacji, a wynik narzędzia trafia do niego jako dane. Użytkownik dostaje formularz, wykres albo mapę zamiast akapitu tekstu. Ramka rozmawia z klientem przez JSON-RPC, więc każde jej żądanie przechodzi przez klienta i da się je sprawdzić <a class="ref" href="#zrodlo-30">[30]</a> <a class="ref" href="#zrodlo-31">[31]</a>. Skills serwuje pakiety Agent Skills z serwera MCP <a class="ref" href="#zrodlo-32">[32]</a>. Tasks obsługuje długie zadania w tle.
+      Do MCP dochodzą oficjalne rozszerzenia <a class="ref" href="#zrodlo-29">[29]</a>. MCP Apps to pierwsze oficjalne rozszerzenie, według ogłoszenia gotowe do produkcji od stycznia 2026 <a class="ref" href="#zrodlo-13">[13]</a>. Narzędzie deklaruje w swoim opisie zasób `ui://` z gotowym interfejsem w HTML, więc klient zna szablon, zanim narzędzie w ogóle zostanie wywołane. Po wywołaniu klient pokazuje ten interfejs w oknie rozmowy, w ramce iframe odciętej od reszty aplikacji, a wynik narzędzia trafia do niego jako dane. Użytkownik dostaje formularz, wykres albo mapę zamiast akapitu tekstu. Ramka rozmawia z klientem przez JSON-RPC, więc każde jej żądanie przechodzi przez klienta i da się je sprawdzić <a class="ref" href="#zrodlo-30">[30]</a> <a class="ref" href="#zrodlo-31">[31]</a>. Skills serwuje pakiety Agent Skills z serwera MCP <a class="ref" href="#zrodlo-32">[32]</a>. Tasks obsługuje długie zadania w tle. Skills i Tasks są na etapie beta <a class="ref" href="#zrodlo-29">[29]</a>.
 
       - Status: stabilny, wersja 2026-07-28; od października 2026 obowiązuje cykl wydań co pół roku, następna wersja jest planowana na 30.03.2027 <a class="ref" href="#zrodlo-33">[33]</a>.
 
@@ -205,7 +205,7 @@ levels:
 
       AG-UI od CopilotKit to protokół zdarzeń między agentem a aplikacją: strumień tekstu, wspólny stan, prośby o zgodę człowieka <a class="ref" href="#zrodlo-4">[4]</a>. A2UI od Google opisuje w JSON, jaki interfejs pokazać, a aplikacja rysuje go swoimi komponentami, bez uruchamiania obcego kodu <a class="ref" href="#zrodlo-5">[5]</a>. Wersja 1.0 wyszła 11 listopada 2026 <a class="ref" href="#zrodlo-15">[15]</a>. Te dwa się uzupełniają: AG-UI przenosi A2UI. MCP Apps to z kolei gotowy HTML z serwera, uruchamiany w piaskownicy <a class="ref" href="#zrodlo-13">[13]</a>.
 
-      WebMCP idzie w drugą stronę: strona internetowa sama wystawia narzędzia agentowi w przeglądarce przez `document.modelContext` <a class="ref" href="#zrodlo-46">[46]</a>. Specyfikacja jest szkicem grupy społecznościowej W3C, poza ścieżką standardów, a Chrome od wersji 149 udostępnia ją w origin trial, czyli w testach dla zapisanych stron <a class="ref" href="#zrodlo-47">[47]</a>.
+      WebMCP idzie w drugą stronę: strona internetowa sama wystawia narzędzia agentowi w przeglądarce, w aktualnym szkicu przez `window.toolManager`, a do połowy grudnia 2026 przez `document.modelContext` <a class="ref" href="#zrodlo-46">[46]</a>. Specyfikacja jest szkicem grupy społecznościowej W3C, poza ścieżką standardów, a Chrome od wersji 149 udostępnia ją w origin trial, czyli w testach dla zapisanych stron, a 23 grudnia zespół Chrome zgłosił zamiar włączenia jej dla wszystkich w wersji 162 <a class="ref" href="#zrodlo-47">[47]</a>.
 
       Agent Client Protocol od Zed i JetBrains łączy edytor z agentem programistycznym, tak jak LSP (Language Server Protocol) łączy edytor z obsługą języka programowania <a class="ref" href="#zrodlo-17">[17]</a>.
 
@@ -216,9 +216,9 @@ levels:
       | Standard | Plusy | Minusy |
       |---|---|---|
       | AG-UI | Jeden strumień zdarzeń między agentem a aplikacją; przenosi też opisy interfejsu, np. A2UI | Wydania co kilka dni, więc trzeba nadążać |
-      | A2UI | Nie wykonuje obcego kodu, więc łatwiej go dopuścić w aplikacji firmowej | Część rendererów jest jeszcze na wersji 0.9.1 <a class="ref" href="#zrodlo-15">[15]</a> |
+      | A2UI | Nie wykonuje obcego kodu, więc łatwiej go dopuścić w aplikacji firmowej | Renderer Jetpack Compose jest jeszcze na wersji 0.9.1 <a class="ref" href="#zrodlo-15">[15]</a> |
       | MCP Apps | Interfejs przychodzi gotowy z serwera MCP | Cudzy HTML w Twoim oknie, bezpieczeństwo zależy od piaskownicy |
-      | WebMCP | Strona sama wystawia narzędzia, agent nie musi klikać po interfejsie | Na razie origin trial w Chrome i szkic grupy społecznościowej W3C |
+      | WebMCP | Strona sama wystawia narzędzia, agent nie musi klikać po interfejsie | Na razie origin trial w Chrome i szkic grupy społecznościowej W3C; API zmieniło się jeszcze w grudniu 2026 |
       | Agent Client Protocol | Zmiana agenta bez zmiany edytora | Skrót ACP oznacza trzy różne rzeczy (Agent Client Protocol, dawny protokół IBM i Agentic Commerce Protocol) |
 
       </div>
@@ -233,7 +233,7 @@ levels:
 
       WAG, Workload Authorization Grant, daje każdemu agentowi własne krótkotrwałe poświadczenie od platformy, na której działa. Serwer autoryzacji sprawdza platformę i wydaje token z uprawnieniami tego jednego agenta <a class="ref" href="#zrodlo-6">[6]</a>. Szkic IETF istnieje od sierpnia 2026, obecna wersja 02 z 2 listopada ma autorów z Anthropic, OpenAI, Okta, Defakto i Ping Identity <a class="ref" href="#zrodlo-21">[21]</a>. Anthropic opisał go szerzej 8 grudnia <a class="ref" href="#zrodlo-6">[6]</a>.
 
-      - Status WAG: indywidualny szkic IETF o statusie informacyjnym, jeszcze nie dokument grupy roboczej; publiczna beta w Claude Tag, prywatna w Claude Managed Agents; obsługują go serwery MCP Datadoga i PostHoga.
+      - Status WAG: szkic IETF, 22 grudnia 2026 przyjęty przez grupę roboczą WIMSE, jeszcze nie RFC <a class="ref" href="#zrodlo-21">[21]</a>; publiczna beta w Claude Tag, prywatna w Claude Managed Agents; obsługują go serwery MCP Datadoga i PostHoga.
 
       <div class="tabela-plusy-minusy">
 
@@ -299,7 +299,7 @@ levels:
 
 
       UCP, Universal Commerce Protocol od Google, ze stycznia 2026, obejmuje wyszukanie produktu, koszyk i zamówienie, współpracuje z AP2, A2A i MCP <a class="ref" href="#zrodlo-63">[63]</a>.
-      - Status: opublikowany w styczniu 2026, bez ogłoszonej wersji stabilnej.
+      - Status: opublikowany w styczniu 2026, wersje oznaczane datą, najnowsza 2026-08-25 <a class="ref" href="#zrodlo-63">[63]</a>.
 
       <div class="tabela-plusy-minusy">
 
@@ -333,13 +333,13 @@ levels:
 
 
       OpenEnv, który do AAIF wniósł Hugging Face (w komitecie projektu jest też m.in. zespół PyTorch z Mety), to framework do środowisk uczenia ze wzmocnieniem. Środowisko działa jako kontener z interfejsem w stylu Gym i przez MCP <a class="ref" href="#zrodlo-74">[74]</a>. Gotowych środowisk jest ponad 40.
-      - Status: projekt AAIF; autorzy piszą wprost, że to wczesny etap i API może się zmienić.
+      - Status: projekt AAIF, wersja 1.0 od 10.12.2026, obecnie 1.2.0. README nadal ostrzega, że to wczesny etap i API może się zmienić <a class="ref" href="#zrodlo-74">[74]</a>.
 
       <div class="tabela-plusy-minusy">
 
       | Standard | Plusy | Minusy |
       |---|---|---|
-      |  OpenEnv | To samo środowisko służy do treningu i do oceny agenta, a narzędzia przez MCP są te same co na produkcji | • Przydaje się głównie przy dotrenowywaniu modeli; jeśli składasz agentów z gotowych, raczej Cię nie dotyczy<br>• API może się jeszcze zmienić |
+      |  OpenEnv | To samo środowisko służy do treningu i do oceny agenta, a narzędzia przez MCP są te same co na produkcji | • Przydaje się głównie przy dotrenowywaniu modeli; jeśli składasz agentów z gotowych, raczej Cię nie dotyczy<br>• README nadal ostrzega przed zmianami API |
 
       </div>
 
@@ -349,7 +349,7 @@ levels:
 
       OpenTelemetry to standard zbierania śladów, metryk i logów. Grupa GenAI opisuje, jakie atrybuty ma mieć span (pojedynczy krok śladu) wywołania modelu, narzędzia, agenta i MCP <a class="ref" href="#zrodlo-20">[20]</a>. W 2026 roku przeniosła się do osobnego repozytorium.
 
-      - Status: w rozwoju, bez wersji stabilnej i bez terminu stabilizacji.
+      - Status: w rozwoju, pierwsze osobne wydanie 0.1.0 z 21.11.2026, bez wersji stabilnej i bez terminu stabilizacji <a class="ref" href="#zrodlo-20">[20]</a>.
 
       <div class="tabela-plusy-minusy">
 
@@ -378,9 +378,9 @@ levels:
 
       Rozszerzenia MCP nauczyły mnie robić warianty zapasowe. Długie transkrypcje idą przez Tasks, rozszerzenie MCP do zadań w tle, ale dla klientów, które go nie znają, są narzędzia `start_job` i `job_status` na tej samej kolejce. Trzy skille idą przez rozszerzenie Skills, czyli serwowanie pakietów Agent Skills z serwera MCP, a dla klientów bez niego te same instrukcje są dostępne jako prompty MCP <a class="ref" href="#zrodlo-77">[77]</a>. Sam to odczułem: Claude Code korzysta ze skilli z serwera, ale nie pokazuje mi ich jako komend `/`, więc zapasowe prompty MCP przydały się od razu.
 
-      Zestaw MCP Conformance chodzi u mnie w CI i blokuje wydanie, jeśli nie przejdzie <a class="ref" href="#zrodlo-78">[78]</a>. Testuje wersję 2026-07-28, więc musiałem przypiąć wersję alfa 0.2, bo stabilna linia 0.1 tej wersji specyfikacji nie zna. Lista oczekiwanych błędów jest długa, ale prawie wszystkie wynikają z tego, że scenariusze wołają narzędzia testowe z serwera wzorcowego, których serwer domenowy nie ma. Zestaw nie umie też wysłać nagłówka `Authorization`, więc w CI stoi przed serwerem małe proxy, które go dokleja <a class="ref" href="#zrodlo-79">[79]</a>.
+      Zestaw MCP Conformance chodzi u mnie w CI i blokuje wydanie, jeśli nie przejdzie <a class="ref" href="#zrodlo-78">[78]</a>. Testuje wersję 2026-07-28. Na początku musiałem przypiąć wersję alfa 0.2, bo stabilna linia 0.1 tej wersji specyfikacji nie zna. Od 17 grudnia 2026 jest stabilna 0.2.0 i na niej chodzi teraz moje CI. Lista oczekiwanych błędów jest długa, ale prawie wszystkie wynikają z tego, że scenariusze wołają narzędzia testowe z serwera wzorcowego, których serwer domenowy nie ma. Zestaw nie umie też wysłać nagłówka `Authorization`, więc w CI stoi przed serwerem małe proxy, które go dokleja <a class="ref" href="#zrodlo-79">[79]</a>.
 
-      Przy okazji wyszło, że framework nie zawsze realizuje protokół co do litery. FastMCP 4.2.7 na wywołanie nieznanego narzędzia odpowiada wynikiem z flagą błędu zamiast błędu JSON-RPC. Poprawka wymagałaby zmiany w samym FastMCP, więc opisałem to w pliku oczekiwanych błędów <a class="ref" href="#zrodlo-79">[79]</a>.
+      Przy okazji wyszło, że framework nie zawsze realizuje protokół co do litery. FastMCP (sprawdzone w 4.2.7 i 4.2.11) na wywołanie nieznanego narzędzia odpowiada wynikiem z flagą błędu zamiast błędu JSON-RPC. Poprawka wymagałaby zmiany w samym FastMCP, więc opisałem to w pliku oczekiwanych błędów <a class="ref" href="#zrodlo-79">[79]</a>.
 
       ### Co zmieniła bezstanowość MCP
 
@@ -398,34 +398,34 @@ levels:
 
       ### Czym testować
 
-      - MCP Inspector, oficjalny klient testowy: interfejs w przeglądarce, CLI i TUI; wołasz narzędzia, czytasz zasoby i prompty, sprawdzasz OAuth i widzisz każdą wiadomość. Wersja 2.0 wyszła razem ze specyfikacją 2026-07-28, obecnie 2.18 <a class="ref" href="#zrodlo-80">[80]</a>.
-      - MCP Conformance, oficjalny zestaw scenariuszy dla klientów i serwerów <a class="ref" href="#zrodlo-81">[81]</a>. Plus: łapie odstępstwa od specyfikacji, których nie widać w ręcznych testach. Minus: dla najnowszej wersji specyfikacji tylko linia alfa, a wiele scenariuszy zakłada narzędzia serwera wzorcowego.
+      - MCP Inspector, oficjalny klient testowy: interfejs w przeglądarce, CLI i TUI; wołasz narzędzia, czytasz zasoby i prompty, sprawdzasz OAuth i widzisz każdą wiadomość. Wersja 2.0 wyszła razem ze specyfikacją 2026-07-28, obecnie 2.21 <a class="ref" href="#zrodlo-80">[80]</a>.
+      - MCP Conformance, oficjalny zestaw scenariuszy dla klientów i serwerów <a class="ref" href="#zrodlo-81">[81]</a>. Plus: łapie odstępstwa od specyfikacji, których nie widać w ręcznych testach. Minus: wiele scenariuszy zakłada narzędzia serwera wzorcowego, więc przy własnym serwerze potrzebujesz listy oczekiwanych błędów. Wersję 2026-07-28 obsługuje stabilna 0.2.0 z 17.12.2026.
       - Tester zgodności Open Responses, wspólnej specyfikacji API do modeli, dla dostawców tego API <a class="ref" href="#zrodlo-24">[24]</a>.
 
       ### Frameworki: kto co obsługuje
 
-      Frameworki to biblioteki, które standardy implementują, każda w innym zakresie. W kolumnie „Obsługuje”: A2A to rozmowa agenta z agentem, AG-UI i A2UI to interfejs, Agent Skills to pakiety instrukcji, Open Responses to wspólne API do modeli. Wersje według GitHuba na 9.12.2026.
+      Frameworki to biblioteki, które standardy implementują, każda w innym zakresie. W kolumnie „Obsługuje”: A2A to rozmowa agenta z agentem, AG-UI i A2UI to interfejs, Agent Skills to pakiety instrukcji, Open Responses to wspólne API do modeli. Wersje według GitHuba na 28.12.2026.
 
       | Framework | Czym jest | Obsługuje | Wersja |
       |---|---|---|---|
-      | FastMCP (Prefect) | nakładka do pisania serwerów i klientów MCP | MCP | 4.2.7 |
-      | LangGraph (LangChain) | graf stanu dla agentów | MCP przez adaptery; A2A i AG-UI przez platformę | 1.3.0 |
-      | DSPy (Stanford) | optymalizacja promptów zamiast pisania ich ręcznie | narzędzia MCP | 3.5.0 |
-      | Pydantic AI | agenci z typowaniem w Pythonie | MCP, A2A, AG-UI | 2.80.0 |
-      | CrewAI | zespoły agentów i przepływy | MCP, A2A | 1.15.51 |
-      | Microsoft Agent Framework | następca AutoGen i Semantic Kernel | MCP, A2A 1.0, AG-UI | Python 1.27.0, .NET 1.29.0 |
-      | OpenAI Agents SDK | agenci na Responses API | MCP | 0.26.2 |
-      | Claude Agent SDK | silnik Claude Code jako biblioteka | MCP, Agent Skills | Python 0.2.190, TS 0.3.340 |
-      | Google ADK | zestaw do budowy agentów | A2A, MCP, A2UI | Python 2.16.0 |
+      | FastMCP (Prefect) | nakładka do pisania serwerów i klientów MCP | MCP | 4.2.11 |
+      | LangGraph (LangChain) | graf stanu dla agentów | MCP przez adaptery; A2A i AG-UI przez platformę | 1.3.6 |
+      | DSPy (Stanford) | optymalizacja promptów zamiast pisania ich ręcznie | narzędzia MCP | 3.5.1 |
+      | Pydantic AI | agenci z typowaniem w Pythonie | MCP, A2A, AG-UI | 2.85.0 |
+      | CrewAI | zespoły agentów i przepływy | MCP, A2A | 1.15.56 |
+      | Microsoft Agent Framework | następca AutoGen i Semantic Kernel | MCP, A2A 1.0, AG-UI | Python 1.29.0, .NET 1.29.0 |
+      | OpenAI Agents SDK | agenci na Responses API | MCP | 0.30.0 |
+      | Claude Agent SDK | silnik Claude Code jako biblioteka | MCP, Agent Skills | Python 0.2.205, TS 0.3.358 |
+      | Google ADK | zestaw do budowy agentów | A2A, MCP, A2UI | Python 2.17.1 |
       | LlamaIndex | RAG i przepływy agentów | narzędzia MCP | 0.14.26 |
-      | Mastra | agenci w TypeScripcie | MCP (klient i serwer), AG-UI | core 1.87.0 |
-      | smolagents (Hugging Face) | minimalni agenci piszący kod | narzędzia MCP | 1.26.0 |
-      | Vercel AI SDK | SDK niezależne od dostawcy | function calling, MCP; Open Responses przez AI Gateway | 7.1.3 |
-      | Strands Agents (AWS) | SDK do agentów działające w Twoim procesie, bez hostowanej warstwy sterującej | MCP, A2A | Python 1.69.0, TS 1.28.0 |
-      | kagent (CNCF) | agenci jako zasoby Kubernetesa, zarządzani przez `kubectl` | MCP, A2A | 1.0.1 |
-      | Dapr Agents (CNCF) | trwali agenci na Dapr, z orkiestracją przepływów | MCP | 1.2.0 |
-      | n8n | automatyzacja przepływów z węzłami AI | MCP (klient i serwer) | 3.5.5 |
-      | Windmill | platforma skryptów, przepływów i agentów do postawienia u siebie | MCP (klient i serwer; skrypty i przepływy jako narzędzia) | 1.905.0 |
+      | Mastra | agenci w TypeScripcie | MCP (klient i serwer), AG-UI | core 1.91.0 |
+      | smolagents (Hugging Face) | minimalni agenci piszący kod | narzędzia MCP | 1.26.2 |
+      | Vercel AI SDK | SDK niezależne od dostawcy | function calling, MCP; Open Responses przez AI Gateway | 7.1.21 |
+      | Strands Agents (AWS) | SDK do agentów działające w Twoim procesie, bez hostowanej warstwy sterującej | MCP, A2A | Python 1.71.0, TS 1.30.0 |
+      | kagent (CNCF) | agenci jako zasoby Kubernetesa, zarządzani przez `kubectl` | MCP, A2A | 1.1.1 |
+      | Dapr Agents (CNCF) | trwali agenci na Dapr, z orkiestracją przepływów | MCP | 1.3.0 |
+      | n8n | automatyzacja przepływów z węzłami AI | MCP (klient i serwer) | 3.7.6 |
+      | Windmill | platforma skryptów, przepływów i agentów do postawienia u siebie | MCP (klient i serwer; skrypty i przepływy jako narzędzia) | 1.921.2 |
 
       MCP obsługuje każdy z nich, więc nie jest już kryterium wyboru. A2A albo AG-UI obsługuje mniej niż połowa. SDK od OpenAI i Anthropic nadal mają stabilne wersje 0.x (OpenAI testuje już 1.0 alfa), mimo że stoją za nimi produkty używane na co dzień.
 
@@ -438,7 +438,7 @@ levels:
       - Statusy rozszerzeń MCP potrafią różnić się między stroną specyfikacji a repozytorium. Przed wdrożeniem sprawdź macierz obsługi w klientach <a class="ref" href="#zrodlo-29">[29]</a>.
       - Specyfikacja MCP wycofuje funkcje z rocznym okresem przejściowym. Przypnij wersję protokołu w testach, tak jak ja w Conformance, i sprawdzaj ją przy każdej nowej wersji.
 footer: |
-  <p style="font-size:0.85em;color:#8d837c">Jak powstał ten tekst: na bazie mojej pracy nad serwerem MCP mediascribe i przeglądu specyfikacji. Przy researchu, sprawdzaniu źródeł, redakcji i grafikach pomagał mi Claude, czyli AI. Ilustrację na górze wygenerował lokalnie model Z-Image-Turbo. Przykłady i wnioski są moje, a twierdzenia, które nie pochodzą z mojej pracy, mają źródła na liście poniżej. Statusy i wersje według stanu na dzień publikacji.</p>
+  <p style="font-size:0.85em;color:#8d837c">Jak powstał ten tekst: na bazie mojej pracy nad serwerem MCP mediascribe i przeglądu specyfikacji. Przy researchu, sprawdzaniu źródeł, redakcji i grafikach pomagał mi Claude, czyli AI. Ilustrację na górze wygenerował lokalnie model Z-Image-Turbo. Przykłady i wnioski są moje, a twierdzenia, które nie pochodzą z mojej pracy, mają źródła na liście poniżej. Statusy i wersje według stanu na 28.12.2026.</p>
 
   ## Źródła
 
@@ -456,13 +456,13 @@ footer: |
   12. <span id="zrodlo-12"></span>MCP, [Transports](https://modelcontextprotocol.io/specification/latest/basic/transports).
   13. <span id="zrodlo-13"></span>MCP, [ogłoszenie MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/), 26.01.2026; [dokumentacja](https://modelcontextprotocol.io/extensions/apps/overview).
   14. <span id="zrodlo-14"></span>A2A, [wydanie v1.0.0](https://github.com/a2aproject/A2A/releases/tag/v1.0.0), 12.03.2026.
-  15. <span id="zrodlo-15"></span>Google, [„A2UI 1.0”](https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/), 11.11.2026.
+  15. <span id="zrodlo-15"></span>Google, [„A2UI 1.0”](https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/), 11.11.2026; [stan rendererów](https://a2ui.org/concepts/sdks/).
   16. <span id="zrodlo-16"></span>[Agent Skills: specyfikacja](https://agentskills.io/specification).
   17. <span id="zrodlo-17"></span>[Agent Client Protocol](https://agentclientprotocol.com).
   18. <span id="zrodlo-18"></span>[Agentic Commerce Protocol](https://agenticcommerce.dev); [Stripe](https://docs.stripe.com/agentic-commerce/protocols/acp).
   19. <span id="zrodlo-19"></span>[Oficjalny rejestr MCP](https://registry.modelcontextprotocol.io/); [ogłoszenie preview](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/), 8.09.2025; [README](https://github.com/modelcontextprotocol/registry): API zamrożone w wersji v0.1, GA później.
-  20. <span id="zrodlo-20"></span>OpenTelemetry, [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
-  21. <span id="zrodlo-21"></span>Carleton i in., [draft-carleton-workload-authz-grant-02](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/), 2.11.2026.
+  20. <span id="zrodlo-20"></span>OpenTelemetry, [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) i [wydanie 0.1.0](https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0).
+  21. <span id="zrodlo-21"></span>Carleton i in., [draft-carleton-workload-authz-grant-02](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/), 2.11.2026; [historia](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/history/): przyjęty przez WIMSE 22.12.2026.
   22. <span id="zrodlo-22"></span>[llms.txt](https://llmstxt.org), Jeremy Howard, 09.2024.
   23. <span id="zrodlo-23"></span>OpenAI, [„Introducing Structured Outputs in the API”](https://openai.com/index/introducing-structured-outputs-in-the-api/), 6.08.2024.
   24. <span id="zrodlo-24"></span>[Open Responses: specyfikacja](https://openresponses.org/specification).
@@ -470,7 +470,7 @@ footer: |
   26. <span id="zrodlo-26"></span>The New Stack, [„OpenAI donates Open Responses”](https://thenewstack.io/openai-donates-open-responses/).
   27. <span id="zrodlo-27"></span>Anthropic, [„Introducing the Model Context Protocol”](https://www.anthropic.com/news/model-context-protocol), 25.11.2024.
   28. <span id="zrodlo-28"></span>MCP, [Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
-  29. <span id="zrodlo-29"></span>MCP, [macierz obsługi rozszerzeń w klientach](https://modelcontextprotocol.io/extensions/client-matrix).
+  29. <span id="zrodlo-29"></span>MCP, [macierz obsługi rozszerzeń w klientach](https://modelcontextprotocol.io/extensions/client-matrix) i [etapy rozszerzeń](https://modelcontextprotocol.io/extensions/overview).
   30. <span id="zrodlo-30"></span>MCP, [SEP-1865: MCP Apps](https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp).
   31. <span id="zrodlo-31"></span>MCP, [specyfikacja MCP Apps 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) i [przegląd](https://modelcontextprotocol.io/extensions/apps/overview): zasób `ui://` deklarowany w opisie narzędzia, CSP `default-src 'none'`.
   32. <span id="zrodlo-32"></span>MCP, [SEP-2640: Skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension); [przegląd](https://modelcontextprotocol.io/extensions/skills/overview).
@@ -487,8 +487,8 @@ footer: |
   43. <span id="zrodlo-43"></span>AAIF, [„agentgateway joins AAIF”](https://aaif.io/blog/agentgateway-joins-aaif-as-an-open-gateway-for-agentic-ai-infrastructure), 4.06.2026.
   44. <span id="zrodlo-44"></span>A2A, [specyfikacja 1.0, §8.4](https://a2a-protocol.org/latest/specification/).
   45. <span id="zrodlo-45"></span>Palo Alto Unit 42, [„Agent session smuggling in Agent2Agent systems”](https://unit42.paloaltonetworks.com/agent-session-smuggling-in-agent2agent-systems/).
-  46. <span id="zrodlo-46"></span>W3C Web Machine Learning CG, [WebMCP](https://webmachinelearning.github.io/webmcp), Draft Community Group Report, 8.12.2026.
-  47. <span id="zrodlo-47"></span>Chrome for Developers, [WebMCP origin trial](https://developer.chrome.com/blog/ai-webmcp-origin-trial), 9.06.2026, i [Shopify o WebMCP](https://developer.chrome.com/blog/ai-shopify-webmcp-origin-trial), 2.12.2026.
+  46. <span id="zrodlo-46"></span>W3C Web Machine Learning CG, [WebMCP](https://webmachinelearning.github.io/webmcp), Draft Community Group Report, 24.12.2026; [zmiana na `ToolManager`](https://github.com/webmachinelearning/webmcp/pull/416), 14.12.2026.
+  47. <span id="zrodlo-47"></span>Chrome for Developers, [WebMCP origin trial](https://developer.chrome.com/blog/ai-webmcp-origin-trial), 9.06.2026, i [Shopify o WebMCP](https://developer.chrome.com/blog/ai-shopify-webmcp-origin-trial), 2.12.2026; [Intent to Ship: WebMCP](https://chromestatus.com/feature/5117755740913664), 23.12.2026.
   48. <span id="zrodlo-48"></span>OWASP, [API1:2023 Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization).
   49. <span id="zrodlo-49"></span>Oracle, [Organization-based access control](https://docs.oracle.com/en/cloud/saas/cx-unity/cx-unity-user/Help/Account/Organization_based_access.htm), przykład innego znaczenia skrótu OBAC.
   50. <span id="zrodlo-50"></span>Pang i in., [„Zanzibar: Google's Consistent, Global Authorization System”](https://www.usenix.org/conference/atc19/presentation/pang), USENIX ATC 2019.
@@ -504,7 +504,7 @@ footer: |
   60. <span id="zrodlo-60"></span>[x402](https://github.com/x402-foundation/x402).
   61. <span id="zrodlo-61"></span>Linux Foundation, [start operacyjny x402 Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications), 14.07.2026.
   62. <span id="zrodlo-62"></span>Crypto Briefing za Token Terminal, [„AI agent payment value drops 94%”](https://cryptobriefing.com/ai-agent-payment-value-drops-94-percent/), 9.11.2026.
-  63. <span id="zrodlo-63"></span>Google, [Universal Commerce Protocol](https://developers.google.com/universal-commerce-protocol).
+  63. <span id="zrodlo-63"></span>Google, [Universal Commerce Protocol](https://developers.google.com/universal-commerce-protocol); [wydania](https://github.com/Universal-Commerce-Protocol/ucp/releases).
   64. <span id="zrodlo-64"></span>Cloudflare, [„Content Independence Day: no AI crawl without compensation”](https://blog.cloudflare.com/content-independence-day-no-ai-crawl-without-compensation/), 1.07.2025.
   65. <span id="zrodlo-65"></span>Cloudflare, [„Introducing pay per crawl”](https://blog.cloudflare.com/introducing-pay-per-crawl/), 1.07.2025.
   66. <span id="zrodlo-66"></span>Cloudflare, [„Your site, your rules: new AI traffic options for all customers”](https://blog.cloudflare.com/content-independence-day-ai-options/), 1.07.2026.
@@ -515,7 +515,7 @@ footer: |
   71. <span id="zrodlo-71"></span>IETF Web Bot Auth, [draft-ietf-webbotauth-httpsig-protocol](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/), 10.2026.
   72. <span id="zrodlo-72"></span>AP2, [Security and privacy considerations](https://ap2-protocol.org/ap2/security_and_privacy_considerations/).
   73. <span id="zrodlo-73"></span>[OpenSandbox](https://github.com/opensandbox-group/OpenSandbox).
-  74. <span id="zrodlo-74"></span>[OpenEnv](https://github.com/openenv/OpenEnv).
+  74. <span id="zrodlo-74"></span>[OpenEnv](https://github.com/openenv/OpenEnv); [wydania](https://github.com/openenv/OpenEnv/releases).
   75. <span id="zrodlo-75"></span>[mediascribe-mcp, README](https://github.com/DawidAdamski/mediascribe-mcp).
   76. <span id="zrodlo-76"></span>mediascribe-mcp, [server.py](https://github.com/DawidAdamski/mediascribe-mcp/blob/main/src/mediascribe_mcp/server.py): limity i ścieżki tylko po stdio.
   77. <span id="zrodlo-77"></span>mediascribe-mcp, [docs/skills.md](https://github.com/DawidAdamski/mediascribe-mcp/blob/main/docs/skills.md).
