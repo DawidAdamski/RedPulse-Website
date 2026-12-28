@@ -791,6 +791,13 @@ Oznaczając istniejący plik, tylko owijasz elementy w `<g>`, bez zmiany ich
 atrybutów. Kontrola: `git diff --word-diff` pokazuje wyłącznie dodane `<g …>`
 i `</g>`.
 
+## Niewypełnione znaczniki
+
+Miejsce do uzupełnienia oznaczaj w szkicu jako `[X]` albo `[X: czego brakuje]`.
+Build kończy się błędem, jeśli taki znacznik (albo niepodmienione `{{oferta:...}}`
+lub `{{wykres:...}}`) zostanie na gotowej stronie, więc nie trafi do czytelników.
+Znaczniki w blokach kodu są dozwolone. Reguły: `src/lib/znaczniki.ts`.
+
 ## Dane oferty w treści wpisu
 
 Ceny i kontakt nie są wpisywane do artykułów na sztywno. W markdownie poziomu
