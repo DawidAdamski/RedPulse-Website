@@ -791,10 +791,17 @@ Oznaczając istniejący plik, tylko owijasz elementy w `<g>`, bez zmiany ich
 atrybutów. Kontrola: `git diff --word-diff` pokazuje wyłącznie dodane `<g …>`
 i `</g>`.
 
+## Niewypełnione znaczniki
+
+Miejsce do uzupełnienia oznaczaj w szkicu jako `[X]` albo `[X: czego brakuje]`.
+Build kończy się błędem, jeśli taki znacznik (albo niepodmienione `{{oferta:...}}`
+lub `{{wykres:...}}`) zostanie na gotowej stronie, więc nie trafi do czytelników.
+Znaczniki w blokach kodu są dozwolone. Reguły: `src/lib/znaczniki.ts`.
+
 ## Dane oferty w treści wpisu
 
 Ceny i kontakt nie są wpisywane do artykułów na sztywno. W markdownie poziomu
-albo stopki wpisu (tylko blog PL) piszesz znacznik, a przy buildzie zamienia się
+albo stopki wpisu piszesz znacznik, a przy buildzie zamienia się
 on na wartość z `src/lib/oferta.ts`. Zmiana ceny albo adresu w tym jednym pliku
 zmienia ją we wszystkich wpisach.
 
@@ -803,8 +810,10 @@ zmienia ją we wszystkich wpisach.
 | `{{oferta:konsultacja-cena}}` | 200 zł netto |
 | `{{oferta:konsultacja-czas}}` | 30 minut |
 | `{{oferta:diagnoza-cena}}` | 350 zł netto |
+| `{{oferta:diagnoza-cena-en}}` | €90 net (wpisy po angielsku) |
 | `{{oferta:email}}` | e-mail z `src/content/contact/pl.json` |
 | `{{oferta:formularz}}` | `/#contact` |
+| `{{oferta:formularz-en}}` | `/en/#contact` |
 
 Przykład:
 

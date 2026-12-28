@@ -4,6 +4,7 @@ import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import { zapiszPrzekierowania } from './src/lib/przekierowania.ts';
+import { pilnujZnacznikow } from './src/lib/znaczniki.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -50,6 +51,7 @@ export default defineConfig({
     }),
     vue(),
     zapiszPrzekierowania(),
+    pilnujZnacznikow(),
     sitemap({ filter: (page) => !page.includes('/admin') }),
   ],
   i18n: {
