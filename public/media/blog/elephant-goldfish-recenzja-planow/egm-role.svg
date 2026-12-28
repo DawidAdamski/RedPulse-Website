@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 305" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Trzy role w EGM: słoń zna rozmowę i pisze plan, złote rybki widzą tylko dokument i szukają luk, człowiek decyduje i zatwierdza</title>
+<rect width="900" height="305" fill="#faf8f6"/>
+<rect x="40" y="40" width="260" height="200" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="40" y="40" width="8" height="200" rx="4" fill="#17120f"/>
+<text x="68" y="82" font-size="19" font-weight="700" fill="#17120f" text-anchor="start">Słoń</text>
+<text x="68" y="106" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">elephant</text>
+<text x="68" y="146" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Zna całą rozmowę</text>
+<text x="68" y="172" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">i kontekst projektu.</text>
+<text x="68" y="198" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Pisze plan.</text>
+<rect x="320" y="40" width="260" height="200" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="320" y="40" width="8" height="200" rx="4" fill="#c1272d"/>
+<text x="348" y="82" font-size="19" font-weight="700" fill="#17120f" text-anchor="start">Złote rybki</text>
+<text x="348" y="106" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">goldfish</text>
+<text x="348" y="146" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Widzą tylko dokument</text>
+<text x="348" y="172" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">i podane materiały.</text>
+<text x="348" y="198" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Szukają luk.</text>
+<rect x="600" y="40" width="260" height="200" rx="10" fill="#fff" stroke="#c9c1ba" stroke-width="1.5"/><rect x="600" y="40" width="8" height="200" rx="4" fill="#c9c1ba"/>
+<text x="628" y="82" font-size="19" font-weight="700" fill="#17120f" text-anchor="start">Ty</text>
+<text x="628" y="106" font-size="13" font-weight="400" fill="#8d837c" text-anchor="start">człowiek</text>
+<text x="628" y="146" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Rozstrzygasz uwagi</text>
+<text x="628" y="172" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">i kompromisy.</text>
+<text x="628" y="198" font-size="15" font-weight="400" fill="#554d48" text-anchor="start">Zatwierdzasz plan.</text>
+<text x="40" y="280" font-size="14" font-weight="400" fill="#8d837c" text-anchor="start">Jeśli czegoś nie ma w planie, dla złotej rybki tego nie ma. Dokładnie to ma wyłapać.</text>
+</svg>
