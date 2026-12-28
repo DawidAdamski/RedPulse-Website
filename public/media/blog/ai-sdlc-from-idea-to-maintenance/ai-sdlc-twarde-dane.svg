@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 500" width="1180" height="500" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Hard data on AI in programming: METR, DORA, GitClear</title>
-<desc id="d">Three charts. METR 2025: participants estimated that AI had shortened their work by 20%, and the measurement showed that tasks took 19% longer. DORA 2024: with a 25% increase in AI use, delivery throughput fell by 1.5% and stability by 7.2%. GitClear: the share of copied code rose from 8.3% to 12.3%, and moved code fell from 25% to below 10%.</desc>
+<desc id="d">Three charts. METR 2025: participants estimated that AI had shortened their work by 20%, and the measurement showed that tasks took 19% longer. DORA 2024: with a 25% increase in AI adoption, delivery throughput fell by 1.5% and stability by 7.2%. GitClear, from 2022 to the first half of 2026: the share of copied code rose from 9.4% to 15.7%, and moved code fell from 21% to 3.8%.</desc>
 <rect width="1180" height="500" fill="#fff"/>
 <text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Faster, but is it better: three measurements</text>
 <text x="40" y="56" font-size="12" fill="#554d48">each chart has its own scale; numbers from the reports, not recalculated</text>
@@ -22,7 +22,7 @@
 <text x="290.0" y="135.6" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">+19%</text>
 <text x="290.0" y="268.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">measurement</text></g>
 <text x="80" y="418" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">16 programmers, 246 tasks; up = longer</text>
-<text x="420" y="86" font-size="13.5" font-weight="600" fill="#17120f" text-anchor="start">DORA 2024: change per 25% growth in AI use</text>
+<text x="420" y="86" font-size="13.5" font-weight="600" fill="#17120f" text-anchor="start">DORA 2024: change per 25% growth in AI adoption</text>
 <line x1="460" y1="130.0" x2="760" y2="130.0" stroke="#554d48" stroke-width="1.2"/>
 <text x="452" y="134.0" font-size="11" font-weight="400" fill="#554d48" text-anchor="end">0%</text>
 <line x1="460" y1="190.0" x2="760" y2="190.0" stroke="#e2dbd4" stroke-width="1"/>
@@ -49,19 +49,19 @@
 <text x="832" y="220.66666666666666" font-size="11" font-weight="400" fill="#554d48" text-anchor="end">20%</text>
 <line x1="840" y1="130.0" x2="1140" y2="130.0" stroke="#e2dbd4" stroke-width="1"/>
 <text x="832" y="134.0" font-size="11" font-weight="400" fill="#554d48" text-anchor="end">30%</text>
-<g data-krok="5" data-ruch="wsun"><path d="M860,390.0 L860,322.06666666666666 Q860,318.06666666666666 864,318.06666666666666 L912,318.06666666666666 Q916,318.06666666666666 916,322.06666666666666 L916,390.0 Z" fill="#9a918b"/>
-<text x="888.0" y="310.06666666666666" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">8.3%</text></g>
-<g data-krok="6" data-ruch="wsun"><path d="M918,390.0 L918,287.4 Q918,283.4 922,283.4 L970,283.4 Q974,283.4 974,287.4 L974,390.0 Z" fill="#1f2a44"/>
-<text x="946.0" y="275.4" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">12.3%</text>
+<g data-krok="5" data-ruch="wsun"><path d="M860,390.0 L860,312.5 Q860,308.5 864,308.5 L912,308.5 Q916,308.5 916,312.5 L916,390.0 Z" fill="#9a918b"/>
+<text x="888.0" y="300.5" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">9.4%</text></g>
+<g data-krok="6" data-ruch="wsun"><path d="M918,390.0 L918,257.9 Q918,253.9 922,253.9 L970,253.9 Q974,253.9 974,257.9 L974,390.0 Z" fill="#1f2a44"/>
+<text x="946.0" y="245.9" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">15.7%</text>
 <text x="917" y="408.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">copied</text></g>
-<g data-krok="7" data-ruch="wsun"><path d="M1000,390.0 L1000,177.33333333333334 Q1000,173.33333333333334 1004,173.33333333333334 L1052,173.33333333333334 Q1056,173.33333333333334 1056,177.33333333333334 L1056,390.0 Z" fill="#9a918b"/>
-<text x="1028.0" y="165.33333333333334" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">25%</text></g>
-<g data-krok="8" data-ruch="wsun"><path d="M1058,390.0 L1058,307.3333333333333 Q1058,303.3333333333333 1062,303.3333333333333 L1110,303.3333333333333 Q1114,303.3333333333333 1114,307.3333333333333 L1114,390.0 Z" fill="#1f2a44"/>
-<text x="1086.0" y="295.3333333333333" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">&lt; 10%</text>
+<g data-krok="7" data-ruch="wsun"><path d="M1000,390.0 L1000,212.0 Q1000,208.0 1004,208.0 L1052,208.0 Q1056,208.0 1056,212.0 L1056,390.0 Z" fill="#9a918b"/>
+<text x="1028.0" y="200.0" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">21%</text></g>
+<g data-krok="8" data-ruch="wsun"><path d="M1058,390.0 L1058,361.1 Q1058,357.1 1062,357.1 L1110,357.1 Q1114,357.1 1114,361.1 L1114,390.0 Z" fill="#1f2a44"/>
+<text x="1086.0" y="349.1" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="middle">3.8%</text>
 <text x="1057" y="408.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">moved</text></g>
 <rect x="840" y="426" width="12" height="12" rx="2" fill="#9a918b"/>
-<text x="858" y="436" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">earlier</text>
+<text x="858" y="436" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">2022</text>
 <rect x="940" y="426" width="12" height="12" rx="2" fill="#1f2a44"/>
-<text x="958" y="436" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">later</text>
-<text x="840" y="454" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">211M changed lines; moved ≈ refactoring</text>
+<text x="958" y="436" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">2026</text>
+<text x="840" y="454" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">2026 report; moved ≈ refactoring</text>
 </svg>
