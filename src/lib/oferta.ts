@@ -17,8 +17,10 @@ export const OFERTA = {
   'konsultacja-cena': '200 zł netto',
   'konsultacja-czas': '30 minut',
   'diagnoza-cena': '350 zł netto',
+  'diagnoza-cena-en': '€90 net',
   email: kontakt.email,
   formularz: '/#contact',
+  'formularz-en': '/en/#contact',
 } as const;
 
 export type KluczOferty = keyof typeof OFERTA;
