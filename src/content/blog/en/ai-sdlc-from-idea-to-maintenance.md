@@ -573,7 +573,7 @@ levels:
       <figcaption>Every moment in the life of a change has its own checks. Empty places are visible at once.</figcaption>
       </figure>
 
-      A few names from the table: gitleaks looks for secrets, actionlint checks workflow files, mypy checks types, CodeQL and Trivy look for vulnerabilities (Trivy in container images too), an SBOM is a list of the components of a release, and Dependabot is GitHub's bot that proposes dependency updates. Provenance is a record of what an image was built from and how, and fuzzing is testing with random input. The same tools run at several moments. A pre-commit hook gives a quick answer, and CI gives certainty that nobody skipped the hook. In Kaleta only two CI jobs stop a merge today: lint and the tests on PostgreSQL. The others turn red but do not block it. The row “update of the model or agent tools” is empty in Kaleta. I come back to it in step 13.
+      A few names from the table: gitleaks looks for secrets, actionlint checks workflow files, mypy checks types, CodeQL and Trivy look for vulnerabilities (Trivy in container images too), an SBOM is a list of the components of a release, and Dependabot is GitHub's bot that proposes dependency updates. Provenance is a record of what an image was built from and how, and fuzzing is testing with random input. The same tools run at several moments. A pre-commit hook gives a quick answer, and CI gives certainty that nobody skipped the hook. In Kaleta only three CI jobs stop a merge today: lint, the tests on PostgreSQL and the secret scan. The others turn red but do not block it. The row “update of the model or agent tools” is empty in Kaleta. I come back to it in step 13.
 
       <aside class="ramka ramka-wniosek">
       <p class="ramka-tytul">Key takeaway</p>
@@ -738,7 +738,7 @@ levels:
 
       An agent works in a real environment, so it sees `.env` files, logs and configuration. It can paste a real key into a test as an example, into a log while debugging, or into an MCP server's configuration file.
 
-      In its report for 2025 GitGuardian, a company that detects secrets in code, counted that in public commits co-authored by Claude Code a secret leaked in 3.2% of cases, compared with 1.5% for all public commits. In MCP configuration files it found more than 24 thousand unique secrets, more than 2 thousand of them valid. Of the secrets confirmed as valid in 2022 and checked again in January 2026, more than 64% still worked <a class="ref" href="#source-113">[113]</a>. A year earlier the same report showed that public repositories using Copilot had a leak in 6.4% of cases, compared with 4.6% on average <a class="ref" href="#source-114">[114]</a>. This is a correlation and does not prove that the agent itself leaks secrets. I treat a secret scan as a mandatory gate anyway, although in Kaleta a red result does not stop the merge yet.
+      In its report for 2025 GitGuardian, a company that detects secrets in code, counted that in public commits co-authored by Claude Code a secret leaked in 3.2% of cases, compared with 1.5% for all public commits. In MCP configuration files it found more than 24 thousand unique secrets, more than 2 thousand of them valid. Of the secrets confirmed as valid in 2022 and checked again in January 2026, more than 64% still worked <a class="ref" href="#source-113">[113]</a>. A year earlier the same report showed that public repositories using Copilot had a leak in 6.4% of cases, compared with 4.6% on average <a class="ref" href="#source-114">[114]</a>. This is a correlation and does not prove that the agent itself leaks secrets. I treat a secret scan as a mandatory gate anyway. In Kaleta a red result stops the merge.
 
       What I do:
 
@@ -1066,7 +1066,7 @@ levels:
 
       | Area | Before | After |
       |---|---|---|
-      | Secret scan | only the agent's gate and Trivy at night, after the push | gitleaks on commit and across the whole history in CI (does not block the merge yet) |
+      | Secret scan | only the agent's gate and Trivy at night, after the push | gitleaks on commit and across the whole history in CI, a red result blocks the merge |
       | AI reviewer in CI | excess permissions, a token readable by the model | a job token with minimal permissions |
       | Plan archiving workflow | a plan identifier from the branch name pasted into a shell script | an environment variable and validation |
       | Workflows | no linter | actionlint as a hook |
@@ -1081,7 +1081,7 @@ levels:
 
       - Image signing (Cosign): first a decision about the key, and verification instructions for people who host Kaleta themselves.
       - A section for risks and non-functional requirements in the plan template, which will move security from the review to planning.
-      - Required checks: only lint and the tests on PostgreSQL stop a merge today. The secret scan, CodeQL and the image scan turn red but do not block it, and the dependency audit runs only at night. This is not yet the rule from step 0.
+      - Required checks: only lint, the tests on PostgreSQL and the secret scan stop a merge today. CodeQL and the image scan turn red but do not block it, and the dependency audit runs only at night. This is not yet the rule from step 0.
       - The AI reviewer: first the commenting tool, then switching it on.
       - Calibration of the critic on a model change: the set of cases and the first reports exist, a full calibration and the automation are missing (step 13).
       - Archiving plans that came in from a branch other than `plan/…`: today the automation does not see them.

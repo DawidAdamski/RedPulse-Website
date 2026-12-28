@@ -572,7 +572,7 @@ levels:
       <figcaption>Każdy moment w życiu zmiany ma swoje sprawdzenia. Puste miejsca widać od razu.</figcaption>
       </figure>
 
-      Kilka nazw z tabeli: gitleaks szuka sekretów, actionlint sprawdza pliki workflowów, mypy sprawdza typy, CodeQL i Trivy szukają podatności (Trivy także w obrazach kontenerów), SBOM to lista składników wydania, a Dependabot to bot GitHuba, który proponuje aktualizacje zależności. Provenance to zapis, z czego i jak zbudowano obraz, a fuzzing to testowanie losowymi danymi wejściowymi. Te same narzędzia działają w kilku momentach. Hook pre-commit daje szybką odpowiedź, a CI daje pewność, że nikt hooka nie pominął. W Kalecie merge zatrzymują dziś tylko dwa joby z CI: lint i testy na PostgreSQL. Pozostałe zapalają się na czerwono, ale go nie blokują. Wiersz „aktualizacja modelu albo narzędzi agenta” jest w Kalecie pusty. Wracam do niego w kroku 13.
+      Kilka nazw z tabeli: gitleaks szuka sekretów, actionlint sprawdza pliki workflowów, mypy sprawdza typy, CodeQL i Trivy szukają podatności (Trivy także w obrazach kontenerów), SBOM to lista składników wydania, a Dependabot to bot GitHuba, który proponuje aktualizacje zależności. Provenance to zapis, z czego i jak zbudowano obraz, a fuzzing to testowanie losowymi danymi wejściowymi. Te same narzędzia działają w kilku momentach. Hook pre-commit daje szybką odpowiedź, a CI daje pewność, że nikt hooka nie pominął. W Kalecie merge zatrzymują dziś tylko trzy joby z CI: lint, testy na PostgreSQL i skan sekretów. Pozostałe zapalają się na czerwono, ale go nie blokują. Wiersz „aktualizacja modelu albo narzędzi agenta” jest w Kalecie pusty. Wracam do niego w kroku 13.
 
       <aside class="ramka ramka-wniosek">
       <p class="ramka-tytul">Do zapamiętania</p>
@@ -737,7 +737,7 @@ levels:
 
       Agent pracuje na prawdziwym środowisku, więc widzi pliki `.env`, logi i konfiguracje. Potrafi wkleić prawdziwy klucz do testu jako przykład, do logu przy debugowaniu albo do pliku konfiguracyjnego serwera MCP.
 
-      GitGuardian, firma od wykrywania sekretów w kodzie, w raporcie za 2025 rok policzył, że w publicznych commitach współtworzonych przez Claude Code sekret wyciekł w 3,2% przypadków, wobec 1,5% dla wszystkich publicznych commitów. W plikach konfiguracyjnych MCP znalazł ponad 24 tysiące unikalnych sekretów, z czego ponad 2 tysiące ważnych. Sekrety potwierdzone jako ważne w 2022 roku, sprawdzone ponownie w styczniu 2026, w ponad 64% nadal działały <a class="ref" href="#zrodlo-113">[113]</a>. Rok wcześniej ten sam raport pokazał, że publiczne repozytoria używające Copilota miały wyciek w 6,4% przypadków, wobec 4,6% średnio <a class="ref" href="#zrodlo-114">[114]</a>. To korelacja i nie dowodzi, że agent sam wycieka sekrety. Skan sekretów i tak traktuję jako obowiązkową bramkę, choć w Kalecie jego czerwony wynik nie zatrzymuje jeszcze merge'a.
+      GitGuardian, firma od wykrywania sekretów w kodzie, w raporcie za 2025 rok policzył, że w publicznych commitach współtworzonych przez Claude Code sekret wyciekł w 3,2% przypadków, wobec 1,5% dla wszystkich publicznych commitów. W plikach konfiguracyjnych MCP znalazł ponad 24 tysiące unikalnych sekretów, z czego ponad 2 tysiące ważnych. Sekrety potwierdzone jako ważne w 2022 roku, sprawdzone ponownie w styczniu 2026, w ponad 64% nadal działały <a class="ref" href="#zrodlo-113">[113]</a>. Rok wcześniej ten sam raport pokazał, że publiczne repozytoria używające Copilota miały wyciek w 6,4% przypadków, wobec 4,6% średnio <a class="ref" href="#zrodlo-114">[114]</a>. To korelacja i nie dowodzi, że agent sam wycieka sekrety. Skan sekretów i tak traktuję jako obowiązkową bramkę. W Kalecie jego czerwony wynik zatrzymuje merge.
 
       Co robię:
 
@@ -1065,7 +1065,7 @@ levels:
 
       | Obszar | Przed | Po |
       |---|---|---|
-      | Skan sekretów | tylko bramka agenta i Trivy nocą, po pushu | gitleaks przy commicie i na całej historii w CI (jeszcze nie blokuje merge'a) |
+      | Skan sekretów | tylko bramka agenta i Trivy nocą, po pushu | gitleaks przy commicie i na całej historii w CI, czerwony wynik blokuje merge |
       | Recenzent AI w CI | nadmiarowe uprawnienia, token czytelny dla modelu | token zadania z minimalnymi uprawnieniami |
       | Workflow archiwizacji planów | identyfikator planu z nazwy gałęzi wklejany do skryptu powłoki | zmienna środowiskowa i walidacja |
       | Workflowy | brak lintera | actionlint jako hook |
@@ -1080,7 +1080,7 @@ levels:
 
       - Podpis obrazów (Cosign): najpierw decyzja o kluczu i instrukcja weryfikacji dla osób, które same hostują Kaletę.
       - Sekcję ryzyk i wymagań niefunkcjonalnych w szablonie planu, która przeniesie bezpieczeństwo z przeglądu do planowania.
-      - Wymagane checki: merge zatrzymują dziś tylko lint i testy na PostgreSQL. Skan sekretów, CodeQL i skan obrazu zapalają się na czerwono, ale go nie blokują, a audyt zależności działa tylko nocą. To jeszcze nie jest zasada z kroku 0.
+      - Wymagane checki: merge zatrzymują dziś tylko lint, testy na PostgreSQL i skan sekretów. CodeQL i skan obrazu zapalają się na czerwono, ale go nie blokują, a audyt zależności działa tylko nocą. To jeszcze nie jest zasada z kroku 0.
       - Recenzenta AI: najpierw narzędzie do komentowania, potem włączenie.
       - Kalibrację krytyka przy zmianie modelu: zestaw przypadków i pierwsze raporty już są, brakuje pełnej kalibracji i automatu (krok 13).
       - Archiwizacja planów, które weszły z gałęzi innej niż `plan/…`: dziś automat ich nie widzi.
