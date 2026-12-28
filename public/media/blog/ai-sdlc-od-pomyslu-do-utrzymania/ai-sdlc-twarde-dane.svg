@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 500" width="1180" height="500" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Twarde dane o AI w programowaniu: METR, DORA, GitClear</title>
-<desc id="d">Trzy wykresy. METR 2025: uczestnicy oceniali, że AI skróciło ich pracę o 20%, a pomiar pokazał, że zadania trwały o 19% dłużej. DORA 2024: przy wzroście użycia AI przepustowość dostarczania spadła o 1,5%, a stabilność o 7,2%. GitClear: udział kodu kopiowanego wzrósł z 8,3% do 12,3%, a kodu przenoszonego spadł z 25% do poniżej 10%.</desc>
+<desc id="d">Trzy wykresy. METR 2025: uczestnicy oceniali, że AI skróciło ich pracę o 20%, a pomiar pokazał, że zadania trwały o 19% dłużej. DORA 2024: przy wzroście użycia AI o 25% przepustowość dostarczania spadła o 1,5%, a stabilność o 7,2%. GitClear: udział kodu kopiowanego wzrósł z 8,3% do 12,3%, a kodu przenoszonego spadł z 25% do poniżej 10%.</desc>
 <rect width="1180" height="500" fill="#fff"/>
 <text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Szybciej, ale czy lepiej: trzy pomiary</text>
 <text x="40" y="56" font-size="12" fill="#554d48">każdy wykres ma własną skalę; liczby z raportów, bez przeliczeń</text>
@@ -22,7 +22,7 @@
 <text x="290.0" y="135.6" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">+19%</text>
 <text x="290.0" y="268.0" font-size="12" font-weight="400" fill="#554d48" text-anchor="middle">pomiar</text></g>
 <text x="80" y="418" font-size="11.5" font-weight="400" fill="#554d48" text-anchor="start">16 programistów, 246 zadań; w górę = dłużej</text>
-<text x="420" y="86" font-size="13.5" font-weight="600" fill="#17120f" text-anchor="start">DORA 2024: zmiana przy wzroście użycia AI</text>
+<text x="420" y="86" font-size="13.5" font-weight="600" fill="#17120f" text-anchor="start">DORA 2024: zmiana na 25% wzrostu użycia AI</text>
 <line x1="460" y1="130.0" x2="760" y2="130.0" stroke="#554d48" stroke-width="1.2"/>
 <text x="452" y="134.0" font-size="11" font-weight="400" fill="#554d48" text-anchor="end">0%</text>
 <line x1="460" y1="190.0" x2="760" y2="190.0" stroke="#e2dbd4" stroke-width="1"/>

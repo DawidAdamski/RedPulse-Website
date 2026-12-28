@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" width="1180" height="430" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Human involvement grows with risk</title>
+<desc id="d">Four steps: low, medium, high, critical. The higher the step, the more human attention: from a review of the result, through the change description, every change and a manual merge, to risk accepted in writing by a specific person.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#554d48"/></marker></defs>
+<rect width="1180" height="430" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Review proportional to risk</text>
+<text x="40" y="56" font-size="12" fill="#554d48">the higher the step, the more human attention; there isn't enough for everything, so I spend it where it hurts</text>
+<g data-krok="2" data-ruch="wsun"><rect x="40" y="260" width="262" height="140" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="56" y="290" font-size="15" font-weight="700" fill="#1f2a44" text-anchor="start">Low</text>
+<text x="56" y="310" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">internal tools,</text>
+<text x="56" y="326" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">prototypes, documentation</text>
+<text x="56" y="364" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">agent and gates</text>
+<text x="56" y="381" font-size="12.5" font-weight="400" fill="#17120f" text-anchor="start">a human sees the result</text></g>
+<g data-krok="3" data-ruch="wsun"><rect x="314" y="205" width="262" height="195" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="330" y="235" font-size="15" font-weight="700" fill="#1f2a44" text-anchor="start">Medium</text>
+<text x="330" y="255" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">a typical business</text>
+<text x="330" y="271" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">application</text>
+<text x="330" y="364" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">description, diagrams, risks</text>
+<text x="330" y="381" font-size="12.5" font-weight="400" fill="#17120f" text-anchor="start">code where it points</text></g>
+<g data-krok="4" data-ruch="wsun"><rect x="588" y="150" width="262" height="250" rx="8" fill="#ebe4dc" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="604" y="180" font-size="15" font-weight="700" fill="#1f2a44" text-anchor="start">High</text>
+<text x="604" y="200" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">money, personal data,</text>
+<text x="604" y="216" font-size="12" font-weight="400" fill="#554d48" text-anchor="start">authentication, infra</text>
+<text x="604" y="364" font-size="12.5" font-weight="600" fill="#17120f" text-anchor="start">every change assessed</text>
+<text x="604" y="381" font-size="12.5" font-weight="400" fill="#17120f" text-anchor="start">merge always manual</text></g>
+<g data-krok="5" data-ruch="zapal"><rect x="862" y="95" width="262" height="305" rx="8" fill="#1f2a44" stroke="#c1272d" stroke-width="2.5"/>
+<text x="878" y="125" font-size="15" font-weight="700" fill="#fff" text-anchor="start">Critical</text>
+<text x="878" y="145" font-size="12" font-weight="400" fill="#e8e3de" text-anchor="start">people's health and lives</text>
+<text x="878" y="364" font-size="12.5" font-weight="600" fill="#fff" text-anchor="start">risk named and accepted</text>
+<text x="878" y="381" font-size="12.5" font-weight="400" fill="#fff" text-anchor="start">in writing, audit trail</text></g>
+<g data-krok="1" data-ruch="rysuj"><line x1="40" y1="408" x2="1124" y2="408" stroke="#554d48" stroke-width="1"/></g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" width="1180" height="400" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The contract joins DDD, BDD and TDD, and together they give SDD</title>
+<desc id="d">Three blocks: DDD gives the language of the domain, BDD Given/When/Then scenarios, TDD tests as a specification. The brace below them is the contract, one file that joins them and that the agent reads at the start of a session. After the equals sign SDD: a specification from which the agent knows what to build, how the system should behave and how to tell that the work is finished.</desc>
+<rect width="1180" height="400" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">DDD + BDD + TDD = SDD</text>
+<text x="40" y="56" font-size="12" fill="#554d48">the contract joins three practices in one file, and together they give SDD</text>
+<g data-krok="1" data-ruch="wsun"><rect x="40" y="90" width="215" height="200" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="58" y="126" font-size="24" font-weight="700" fill="#1f2a44">DDD</text>
+<text x="58" y="150" font-size="13" font-weight="600" fill="#17120f">domain language</text>
+<text x="58" y="180" font-size="12.5" fill="#554d48">what we are building</text>
+<text x="58" y="199" font-size="12.5" fill="#554d48">entities: Project, Schematic,</text>
+<text x="58" y="218" font-size="12.5" fill="#554d48">Error, Student</text>
+<text x="58" y="237" font-size="12.5" fill="#554d48">context boundaries</text></g>
+<g data-krok="2" data-ruch="wsun"><text x="285" y="202.0" font-size="34" font-weight="600" fill="#554d48" text-anchor="middle">+</text>
+<rect x="315" y="90" width="215" height="200" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="333" y="126" font-size="24" font-weight="700" fill="#1f2a44">BDD</text>
+<text x="333" y="150" font-size="13" font-weight="600" fill="#17120f">scenarios</text>
+<text x="333" y="180" font-size="12.5" fill="#554d48">Given / When / Then</text>
+<text x="333" y="199" font-size="12.5" fill="#554d48">what the system does</text>
+<text x="333" y="218" font-size="12.5" fill="#554d48">from the user's</text>
+<text x="333" y="237" font-size="12.5" fill="#554d48">point of view</text></g>
+<g data-krok="3" data-ruch="wsun"><text x="560" y="202.0" font-size="34" font-weight="600" fill="#554d48" text-anchor="middle">+</text>
+<rect x="590" y="90" width="215" height="200" rx="8" fill="#f7f4f1" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="608" y="126" font-size="24" font-weight="700" fill="#1f2a44">TDD</text>
+<text x="608" y="150" font-size="13" font-weight="600" fill="#17120f">tests as a specification</text>
+<text x="608" y="180" font-size="12.5" fill="#554d48">what to return</text>
+<text x="608" y="199" font-size="12.5" fill="#554d48">and what to reject</text>
+<text x="608" y="218" font-size="12.5" fill="#554d48">test_no_gnd →</text>
+<text x="608" y="237" font-size="12.5" fill="#554d48">“Missing GND”</text></g>
+<g data-krok="6" data-ruch="wsun"><text x="835" y="202.0" font-size="34" font-weight="600" fill="#c1272d" text-anchor="middle">=</text>
+<rect x="865" y="90" width="275" height="200" rx="8" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.5"/>
+<text x="883" y="126" font-size="24" font-weight="700" fill="#fff">SDD</text>
+<text x="883" y="150" font-size="13" font-weight="600" fill="#fff">a specification for the agent</text>
+<text x="883" y="180" font-size="12.5" fill="#e8e3de">what to build</text>
+<text x="883" y="199" font-size="12.5" fill="#e8e3de">how the system should behave</text>
+<text x="883" y="218" font-size="12.5" fill="#e8e3de">how to tell</text>
+<text x="883" y="237" font-size="12.5" fill="#e8e3de">that the work is finished</text></g>
+<g data-krok="4" data-ruch="rysuj"><path d="M40,304 Q40,318 54,318 L408.5,318 Q422.5,318 422.5,332 Q422.5,318 436.5,318 L791,318 Q805,318 805,304" fill="none" stroke="#c1272d" stroke-width="2"/></g>
+<g data-krok="5" data-ruch="zapal"><text x="422.5" y="356" font-size="15" font-weight="700" fill="#c1272d" text-anchor="middle">contract</text>
+<text x="422.5" y="376" font-size="12.5" fill="#554d48" text-anchor="middle">one file (AGENTS.md, CLAUDE.md) that joins the three practices and that the agent reads at session start</text></g>
+</svg>

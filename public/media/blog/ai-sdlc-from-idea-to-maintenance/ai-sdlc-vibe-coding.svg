@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 460" width="1180" height="460" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Vibe coding without a specification, from euphoria to a restart</title>
+<desc id="d">Timeline: day 1 euphoria, week 1 ad hoc features, week 2 a bug breaks three others, month 1 a refactor without understanding, month 2 starting over.</desc>
+<rect width="1180" height="460" fill="#ffffff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Vibe coding without a specification: from euphoria to a restart</text>
+<text x="40" y="56" font-size="12" fill="#554d48">vertical: how much control you have over the project (no scale, illustrative)</text>
+<line x1="110" y1="410" x2="1120" y2="410" stroke="#e2dbd4" stroke-width="2"/>
+<g data-krok="1" data-ruch="rysuj"><path d="M150,140 L378,195 L605,265 L832,325 L1060,380" fill="none" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round"/></g>
+<g data-krok="2" data-ruch="wsun"><line x1="150" y1="140" x2="150" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="150" cy="140" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="150" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Day 1</text>
+<text x="150" y="102" font-size="12.5" fill="#17120f" text-anchor="middle">you ask “make an app”</text>
+<text x="150" y="118" font-size="12.5" fill="#17120f" text-anchor="middle">it works, euphoria</text></g>
+<g data-krok="3" data-ruch="wsun"><line x1="378" y1="195" x2="378" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="378" cy="195" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="378" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Week 1</text>
+<text x="378" y="157" font-size="12.5" fill="#17120f" text-anchor="middle">features added ad hoc</text>
+<text x="378" y="173" font-size="12.5" fill="#17120f" text-anchor="middle">it gets a little tangled</text></g>
+<g data-krok="4" data-ruch="wsun"><line x1="605" y1="265" x2="605" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="605" cy="265" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="605" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Week 2</text>
+<text x="605" y="225" font-size="12.5" fill="#17120f" text-anchor="middle">a bug in one place</text>
+<text x="605" y="241" font-size="12.5" fill="#17120f" text-anchor="middle">breaks three others</text></g>
+<g data-krok="5" data-ruch="wsun"><line x1="832" y1="325" x2="832" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="832" cy="325" r="7" fill="#1f2a44" stroke="#fff" stroke-width="2"/>
+<text x="832" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Month 1</text>
+<text x="832" y="285" font-size="12.5" fill="#17120f" text-anchor="middle">refactor: the agent does not</text>
+<text x="832" y="301" font-size="12.5" fill="#17120f" text-anchor="middle">understand its own code</text></g>
+<g data-krok="6" data-ruch="zapal"><line x1="1060" y1="380" x2="1060" y2="410" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="1060" cy="380" r="7" fill="#c1272d" stroke="#fff" stroke-width="2"/>
+<text x="1060" y="432" font-size="13" font-weight="600" fill="#17120f" text-anchor="middle">Month 2</text>
+<text x="1060" y="340" font-size="12.5" fill="#c1272d" text-anchor="middle">you start over</text></g>
+</svg>

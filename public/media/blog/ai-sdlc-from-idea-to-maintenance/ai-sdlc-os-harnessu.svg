@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" width="1180" height="400" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Timeline of a change in Kaleta's harness</title>
+<desc id="d">Twelve moments in the life of a change, from an edit by the agent to production. Static and dynamic checks are marked for each. Gaps: no dynamic checks at edit and commit, no smoke test at release, nothing on an update of the model or agent tools, static checks outside the repository in production.</desc>
+<rect width="1180" height="400" fill="#fff"/>
+<text x="40" y="34" font-size="15" font-weight="600" fill="#17120f">Timeline of a change: what I check at each moment</text>
+<text x="40" y="56" font-size="12" fill="#554d48">Kaleta after the fixes · filled circle: a check exists · red ring: a gap</text>
+<g data-krok="1" data-ruch="rysuj"><line x1="130" y1="110" x2="1110" y2="110" stroke="#1f2a44" stroke-width="2"/>
+<path d="M1110,104 L1122,110 L1110,116 z" fill="#1f2a44"/></g>
+<g data-krok="2" data-ruch="wsun"><text x="40" y="219" font-size="13" font-weight="600" fill="#17120f">static</text>
+<line x1="130" y1="215" x2="1110" y2="215" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="40" y="319" font-size="13" font-weight="600" fill="#17120f">dynamic</text>
+<line x1="130" y1="315" x2="1110" y2="315" stroke="#e2dbd4" stroke-width="1" stroke-dasharray="3 4"/></g>
+<g data-krok="3" data-ruch="wsun"><line x1="150.0" y1="110" x2="150.0" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="150.0" cy="110" r="5" fill="#1f2a44"/>
+<text x="150.0" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">edit</text>
+<text x="150.0" y="91" font-size="11" fill="#554d48" text-anchor="middle">by agent</text>
+<circle cx="150.0" cy="215" r="8" fill="#1f2a44"/>
+<text x="150.0" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">file blocking</text></g>
+<g data-krok="15" data-ruch="zapal"><circle cx="150.0" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="150.0" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">none</text></g>
+<g data-krok="4" data-ruch="wsun"><line x1="236.36363636363637" y1="110" x2="236.36363636363637" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="236.36363636363637" cy="110" r="5" fill="#1f2a44"/>
+<text x="236.36363636363637" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">end of</text>
+<text x="236.36363636363637" y="91" font-size="11" fill="#554d48" text-anchor="middle">agent's work</text>
+<circle cx="236.36363636363637" cy="215" r="8" fill="#1f2a44"/>
+<text x="236.36363636363637" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">LLM critic</text>
+<circle cx="236.36363636363637" cy="315" r="8" fill="#1f2a44"/>
+<text x="236.36363636363637" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">verify.sh</text>
+<text x="236.36363636363637" y="355" font-size="10.5" fill="#554d48" text-anchor="middle">e2e</text></g>
+<g data-krok="5" data-ruch="wsun"><line x1="322.72727272727275" y1="110" x2="322.72727272727275" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="322.72727272727275" cy="110" r="5" fill="#1f2a44"/>
+<text x="322.72727272727275" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">commit</text>
+<circle cx="322.72727272727275" cy="215" r="8" fill="#1f2a44"/>
+<text x="322.72727272727275" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">ruff</text>
+<text x="322.72727272727275" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">gitleaks</text></g>
+<g data-krok="15" data-ruch="zapal"><circle cx="322.72727272727275" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="322.72727272727275" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">none</text></g>
+<g data-krok="6" data-ruch="wsun"><line x1="409.09090909090907" y1="110" x2="409.09090909090907" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="409.09090909090907" cy="110" r="5" fill="#1f2a44"/>
+<text x="409.09090909090907" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">push</text>
+<circle cx="409.09090909090907" cy="215" r="8" fill="#1f2a44"/>
+<text x="409.09090909090907" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">mypy</text>
+<text x="409.09090909090907" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">import-linter</text>
+<circle cx="409.09090909090907" cy="315" r="8" fill="#1f2a44"/>
+<text x="409.09090909090907" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">fast tests</text></g>
+<g data-krok="7" data-ruch="wsun"><line x1="495.45454545454544" y1="110" x2="495.45454545454544" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="495.45454545454544" cy="110" r="5" fill="#1f2a44"/>
+<text x="495.45454545454544" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">PR</text>
+<circle cx="495.45454545454544" cy="215" r="8" fill="#1f2a44"/>
+<text x="495.45454545454544" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">CodeQL</text>
+<text x="495.45454545454544" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">AI review</text>
+<circle cx="495.45454545454544" cy="315" r="8" fill="#1f2a44"/>
+<text x="495.45454545454544" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">image</text>
+<text x="495.45454545454544" y="355" font-size="10.5" fill="#554d48" text-anchor="middle">Trivy</text></g>
+<g data-krok="8" data-ruch="wsun"><line x1="581.8181818181818" y1="110" x2="581.8181818181818" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="581.8181818181818" cy="110" r="5" fill="#1f2a44"/>
+<text x="581.8181818181818" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">merge</text>
+<text x="581.8181818181818" y="91" font-size="11" fill="#554d48" text-anchor="middle">to main</text>
+<circle cx="581.8181818181818" cy="215" r="8" fill="#1f2a44"/>
+<text x="581.8181818181818" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">plan archive</text>
+<circle cx="581.8181818181818" cy="315" r="8" fill="#1f2a44"/>
+<text x="581.8181818181818" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">slow tests</text></g>
+<g data-krok="9" data-ruch="wsun"><line x1="668.1818181818181" y1="110" x2="668.1818181818181" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="668.1818181818181" cy="110" r="5" fill="#1f2a44"/>
+<text x="668.1818181818181" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">release</text>
+<circle cx="668.1818181818181" cy="215" r="8" fill="#1f2a44"/>
+<text x="668.1818181818181" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">SBOM</text>
+<text x="668.1818181818181" y="255" font-size="10.5" fill="#554d48" text-anchor="middle">provenance</text></g>
+<g data-krok="15" data-ruch="zapal"><circle cx="668.1818181818181" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="668.1818181818181" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">none</text></g>
+<g data-krok="10" data-ruch="wsun"><line x1="754.5454545454545" y1="110" x2="754.5454545454545" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="754.5454545454545" cy="110" r="5" fill="#1f2a44"/>
+<text x="754.5454545454545" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">at night</text>
+<circle cx="754.5454545454545" cy="215" r="8" fill="#1f2a44"/>
+<text x="754.5454545454545" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">dependency audit</text>
+<circle cx="754.5454545454545" cy="315" r="8" fill="#1f2a44"/>
+<text x="754.5454545454545" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">full tests</text></g>
+<g data-krok="11" data-ruch="wsun"><line x1="840.9090909090909" y1="110" x2="840.9090909090909" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="840.9090909090909" cy="110" r="5" fill="#1f2a44"/>
+<text x="840.9090909090909" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">pre-release</text>
+<text x="840.9090909090909" y="91" font-size="11" fill="#554d48" text-anchor="middle">manual</text>
+<circle cx="840.9090909090909" cy="215" r="8" fill="#1f2a44"/>
+<text x="840.9090909090909" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">TLS</text>
+<circle cx="840.9090909090909" cy="315" r="8" fill="#1f2a44"/>
+<text x="840.9090909090909" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">ZAP</text>
+<text x="840.9090909090909" y="355" font-size="10.5" fill="#554d48" text-anchor="middle">fuzzing</text></g>
+<g data-krok="12" data-ruch="wsun"><line x1="927.2727272727273" y1="110" x2="927.2727272727273" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="927.2727272727273" cy="110" r="5" fill="#1f2a44"/>
+<text x="927.2727272727273" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">dependency</text>
+<text x="927.2727272727273" y="91" font-size="11" fill="#554d48" text-anchor="middle">update</text>
+<circle cx="927.2727272727273" cy="215" r="8" fill="#1f2a44"/>
+<text x="927.2727272727273" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">Dependabot</text>
+<circle cx="927.2727272727273" cy="315" r="8" fill="#1f2a44"/>
+<text x="927.2727272727273" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">CI on the PR</text></g>
+<g data-krok="13" data-ruch="wsun"><line x1="1013.6363636363636" y1="110" x2="1013.6363636363636" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="1013.6363636363636" cy="110" r="5" fill="#1f2a44"/>
+<text x="1013.6363636363636" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">model/agent</text>
+<text x="1013.6363636363636" y="91" font-size="11" fill="#554d48" text-anchor="middle">update</text></g>
+<g data-krok="15" data-ruch="zapal"><circle cx="1013.6363636363636" cy="215" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="1013.6363636363636" y="241" font-size="10.5" fill="#c1272d" text-anchor="middle">none</text>
+<circle cx="1013.6363636363636" cy="315" r="8" fill="#fff" stroke="#c1272d" stroke-width="2.5"/>
+<text x="1013.6363636363636" y="341" font-size="10.5" fill="#c1272d" text-anchor="middle">none</text></g>
+<g data-krok="14" data-ruch="wsun"><line x1="1100.0" y1="110" x2="1100.0" y2="315" stroke="#e2dbd4" stroke-width="1"/>
+<circle cx="1100.0" cy="110" r="5" fill="#1f2a44"/>
+<text x="1100.0" y="76" font-size="11.5" font-weight="600" fill="#17120f" text-anchor="middle">production</text>
+<circle cx="1100.0" cy="215" r="8" fill="#fff" stroke="#554d48" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="1100.0" y="241" font-size="10.5" fill="#554d48" text-anchor="middle">outside repo</text>
+<circle cx="1100.0" cy="315" r="8" fill="#1f2a44"/>
+<text x="1100.0" y="341" font-size="10.5" fill="#554d48" text-anchor="middle">error events</text></g>
+</svg>
