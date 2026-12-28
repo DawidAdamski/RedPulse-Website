@@ -1134,4 +1134,23 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Legend -->
 
-      </svg>
+      <g id="ruch-warstwa"><path class="ruch-slad" d="M 141 175 L 294.8 175" style="--k: 0"/><circle class="ruch-punkt" r="5" style="--k: 0; offset-path: path('M 141 175 L 294.8 175')"/><path class="ruch-slad" d="M 308.8 205 L 462.6 205" style="--k: 1"/><circle class="ruch-punkt" r="5" style="--k: 1; offset-path: path('M 308.8 205 L 462.6 205')"/><path class="ruch-slad" d="M 476.6 235 L 630.4000000000001 235" style="--k: 2"/><circle class="ruch-punkt" r="5" style="--k: 2; offset-path: path('M 476.6 235 L 630.4000000000001 235')"/><path class="ruch-slad" d="M 644.4000000000001 295 L 798.2 295" style="--k: 3"/><circle class="ruch-punkt" r="5" style="--k: 3; offset-path: path('M 644.4000000000001 295 L 798.2 295')"/><path class="ruch-slad" d="M 812.2 325 L 966 325" style="--k: 4"/><circle class="ruch-punkt" r="5" style="--k: 4; offset-path: path('M 812.2 325 L 966 325')"/><path class="ruch-slad" d="M 966 355 L 812.2 355" style="--k: 5"/><circle class="ruch-punkt" r="5" style="--k: 5; offset-path: path('M 966 355 L 812.2 355')"/><path class="ruch-slad" d="M 812.2 385 L 966 385" style="--k: 6"/><circle class="ruch-punkt" r="5" style="--k: 6; offset-path: path('M 812.2 385 L 966 385')"/><path class="ruch-slad" d="M 966 465 L 476.6 465" style="--k: 7"/><circle class="ruch-punkt" r="5" style="--k: 7; offset-path: path('M 966 465 L 476.6 465')"/><path class="ruch-slad" d="M 462.6 495 L 308.8 495" style="--k: 8"/><circle class="ruch-punkt" r="5" style="--k: 8; offset-path: path('M 462.6 495 L 308.8 495')"/><path class="ruch-slad" d="M 294.8 525 L 141 525" style="--k: 9"/><circle class="ruch-punkt" r="5" style="--k: 9; offset-path: path('M 294.8 525 L 141 525')"/><path class="ruch-slad" d="M 798.2 560 L 644.4000000000001 560" style="--k: 10"/><circle class="ruch-punkt" r="5" style="--k: 10; offset-path: path('M 798.2 560 L 644.4000000000001 560')"/></g><style id="ruch-archify">
+.ruch-punkt, .ruch-slad { opacity: 0; }
+.ruch-punkt { fill: #c1272d; offset-rotate: 0deg; }
+.ruch-slad { fill: none; stroke: #c1272d; stroke-width: 2.4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ruch-punkt { animation: ruch-punkt 11.4s linear calc(var(--k) * 0.9s) infinite; }
+  .ruch-slad { animation: ruch-slad 11.4s linear calc(var(--k) * 0.9s) infinite; }
+}
+@keyframes ruch-punkt {
+  0% { offset-distance: 0%; opacity: 0; }
+  0.789% { opacity: 1; }
+  7.105% { offset-distance: 100%; opacity: 1; }
+  7.895%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes ruch-slad {
+  0% { opacity: 0; }
+  1.579%, 7.105% { opacity: 0.75; }
+  10.263%, 100% { opacity: 0; }
+}
+</style></svg>

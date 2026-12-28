@@ -1,13 +1,8 @@
 /**
- * Diagramy z własnymi stylami, czcionkami i animacją w pliku (eksport z Archify).
- * Celowo zostają zwykłym <img>: wstawDiagramy ich nie osadza, a w <img> style
- * nie wyciekają na stronę. Testy pozwalają im tylko na <style>.
- * Nowy plik dopisuj świadomie; zasady: docs/CONTENT.md, „Diagramy z ruchem”.
+ * Diagram z własnymi stylami, czcionkami i animacją w pliku: eksport z Archify
+ * (poznajemy go po atrybucie data-quality-profile na <svg>). Celowo zostaje
+ * zwykłym <img>: wstawDiagramy go nie osadza, więc style nie wyciekają na stronę.
+ * Testy pozwalają mu tylko na <style>; zasady: docs/CONTENT.md, „Diagramy z ruchem”.
  */
-export const SAMODZIELNE: ReadonlySet<string> = new Set([
-  'co-sie-dzieje-gdy-wpiszesz-ls/linux-blokada.svg',
-  'co-sie-dzieje-gdy-wpiszesz-ls/linux-fsync.svg',
-  'co-sie-dzieje-gdy-wpiszesz-ls/linux-pod-fs.svg',
-  'co-sie-dzieje-gdy-wpiszesz-ls/linux-terminal.svg',
-  'co-sie-dzieje-gdy-wpiszesz-ls/linux-zapis-async.svg',
-]);
+export const jestSamodzielny = (svg: string): boolean =>
+  /\sdata-quality-profile="/.test(svg.match(/<svg\b[^>]*>/)?.[0] ?? '');

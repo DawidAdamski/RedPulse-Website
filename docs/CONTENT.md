@@ -748,9 +748,17 @@ zwykłym obrazkiem bez ruchu.
 zdarzeń (`onload=` itp.). Taki plik zostaje obrazkiem. Pilnuje tego test
 `src/lib/diagramy-pliki.test.ts`.
 
-**Wyjątek:** diagram z własną animacją i `<style>` (eksport z Archify) dopisujesz
-do listy w `src/lib/diagramy-samodzielne.ts`. Zostaje obrazkiem, a skrypty,
-zdarzenia i adresy zewnętrzne nadal są w nim zakazane.
+**Wyjątek:** eksport z Archify ma własne `<style>` i czcionki, więc zostaje
+obrazkiem. Build i testy poznają go po atrybucie `data-quality-profile`. Skrypty,
+zdarzenia i adresy zewnętrzne nadal są w nim zakazane. Sam eksport stoi, ruch
+dopisujesz poleceniem (można powtarzać):
+
+```bash
+bun run ozyw public/media/blog/<slug>/*.svg
+```
+
+Czerwony punkt idzie wtedy po strzałkach w kolejności kroków, w pętli. Przy
+„ogranicz ruch” diagram stoi.
 
 ### Szablon ruchu
 
@@ -786,7 +794,7 @@ i `</g>`.
 ## Dane oferty w treści wpisu
 
 Ceny i kontakt nie są wpisywane do artykułów na sztywno. W markdownie poziomu
-albo stopki wpisu (tylko blog PL) piszesz znacznik, a przy buildzie zamienia się
+albo stopki wpisu piszesz znacznik, a przy buildzie zamienia się
 on na wartość z `src/lib/oferta.ts`. Zmiana ceny albo adresu w tym jednym pliku
 zmienia ją we wszystkich wpisach.
 
@@ -795,8 +803,10 @@ zmienia ją we wszystkich wpisach.
 | `{{oferta:konsultacja-cena}}` | 200 zł netto |
 | `{{oferta:konsultacja-czas}}` | 30 minut |
 | `{{oferta:diagnoza-cena}}` | 350 zł netto |
+| `{{oferta:diagnoza-cena-en}}` | €90 net (wpisy po angielsku) |
 | `{{oferta:email}}` | e-mail z `src/content/contact/pl.json` |
 | `{{oferta:formularz}}` | `/#contact` |
+| `{{oferta:formularz-en}}` | `/en/#contact` |
 
 Przykład:
 

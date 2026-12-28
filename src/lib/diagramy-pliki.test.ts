@@ -3,7 +3,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SAMODZIELNE } from './diagramy-samodzielne';
+import { jestSamodzielny } from './diagramy-samodzielne';
 
 const KATALOG = join(import.meta.dir, '../../public/media/blog');
 const RUCHY = ['wsun', 'rysuj', 'zapal'];
@@ -19,10 +19,6 @@ const pliki = readdirSync(KATALOG, { withFileTypes: true })
 const grupy = (svg: string) => [...svg.matchAll(/<g\b[^>]*>/g)].map((m) => m[0]);
 const atrybut = (znacznik: string, nazwa: string) => znacznik.match(new RegExp(`\\s${nazwa}="([^"]*)"`))?.[1];
 
-test('lista samodzielnych wskazuje istniejące pliki', () => {
-  for (const plik of SAMODZIELNE) expect(pliki).toContain(plik);
-});
-
 describe.each(pliki)('%s', (sciezka) => {
   const svg = readFileSync(join(KATALOG, sciezka), 'utf8');
 
@@ -34,9 +30,11 @@ describe.each(pliki)('%s', (sciezka) => {
     expect(svg).not.toMatch(/<script|<foreignObject|<[^>]*\son[a-z]+\s*=/i);
   });
 
-  if (SAMODZIELNE.has(sciezka)) {
+  if (jestSamodzielny(svg)) {
     test('samodzielny: ma style i nie sięga na zewnątrz', () => {
       expect(svg).toMatch(/<style/i);
+      // Eksport z Archify stoi; ruch dopisuje `bun run ozyw` (scripts/ozyw-archify.ts).
+      expect(svg).toContain('id="ruch-archify"');
       expect(svg).not.toMatch(/@import|url\((?!\s*['"]?(?:#|data:))|href\s*=(?!\s*["'](?:#|data:))/i);
     });
   } else {
